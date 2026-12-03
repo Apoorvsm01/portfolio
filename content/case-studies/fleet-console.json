@@ -96,6 +96,37 @@
       ]
     },
     {
+      "label": "Service map",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Who is connected, and where one incident can fail"
+        },
+        {
+          "type": "paragraph",
+          "text": "Concept maps of the service behind the screens. They use the same invented setup as the prototype and haven’t been tested with a real safety owner."
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "/work/fleet-console/ecosystem.svg",
+            "alt": "Ecosystem map: operator, incident record, vehicle and drive data, remote lead, escalation rota and backup lead"
+          },
+          "wide": true,
+          "caption": "Ecosystem map: the incident is the record everyone shares."
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "/work/fleet-console/blueprint.svg",
+            "alt": "Service blueprint of one urgent incident from drive to resolve, with backstage actions, support systems and risks"
+          },
+          "wide": true,
+          "caption": "Service blueprint: one urgent incident, with a dashed line between what users see and what happens behind it."
+        }
+      ]
+    },
+    {
       "label": "The insight",
       "blocks": [
         {
@@ -243,5 +274,5 @@
     }
   ],
   "unportedComponents": [],
-  "imageCount": 9
+  "imageCount": 11
 }
