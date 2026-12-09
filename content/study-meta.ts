@@ -53,14 +53,14 @@ export const studyMeta: Record<string, StudyMeta> = {
     flag: "amber",
     tldr: {
       problem: "Test fleets grow faster than their oversight, and escalation hangs on one phone call.",
-      role: "Proposed the concept and did its UX research, design and prototyping.",
+      role: "UX research, design and prototyping for Fleet Co-Pilot at Woven by Toyota, and helped build the dashboard.",
       decision: "Organize around “what needs me now”, with navigation as verbs and queues, not around the data.",
-      outcome: "No outcome metrics; concept handed to UX research.",
+      outcome: "No outcome metrics yet; being evaluated for production use at Toyota.",
     },
     facts: [
-      { label: "My part", value: "Proposed the concept and did its UX research, design and prototyping" },
+      { label: "My part", value: "UX research, design and prototyping for Fleet Co-Pilot at Woven by Toyota, and helped build the dashboard" },
       { label: "When", value: "Self-initiated at Woven by Toyota; an NDA re-creation" },
-      { label: "Status", value: "A concept. Nothing shipped, no outcome metrics, outcome internal" },
+      { label: "Status", value: "Being evaluated for production use at Toyota. No outcome metrics yet, outcome internal" },
       { label: "Built on", value: "Plumb, an original design system, and a three-surface prototype: desktop, iPhone and in-vehicle" },
     ],
   },
