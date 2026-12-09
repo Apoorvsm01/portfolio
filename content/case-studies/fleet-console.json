@@ -12,7 +12,7 @@
   "facts": [
     {
       "label": "My part",
-      "value": "Proposed the concept and did its UX research, design and prototyping"
+      "value": "UX research, design and prototyping for Fleet Co-Pilot at Woven by Toyota, and helped build the dashboard"
     },
     {
       "label": "Context",
@@ -20,7 +20,7 @@
     },
     {
       "label": "Status",
-      "value": "Concept. Nothing shipped, no outcome metrics, and the outcome is internal."
+      "value": "Being evaluated for production use at Toyota. No outcome metrics yet, and the outcome is internal."
     },
     {
       "label": "Surfaces",
@@ -28,7 +28,7 @@
     },
     {
       "label": "Process",
-      "value": "Directed through [Design-crew](/work/design-crew/), built afterward and not used at Woven"
+      "value": "Interviews and design at Woven; this public re-creation was directed through [Design-crew](/work/design-crew/) and built afterward"
     },
     {
       "label": "Code",
@@ -61,7 +61,7 @@
         },
         {
           "type": "paragraph",
-          "text": "I proposed this concept at Woven by Toyota and did its UX research, design and prototyping. The data is invented, as an NDA re-creation."
+          "text": "I did the UX research, design and prototyping for this at Woven by Toyota. The data is invented, as an NDA re-creation."
         },
         {
           "type": "heading",
@@ -104,7 +104,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Concept maps of the service behind the screens. They use the same invented setup as the prototype and haven’t been tested with a real safety owner."
+          "text": "Concept maps of the service behind the screens. They use the same invented setup as the prototype and are a concept re-creation; the real project was built from interviews with safety drivers, fleet-ops and AI/ML engineers."
         },
         {
           "type": "figure",
