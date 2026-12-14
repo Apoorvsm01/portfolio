@@ -47,7 +47,7 @@
   ],
   "sections": [
     {
-      "label": "",
+      "label": "SiteLens AR",
       "blocks": [
         {
           "type": "heading",
@@ -57,7 +57,8 @@
           "type": "paragraph",
           "text": "Inspectors need role-specific checklists, before/after comparisons and cost verification while they work on site. Over five weeks, I was the UX designer and researcher on SiteLens: AR-glasses overlays and a companion mobile app for them."
         }
-      ]
+      ],
+      "chapter": "problem"
     },
     {
       "label": "Goals",
@@ -72,7 +73,8 @@
             "Future-proof AI + AR"
           ]
         }
-      ]
+      ],
+      "chapter": "problem"
     },
     {
       "label": "Process",
@@ -163,7 +165,35 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "research"
+    },
+    {
+      "label": "Key decisions",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Three calls that shaped the home screen"
+        },
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "label": "Productivity first",
+              "value": "Chose a home built around utility and tools over a media-first one."
+            },
+            {
+              "label": "Active, inactive, suggested",
+              "value": "Chose clear segments for active, inactive and suggested apps, because they keep the system extensible."
+            },
+            {
+              "label": "Mirror the glasses",
+              "value": "Chose a mobile UI that mirrors the AR glasses (simple toggles, spatial task context), so the two feel like one system, with an Omni-AI status that builds confidence by showing clarity upfront."
+            }
+          ]
+        }
+      ],
+      "chapter": "decisions"
     },
     {
       "label": "Home Screen",
@@ -188,7 +218,8 @@
           "images": [
             {
               "src": "/work/sitelens/05.png",
-              "alt": ""
+              "alt": "",
+              "caption": "Home screen: AR task information, app toggles and suggested apps"
             }
           ]
         },
@@ -222,10 +253,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "features"
     },
     {
-      "label": "Home Screen",
+      "label": "Instant Clarity + Ease of Use",
       "blocks": [
         {
           "type": "heading",
@@ -245,7 +277,8 @@
           "images": [
             {
               "src": "/work/sitelens/07.png",
-              "alt": ""
+              "alt": "",
+              "caption": "Media library grid with a prominent upload button"
             }
           ]
         },
@@ -262,33 +295,8 @@
             }
           ]
         }
-      ]
-    },
-    {
-      "label": "Key decisions",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Three calls that shaped the home screen"
-        },
-        {
-          "type": "cards",
-          "cards": [
-            {
-              "label": "Productivity first",
-              "value": "Chose a home built around utility and tools over a media-first one."
-            },
-            {
-              "label": "Active, inactive, suggested",
-              "value": "Chose clear segments for active, inactive and suggested apps, because they keep the system extensible."
-            },
-            {
-              "label": "Mirror the glasses",
-              "value": "Chose a mobile UI that mirrors the AR glasses (simple toggles, spatial task context), so the two feel like one system, with an Omni-AI status that builds confidence by showing clarity upfront."
-            }
-          ]
-        }
-      ]
+      ],
+      "chapter": "features"
     },
     {
       "label": "Hindsight",
@@ -304,9 +312,17 @@
             "The glasses flows were interactive prototypes simulating site inspections on Even Realities G1 glasses, not a deployed tool."
           ]
         }
-      ]
+      ],
+      "chapter": "outcomes"
     }
   ],
   "unportedComponents": [],
-  "imageCount": 7
+  "imageCount": 7,
+  "meta": {
+    "company": "Omnia",
+    "role": "UX designer and researcher",
+    "timeline": "5 weeks",
+    "platform": "iOS, Android and MentraOS AR glasses",
+    "status": "Concept"
+  }
 }

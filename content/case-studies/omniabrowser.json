@@ -27,21 +27,14 @@
   "heroImages": [],
   "sections": [
     {
-      "label": "",
+      "label": "The problem",
       "blocks": [
-        {
-          "type": "video",
-          "vimeoId": "1096030532"
-        },
-        {
-          "type": "heading",
-          "text": "Spatial Browser"
-        },
         {
           "type": "paragraph",
           "text": "Spatial photos, video and the web are locked inside proprietary ecosystems. Over seven months at Omnia, I was UI designer and UX researcher on a browser for Vision Pro, Meta Quest and iOS that opens them up."
         }
-      ]
+      ],
+      "chapter": "problem"
     },
     {
       "label": "Research in brief",
@@ -54,7 +47,73 @@
           "type": "paragraph",
           "text": "I conducted 15+ interviews with traditional media users, creators looking to publish spatial content, headset owners and company founders, who spoke to business use cases. I reviewed the media-sharing apps on Apple Vision Pro and Meta Quest, native and third-party, to find the gaps. I also coordinated with a full-stack team on development, backend and AI recommendations, and prototyped in Figma and then in code. With the team, I turned the findings into personas for viewers and creators and into affinity maps of pain points, core needs and prioritized features."
         }
-      ]
+      ],
+      "chapter": "research"
+    },
+    {
+      "label": "How it flows",
+      "blocks": [
+        {
+          "type": "flow",
+          "title": "Buying what you see",
+          "steps": [
+            {
+              "label": "See the product listing",
+              "detail": "Related videos, models and photos, plus description and price"
+            },
+            {
+              "label": "View the 3D model",
+              "detail": "Zoom and rotate with one hand"
+            },
+            {
+              "label": "Pay with Apple Pay",
+              "detail": "Face ID authenticates without added steps"
+            }
+          ]
+        }
+      ],
+      "chapter": "flow"
+    },
+    {
+      "label": "Key decisions",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Three calls that shaped the browser"
+        },
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "label": "Dimmed reading layer",
+              "value": "Chose to dim all but the text in view, because it avoids visual distraction while reading in a headset."
+            },
+            {
+              "label": "One-handed 3D controls",
+              "value": "Chose zoom sliders and rotation controls over the OS’s native two-handed gestures, because factory workers asked for one-handed use."
+            },
+            {
+              "label": "Adaptive game UI",
+              "value": "Chose interfaces that morph to the hardware in real time over per-device work, because fragmentation across VR/AR devices had limited WebXR games."
+            }
+          ]
+        }
+      ],
+      "chapter": "decisions"
+    },
+    {
+      "label": "Spatial Browser",
+      "blocks": [
+        {
+          "type": "video",
+          "vimeoId": "1096030532"
+        },
+        {
+          "type": "heading",
+          "text": "Spatial Browser"
+        }
+      ],
+      "chapter": "features"
     },
     {
       "label": "Spatial Content Everywhere",
@@ -67,7 +126,8 @@
           "type": "paragraph",
           "text": "Omnia lets people upload and explore Spatial Photos, Panoramas, Videos and Gaussian Splats, formats usually locked inside proprietary ecosystems. I designed a community-powered gallery for VR/AR headsets that turns spatial content into a shared, explorable space."
         }
-      ]
+      ],
+      "chapter": "features"
     },
     {
       "label": "Spatial Web",
@@ -105,7 +165,8 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "features"
     },
     {
       "label": "Adaptive Game UI",
@@ -139,7 +200,8 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "features"
     },
     {
       "label": "3D Model Viewer",
@@ -157,11 +219,13 @@
           "images": [
             {
               "src": "/work/omniabrowser/05.png",
-              "alt": ""
+              "alt": "",
+              "caption": "One-handed zoom and rotation controls for 3D models"
             }
           ]
         }
-      ]
+      ],
+      "chapter": "features"
     },
     {
       "label": "E-Commerce",
@@ -191,33 +255,8 @@
             }
           ]
         }
-      ]
-    },
-    {
-      "label": "Key decisions",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Three calls that shaped the browser"
-        },
-        {
-          "type": "cards",
-          "cards": [
-            {
-              "label": "Dimmed reading layer",
-              "value": "Chose to dim all but the text in view, because it avoids visual distraction while reading in a headset."
-            },
-            {
-              "label": "One-handed 3D controls",
-              "value": "Chose zoom sliders and rotation controls over the OS’s native two-handed gestures, because factory workers asked for one-handed use."
-            },
-            {
-              "label": "Adaptive game UI",
-              "value": "Chose interfaces that morph to the hardware in real time over per-device work, because fragmentation across VR/AR devices had limited WebXR games."
-            }
-          ]
-        }
-      ]
+      ],
+      "chapter": "features"
     },
     {
       "label": "Hindsight",
@@ -234,11 +273,19 @@
             "The personas and affinity maps were shared work with the team, so the study says “we” for them."
           ]
         }
-      ]
+      ],
+      "chapter": "outcomes"
     }
   ],
   "unportedComponents": [
     "Carousel"
   ],
-  "imageCount": 7
+  "imageCount": 7,
+  "meta": {
+    "company": "Omnia",
+    "role": "UI designer and UX researcher",
+    "timeline": "7 months",
+    "platform": "visionOS, Meta Quest and iOS",
+    "status": "Shipped"
+  }
 }

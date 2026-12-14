@@ -39,7 +39,7 @@
   ],
   "sections": [
     {
-      "label": "Role & Scope",
+      "label": "Role & scope",
       "blocks": [
         {
           "type": "bento",
@@ -71,25 +71,18 @@
                   ]
                 }
               ]
-            },
-            {
-              "title": "Prototype ladder",
-              "condensed": "Three fidelities, fastest first: voice-enabled Figma flows, CARLA scenarios, then a physical steering and pedal rig.",
-              "source": [
-                {
-                  "type": "paragraph",
-                  "text": "I turned feedback into working prototypes at three fidelities:"
-                },
-                {
-                  "type": "list",
-                  "items": [
-                    "Voice-enabled Figma flows: fast, low-fidelity concept testing.",
-                    "CARLA simulator scenarios: realistic, repeatable driving conditions.",
-                    "Physical steering and pedal rig: paired with updated HUD concepts for hands-on validation."
-                  ]
-                }
-              ]
-            },
+            }
+          ]
+        }
+      ],
+      "chapter": "overview"
+    },
+    {
+      "label": "Studies and prototypes",
+      "blocks": [
+        {
+          "type": "bento",
+          "items": [
             {
               "title": "Studies I ran",
               "condensed": "I sorted agency research on 100+ drivers into 22 scenarios, then ran a 25-person simulator study, a 35-participant voice-frequency study and a real-car retest.",
@@ -108,10 +101,132 @@
                   ]
                 }
               ]
+            },
+            {
+              "title": "Prototype ladder",
+              "condensed": "Three fidelities, fastest first: voice-enabled Figma flows, CARLA scenarios, then a physical steering and pedal rig.",
+              "source": [
+                {
+                  "type": "paragraph",
+                  "text": "I turned feedback into working prototypes at three fidelities:"
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Voice-enabled Figma flows: fast, low-fidelity concept testing.",
+                    "CARLA simulator scenarios: realistic, repeatable driving conditions.",
+                    "Physical steering and pedal rig: paired with updated HUD concepts for hands-on validation."
+                  ]
+                }
+              ]
             }
           ]
         }
-      ]
+      ],
+      "chapter": "research"
+    },
+    {
+      "label": "Simulation & Testing",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Coaching behavior was pressure-tested in CARLA before touching a real vehicle"
+        },
+        {
+          "type": "paragraph",
+          "text": "With the ML and research teams, I connected coaching designs to CARLA, Woven’s proprietary simulation platform, to run realistic driving scenarios and pressure-test coaching behavior before it reached a real vehicle."
+        },
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/woven/11.jpg",
+              "alt": "",
+              "caption": "Coaching designs connected to CARLA driving scenarios"
+            }
+          ]
+        }
+      ],
+      "chapter": "research"
+    },
+    {
+      "label": "Physical Prototyping",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Physical controls surfaced timing and tone issues a screen-only prototype missed"
+        },
+        {
+          "type": "paragraph",
+          "text": "Feedback moved fast, so my prototypes did too: voice-enabled Figma flows for early concept tests, full simulator scenarios, and a physical rig with a real steering wheel and pedals.\n\nPhysical controls surfaced timing and tone issues a screen-only prototype would never catch. Coaching that feels right in Figma can feel intrusive once your hands are on the wheel."
+        },
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/woven/12.jpg",
+              "alt": "",
+              "caption": "Physical rig with a real steering wheel and pedals"
+            }
+          ]
+        }
+      ],
+      "chapter": "research"
+    },
+    {
+      "label": "How it flows",
+      "blocks": [
+        {
+          "type": "flow",
+          "title": "From vehicle signals to voice coaching",
+          "steps": [
+            {
+              "label": "Live vehicle signals",
+              "detail": "Vehicle SDK and CAN bus feed speed, position and steering input"
+            },
+            {
+              "label": "Updated HUD concepts",
+              "detail": "Guidance stays in sync with actual driving state"
+            },
+            {
+              "label": "Voice coaching",
+              "detail": "Timed to the moment: a stop sign, an intersection, a lane change"
+            }
+          ]
+        }
+      ],
+      "chapter": "flow"
+    },
+    {
+      "label": "Key decisions",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Four calls that shaped the coach"
+        },
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "label": "Voice over screen",
+              "value": "Chose voice coaching over on-screen prompts, because gaze studies showed the screen pulled eyes off the road."
+            },
+            {
+              "label": "Timing by speed",
+              "value": "Chose to time prompts by speed over a fixed distance, because real-car tests showed fixed-distance prompts reached speeding drivers too late."
+            },
+            {
+              "label": "A quieter coach",
+              "value": "Chose a less talkative AI over a chattier one, because 80% of 35 participants preferred it."
+            },
+            {
+              "label": "Physical rig",
+              "value": "Chose to test on a physical steering and pedal rig, not only in Figma, because only the rig surfaced timing and tone problems."
+            }
+          ]
+        }
+      ],
+      "chapter": "decisions"
     },
     {
       "label": "Voice-first UI",
@@ -129,11 +244,13 @@
           "images": [
             {
               "src": "/work/woven/04.png",
-              "alt": ""
+              "alt": "",
+              "caption": "Voice-first coaching layer, timed to the moment it is needed"
             }
           ]
         }
-      ]
+      ],
+      "chapter": "features"
     },
     {
       "label": "Scenario Coverage",
@@ -167,7 +284,35 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "features"
+    },
+    {
+      "label": "Vehicle Integration",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Coaching is grounded in live vehicle signals, not a simulated approximation"
+        },
+        {
+          "type": "paragraph",
+          "text": "I partnered with the software-integration and ML teams to ground the HMI in real vehicle state. Live signals from the Vehicle SDK and CAN bus feed the updated HUD concepts, so guidance stays in sync with actual speed, position and steering input."
+        },
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/woven/09.png",
+              "alt": ""
+            },
+            {
+              "src": "/work/woven/10.png",
+              "alt": ""
+            }
+          ]
+        }
+      ],
+      "chapter": "features"
     },
     {
       "label": "Design System",
@@ -291,107 +436,8 @@
           },
           "wide": true
         }
-      ]
-    },
-    {
-      "label": "Vehicle Integration",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Coaching is grounded in live vehicle signals, not a simulated approximation"
-        },
-        {
-          "type": "paragraph",
-          "text": "I partnered with the software-integration and ML teams to ground the HMI in real vehicle state. Live signals from the Vehicle SDK and CAN bus feed the updated HUD concepts, so guidance stays in sync with actual speed, position and steering input."
-        },
-        {
-          "type": "images",
-          "images": [
-            {
-              "src": "/work/woven/09.png",
-              "alt": ""
-            },
-            {
-              "src": "/work/woven/10.png",
-              "alt": ""
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "label": "Simulation & Testing",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Coaching behavior was pressure-tested in CARLA before touching a real vehicle"
-        },
-        {
-          "type": "paragraph",
-          "text": "With the ML and research teams, I connected coaching designs to CARLA, Woven’s proprietary simulation platform, to run realistic driving scenarios and pressure-test coaching behavior before it reached a real vehicle."
-        },
-        {
-          "type": "images",
-          "images": [
-            {
-              "src": "/work/woven/11.jpg",
-              "alt": ""
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "label": "Physical Prototyping",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Physical controls surfaced timing and tone issues a screen-only prototype missed"
-        },
-        {
-          "type": "paragraph",
-          "text": "Feedback moved fast, so my prototypes did too: voice-enabled Figma flows for early concept tests, full simulator scenarios, and a physical rig with a real steering wheel and pedals.\n\nPhysical controls surfaced timing and tone issues a screen-only prototype would never catch. Coaching that feels right in Figma can feel intrusive once your hands are on the wheel."
-        },
-        {
-          "type": "images",
-          "images": [
-            {
-              "src": "/work/woven/12.jpg",
-              "alt": ""
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "label": "Key decisions",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Four calls that shaped the coach"
-        },
-        {
-          "type": "cards",
-          "cards": [
-            {
-              "label": "Voice over screen",
-              "value": "Chose voice coaching over on-screen prompts, because gaze studies showed the screen pulled eyes off the road."
-            },
-            {
-              "label": "Timing by speed",
-              "value": "Chose to time prompts by speed over a fixed distance, because real-car tests showed fixed-distance prompts reached speeding drivers too late."
-            },
-            {
-              "label": "A quieter coach",
-              "value": "Chose a less talkative AI over a chattier one, because 80% of 35 participants preferred it."
-            },
-            {
-              "label": "Physical rig",
-              "value": "Chose to test on a physical steering and pedal rig, not only in Figma, because only the rig surfaced timing and tone problems."
-            }
-          ]
-        }
-      ]
+      ],
+      "chapter": "features"
     },
     {
       "label": "Hindsight",
@@ -408,7 +454,8 @@
             "Limits: the simulator results come from a 25-person study (40% faster to act on the AI’s guidance with the HMI active) and a 35-participant study (80% preferred a quieter AI). Small samples, so I treat them as signals, not proof."
           ]
         }
-      ]
+      ],
+      "chapter": "outcomes"
     }
   ],
   "unportedComponents": [
@@ -419,5 +466,12 @@
     "Parking Assist",
     "Speed & Gear HUD"
   ],
-  "imageCount": 12
+  "imageCount": 12,
+  "meta": {
+    "company": "Woven by Toyota",
+    "role": "UX engineer",
+    "timeline": "Nov 2025 – Oct 2026",
+    "platform": "Center-screen HMI, simulated on an iPad; CARLA simulator, Vehicle SDK",
+    "status": "Prototype"
+  }
 }

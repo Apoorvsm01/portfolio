@@ -1,6 +1,5 @@
 {
   "slug": "spatialshowroom",
-  "links": [{ "kind": "appstore", "label": "App Store", "href": "https://apps.apple.com/us/app/omnia-spatial-showroom/id6738360996" }],
   "title": "Spatial Showroom",
   "description": "UI design and UX research for the Omnia Virtual Showroom, a Vision Pro car showroom built for a Tesla event in four months and now live on the visionOS App Store.",
   "tags": [
@@ -27,48 +26,28 @@
   "heroImages": [],
   "sections": [
     {
-      "label": "",
-      "blocks": [
-        {
-          "type": "video",
-          "vimeoId": "1095399525"
-        },
-        {
-          "type": "images",
-          "images": [
-            {
-              "src": "/work/spatialshowroom/01.png",
-              "alt": ""
-            },
-            {
-              "src": "/work/spatialshowroom/02.png",
-              "alt": ""
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "label": "Live on the App Store",
+      "label": "The problem",
       "blocks": [
         {
           "type": "paragraph",
           "text": "A Tesla showroom event needed an XR demo that was easy enough to run for about 100 people. Over four months at Omnia, I was UI designer and UX researcher on the app."
+        }
+      ],
+      "chapter": "problem"
+    },
+    {
+      "label": "Showcasing and Testing",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Showcasing and Testing"
         },
         {
           "type": "paragraph",
-          "text": "The Omnia Virtual Showroom is live on the visionOS App Store."
-        },
-        {
-          "type": "images",
-          "images": [
-            {
-              "src": "/work/spatialshowroom/03.png",
-              "alt": ""
-            }
-          ]
+          "text": "The Tesla showroom event aimed to draw potential buyers and people curious about futuristic tech. Visitors needed to see Tesla’s cars and their appeal, along with new tech that would leave them in awe. The app had to be easy to demo to about 100 people, a few minutes each, as a quick plug-and-play setup with minimal setup time."
         }
-      ]
+      ],
+      "chapter": "problem"
     },
     {
       "label": "Research in brief",
@@ -94,10 +73,11 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "research"
     },
     {
-      "label": "How it started",
+      "label": "UX Process",
       "blocks": [
         {
           "type": "heading",
@@ -116,37 +96,36 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "research"
     },
     {
-      "label": "Car viewer",
+      "label": "How it flows",
       "blocks": [
         {
-          "type": "heading",
-          "text": "A realistic, immersive car viewer"
-        },
-        {
-          "type": "paragraph",
-          "text": "A Tesla showroom in your own home. You can view the products life-size and interact with them as if you owned them, and customize the colors, wheel designs and interior features before placing an order."
+          "type": "flow",
+          "title": "From placing the car to ordering",
+          "steps": [
+            {
+              "label": "Place your car",
+              "detail": "The heavy 3D model loads in the background"
+            },
+            {
+              "label": "View it life-size",
+              "detail": "Interact with the car as if you owned it"
+            },
+            {
+              "label": "Customize it",
+              "detail": "Colors, wheel designs and interior features"
+            },
+            {
+              "label": "Place an order",
+              "detail": "Order after customizing in the showroom"
+            }
+          ]
         }
-      ]
-    },
-    {
-      "label": "Tesla - Emerging Tech Event",
-      "blocks": [
-        {
-          "type": "video",
-          "vimeoId": "1048746267"
-        },
-        {
-          "type": "heading",
-          "text": "Showcasing and Testing"
-        },
-        {
-          "type": "paragraph",
-          "text": "The Tesla showroom event aimed to draw potential buyers and people curious about futuristic tech. Visitors needed to see Tesla’s cars and their appeal, along with new tech that would leave them in awe. The app had to be easy to demo to about 100 people, a few minutes each, as a quick plug-and-play setup with minimal setup time."
-        }
-      ]
+      ],
+      "chapter": "flow"
     },
     {
       "label": "Key decisions",
@@ -168,7 +147,75 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "decisions"
+    },
+    {
+      "label": "Spatial Showroom",
+      "blocks": [
+        {
+          "type": "video",
+          "vimeoId": "1095399525"
+        },
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/spatialshowroom/01.png",
+              "alt": ""
+            },
+            {
+              "src": "/work/spatialshowroom/02.png",
+              "alt": ""
+            }
+          ]
+        }
+      ],
+      "chapter": "features"
+    },
+    {
+      "label": "Car viewer",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "A realistic, immersive car viewer"
+        },
+        {
+          "type": "paragraph",
+          "text": "A Tesla showroom in your own home. You can view the products life-size and interact with them as if you owned them, and customize the colors, wheel designs and interior features before placing an order."
+        }
+      ],
+      "chapter": "features"
+    },
+    {
+      "label": "At the Tesla event",
+      "blocks": [
+        {
+          "type": "video",
+          "vimeoId": "1048746267"
+        }
+      ],
+      "chapter": "features"
+    },
+    {
+      "label": "Live on the App Store",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Omnia Virtual Showroom is live on the visionOS App Store."
+        },
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/spatialshowroom/03.png",
+              "alt": "",
+              "caption": "The Omnia Virtual Showroom, live on the visionOS App Store"
+            }
+          ]
+        }
+      ],
+      "chapter": "outcomes"
     },
     {
       "label": "Hindsight",
@@ -184,9 +231,17 @@
             "“Demo to about 100 people” was the requirement the design had to meet, not a result I measured."
           ]
         }
-      ]
+      ],
+      "chapter": "outcomes"
     }
   ],
   "unportedComponents": [],
-  "imageCount": 6
+  "imageCount": 6,
+  "meta": {
+    "company": "Omnia",
+    "role": "UI designer and UX researcher",
+    "timeline": "4 months",
+    "platform": "visionOS, Meta Quest and iOS",
+    "status": "Shipped"
+  }
 }

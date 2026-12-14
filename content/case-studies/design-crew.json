@@ -1,6 +1,5 @@
 {
   "slug": "design-crew",
-  "links": [{ "kind": "github", "label": "GitHub", "href": "https://github.com/Apoorvsm01/fleet-console" }],
   "title": "Design-crew",
   "description": "An agent pipeline I built to re-create the Fleet Console concept: small agents, human gates, and a logged decision at every step.",
   "tags": [
@@ -36,21 +35,61 @@
   ],
   "sections": [
     {
-      "label": "How it works",
+      "label": "The problem",
       "blocks": [
         {
           "type": "paragraph",
           "text": "Re-creating a design concept takes many steps, and chat history is a poor memory. I designed this pipeline of small agents and made every call at its two human gates."
-        },
+        }
+      ],
+      "chapter": "problem"
+    },
+    {
+      "label": "How it flows",
+      "blocks": [
         {
-          "type": "figure",
-          "image": {
-            "src": "/work/design-crew/pipeline.svg",
-            "alt": "Design-crew pipeline diagram. Brief (designer and Opus) to domain modeler, IA architect, human gate 1, system designer, parallel builders, token linter and UX critic with fix rounds, human gate 2, storyteller, honesty checker, published. Every agent appends to a shared ledger of decisions.md and metrics.md."
-          },
-          "wide": true,
-          "caption": "Each arrow is a file one agent hands the next."
-        },
+          "type": "flow",
+          "title": "One brief to a published concept",
+          "steps": [
+            {
+              "label": "Brief",
+              "detail": "Designer and Opus"
+            },
+            {
+              "label": "Domain model and IA",
+              "detail": "Domain modeler, then IA architect"
+            },
+            {
+              "label": "Human gate 1",
+              "detail": "I choose the IA"
+            },
+            {
+              "label": "Build",
+              "detail": "System designer, then parallel builders"
+            },
+            {
+              "label": "Critique and fix rounds",
+              "detail": "Token linter and UX critic"
+            },
+            {
+              "label": "Human gate 2",
+              "detail": "I review the screens"
+            },
+            {
+              "label": "Story and honesty check",
+              "detail": "Storyteller, then honesty checker"
+            },
+            {
+              "label": "Published"
+            }
+          ]
+        }
+      ],
+      "chapter": "flow"
+    },
+    {
+      "label": "Agents pass files, not chat history",
+      "blocks": [
         {
           "type": "heading",
           "text": "Agents pass files, not chat history"
@@ -59,7 +98,8 @@
           "type": "paragraph",
           "text": "Each agent reads a few small files and writes one. A shared ledger of decisions and metrics is the memory."
         }
-      ]
+      ],
+      "chapter": "decisions"
     },
     {
       "label": "Where I decide",
@@ -81,7 +121,23 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "decisions"
+    },
+    {
+      "label": "How it works",
+      "blocks": [
+        {
+          "type": "figure",
+          "image": {
+            "src": "/work/design-crew/pipeline.svg",
+            "alt": "Design-crew pipeline diagram. Brief (designer and Opus) to domain modeler, IA architect, human gate 1, system designer, parallel builders, token linter and UX critic with fix rounds, human gate 2, storyteller, honesty checker, published. Every agent appends to a shared ledger of decisions.md and metrics.md."
+          },
+          "wide": true,
+          "caption": "Each arrow is a file one agent hands the next."
+        }
+      ],
+      "chapter": "features"
     },
     {
       "label": "Routing",
@@ -115,7 +171,8 @@
           "type": "paragraph",
           "text": "Opus and I wrote the brief and made the gate calls; Opus tokens aren't logged."
         }
-      ]
+      ],
+      "chapter": "outcomes"
     },
     {
       "label": "What it caught",
@@ -158,7 +215,8 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "outcomes"
     },
     {
       "label": "Limits",
@@ -179,10 +237,18 @@
           "type": "paragraph",
           "text": "The result is [Fleet Console](/work/fleet-console/). Code: [GitHub](https://github.com/Apoorvsm01/fleet-console)."
         }
-      ]
+      ],
+      "chapter": "outcomes"
     }
   ],
   "unportedComponents": [],
   "imageCount": 0,
-  "heroFit": "contain"
+  "heroFit": "contain",
+  "meta": {
+    "company": "Personal project",
+    "role": "Designer of the pipeline",
+    "timeline": "Built afterward, for the Fleet Console re-creation",
+    "platform": "Claude agents (Opus, Sonnet, Haiku) reading and writing small files",
+    "status": "Built"
+  }
 }

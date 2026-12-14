@@ -27,46 +27,14 @@
   "heroImages": [],
   "sections": [
     {
-      "label": "",
+      "label": "The problem",
       "blocks": [
         {
           "type": "paragraph",
           "text": "Tutorials on a flat screen make people stop and switch between the content and the task. Over four months at Omnia, I was UI designer and UX researcher on How2To: step-by-step tutorials that sit in the room with you on Vision Pro, Meta Quest and iOS."
-        },
-        {
-          "type": "video",
-          "vimeoId": "1095788946"
-        },
-        {
-          "type": "images",
-          "images": [
-            {
-              "src": "/work/how2to/01.svg",
-              "alt": ""
-            },
-            {
-              "src": "/work/how2to/02.png",
-              "alt": ""
-            },
-            {
-              "src": "/work/how2to/03.png",
-              "alt": ""
-            },
-            {
-              "src": "/work/how2to/04.png",
-              "alt": ""
-            },
-            {
-              "src": "/work/how2to/05.png",
-              "alt": ""
-            },
-            {
-              "src": "/work/how2to/06.png",
-              "alt": ""
-            }
-          ]
         }
-      ]
+      ],
+      "chapter": "problem"
     },
     {
       "label": "Research Methods",
@@ -155,81 +123,36 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "research"
     },
     {
-      "label": "Voice-first UI",
+      "label": "How it flows",
       "blocks": [
         {
-          "type": "heading",
-          "text": "Voice that stays out of the way"
-        },
-        {
-          "type": "paragraph",
-          "text": "I designed a voice-first interaction model that avoids cognitive overload by keeping only the most contextually relevant commands. On Vision Pro, the voice layer acts as a spatial tutorial assistant: it generates steps enriched with task-specific videos and images, so users can focus on the hands-on activity. The design follows minimalism and keeps the flow continuous in 3D space."
-        }
-      ]
-    },
-    {
-      "label": "Empathetic Design",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Tutorial Preview Page"
-        },
-        {
-          "type": "paragraph",
-          "text": "Once the AI generates a tutorial, this page lets the user review the results, sources and ingredients, and check they have the right tools before starting.\nIf they don’t approve, they can open “Browse” or “See More”, or use voice search to regenerate with a new prompt. “Continue” opens the immersive viewer."
-        }
-      ]
-    },
-    {
-      "label": "Tutorial Views",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Immersive + Condensed Views"
-        },
-        {
-          "type": "paragraph",
-          "text": "I designed two viewer sizes. The immersive view keeps users focused on a single task. The condensed view shows more information and leaves room for other apps. In user testing, we found people used to spatial interfaces keep 3-4 applications in view, and the condensed view suits them. It is also in demand in B2B settings, where worker efficiency matters more than immersion."
-        }
-      ]
-    },
-    {
-      "label": "Tutorial Gallery",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Expansive Gallery view"
-        },
-        {
-          "type": "paragraph",
-          "text": "I organized generated tutorials into easy-to-navigate sections such as “Food”, “DIY” and “Technology”, using distinct, colorful cards so each tutorial is easy to find and pleasant to browse."
-        }
-      ]
-    },
-    {
-      "label": "Video Controls",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Reimagined Media Control"
-        },
-        {
-          "type": "paragraph",
-          "text": "How2To does more than the native media controls allow, so I redesigned them. From left to right: Steps, access to tutorials, a toggle for the viewer mode, show or hide ingredients, and information sources.\n\nThe controls keep a small footprint, so they save space without losing functionality."
-        },
-        {
-          "type": "images",
-          "images": [
+          "type": "flow",
+          "title": "From a request to the viewer",
+          "steps": [
             {
-              "src": "/work/how2to/07.png",
-              "alt": ""
+              "label": "Ask by voice",
+              "detail": "Voice search or a new prompt starts a tutorial"
+            },
+            {
+              "label": "AI generates the tutorial",
+              "detail": "Steps enriched with task-specific videos and images"
+            },
+            {
+              "label": "Review the preview",
+              "detail": "Check results, sources, ingredients and tools before starting"
+            },
+            {
+              "label": "Continue to the viewer",
+              "detail": "Immersive view, or condensed to leave room for other apps"
             }
           ]
         }
-      ]
+      ],
+      "chapter": "flow"
     },
     {
       "label": "Key decisions",
@@ -255,7 +178,127 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "decisions"
+    },
+    {
+      "label": "How2To in use",
+      "blocks": [
+        {
+          "type": "video",
+          "vimeoId": "1095788946"
+        },
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/how2to/01.svg",
+              "alt": ""
+            },
+            {
+              "src": "/work/how2to/02.png",
+              "alt": ""
+            },
+            {
+              "src": "/work/how2to/03.png",
+              "alt": ""
+            },
+            {
+              "src": "/work/how2to/04.png",
+              "alt": ""
+            },
+            {
+              "src": "/work/how2to/05.png",
+              "alt": ""
+            },
+            {
+              "src": "/work/how2to/06.png",
+              "alt": ""
+            }
+          ]
+        }
+      ],
+      "chapter": "features"
+    },
+    {
+      "label": "Voice-first UI",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Voice that stays out of the way"
+        },
+        {
+          "type": "paragraph",
+          "text": "I designed a voice-first interaction model that avoids cognitive overload by keeping only the most contextually relevant commands. On Vision Pro, the voice layer acts as a spatial tutorial assistant: it generates steps enriched with task-specific videos and images, so users can focus on the hands-on activity. The design follows minimalism and keeps the flow continuous in 3D space."
+        }
+      ],
+      "chapter": "features"
+    },
+    {
+      "label": "Tutorial Preview Page",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Tutorial Preview Page"
+        },
+        {
+          "type": "paragraph",
+          "text": "Once the AI generates a tutorial, this page lets the user review the results, sources and ingredients, and check they have the right tools before starting.\nIf they don’t approve, they can open “Browse” or “See More”, or use voice search to regenerate with a new prompt. “Continue” opens the immersive viewer."
+        }
+      ],
+      "chapter": "features"
+    },
+    {
+      "label": "Tutorial Views",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Immersive + Condensed Views"
+        },
+        {
+          "type": "paragraph",
+          "text": "I designed two viewer sizes. The immersive view keeps users focused on a single task. The condensed view shows more information and leaves room for other apps. In user testing, we found people used to spatial interfaces keep 3-4 applications in view, and the condensed view suits them. It is also in demand in B2B settings, where worker efficiency matters more than immersion."
+        }
+      ],
+      "chapter": "features"
+    },
+    {
+      "label": "Tutorial Gallery",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Expansive Gallery view"
+        },
+        {
+          "type": "paragraph",
+          "text": "I organized generated tutorials into easy-to-navigate sections such as “Food”, “DIY” and “Technology”, using distinct, colorful cards so each tutorial is easy to find and pleasant to browse."
+        }
+      ],
+      "chapter": "features"
+    },
+    {
+      "label": "Video Controls",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Reimagined Media Control"
+        },
+        {
+          "type": "paragraph",
+          "text": "How2To does more than the native media controls allow, so I redesigned them. From left to right: Steps, access to tutorials, a toggle for the viewer mode, show or hide ingredients, and information sources.\n\nThe controls keep a small footprint, so they save space without losing functionality."
+        },
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/how2to/07.png",
+              "alt": "",
+              "caption": "Redesigned media controls: steps, viewer mode, ingredients and sources"
+            }
+          ]
+        }
+      ],
+      "chapter": "features"
     },
     {
       "label": "Hindsight",
@@ -271,9 +314,17 @@
             "I have no outcome metrics for How2To, such as task completion or time on task. What I can show is the design and the research behind it."
           ]
         }
-      ]
+      ],
+      "chapter": "outcomes"
     }
   ],
   "unportedComponents": [],
-  "imageCount": 7
+  "imageCount": 7,
+  "meta": {
+    "company": "Omnia",
+    "role": "UI designer and UX researcher",
+    "timeline": "4 months",
+    "platform": "visionOS, Meta Quest and iOS",
+    "status": "Shipped"
+  }
 }

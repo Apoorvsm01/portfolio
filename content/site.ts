@@ -123,10 +123,10 @@ export const site = {
     ],
     // Chapter rows: a short underlined term that links into the case study, and one line about it.
     chapters: [
-      { term: "Research", href: "/work/woven/#section-0", line: "Research on 100+ drivers, sorted into 22 driving scenarios." },
-      { term: "Voice first", href: "/work/woven/#section-1", line: "Coaching by voice, after gaze studies showed the screen pulled eyes off the road." },
-      { term: "Simulator", href: "/work/woven/#section-5", line: "A Python bridge from CARLA to an iPad HMI, with real steering, pedals and CAN signals." },
-      { term: "Design system", href: "/work/woven/#section-3", line: "One Figma system now shared by Woven, TRI, TMNA and TCNA." },
+      { term: "Research", href: "/work/woven/#research", line: "Research on 100+ drivers, sorted into 22 driving scenarios." },
+      { term: "Voice first", href: "/work/woven/#features", line: "Coaching by voice, after gaze studies showed the screen pulled eyes off the road." },
+      { term: "Simulator", href: "/work/woven/#flow", line: "A Python bridge from CARLA to an iPad HMI, with real steering, pedals and CAN signals." },
+      { term: "Design system", href: "/work/woven/#features", line: "One Figma system now shared by Woven, TRI, TMNA and TCNA." },
     ],
     related: ["fleet-console"],
   },

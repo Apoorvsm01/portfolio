@@ -43,334 +43,14 @@
   ],
   "sections": [
     {
-      "label": "",
+      "label": "After the study",
       "blocks": [
-        {
-          "type": "heading",
-          "text": "SynCare AI"
-        },
-        {
-          "type": "paragraph",
-          "text": "Health records are hard to read, and patients work to make sense of them. Over 10 weeks at Patched Reality, I was a UX design and research collaborator on SynCare: an AI chat and personalized dashboard that explain records in plain, human-like language. Every figure below labeled “Design target” is a goal set during design, not a measured result."
-        },
         {
           "type": "paragraph",
           "text": "After the 10-week study I kept going. I rebuilt SynCare as a working iPhone app for the iPhone Duo, taking the research and the high-fidelity screens as the spec. The sections below cover that second phase. It is a concept app that runs on the Duo simulator, not a released product."
         }
-      ]
-    },
-    {
-      "label": "Goals",
-      "blocks": [
-        {
-          "type": "list",
-          "items": [
-            "Centralize personal health data",
-            "Empower users through visibility and control",
-            "Enable early risk detection with AI-driven insights",
-            "Build trust through security and compliance (HIPAA readiness)"
-          ]
-        }
-      ]
-    },
-    {
-      "label": "Research in brief",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Seven patients, three clinicians and the literature"
-        },
-        {
-          "type": "list",
-          "items": [
-            "I audited existing EHR platforms and interviewed 7 patients and 3 clinicians about data access and coordination. The high-need use cases were chronic condition management, medication adherence and preventive screening.",
-            "I reviewed academic work on digital twins, personalization and context-aware design (Katsoulakis et al., 2024) and on AI ethics in health systems (Huang et al., 2022). It made trust and psychological safety core UX requirements, not only ethical ones.",
-            "I built low- to high-fidelity mobile prototypes: the conversational interface, a modular UI system for dashboards, summaries and alerts, a health timeline, AI-powered risk cards, a lab result normalizer and claims-integrated treatment suggestions.",
-            "I used the prototypes for stakeholder feedback and for usability evaluations of clarity, emotional support and personalization. This study reports no results from them."
-          ]
-        }
-      ]
-    },
-    {
-      "label": "Welcome Screen",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Instant Clarity + Trust"
-        },
-        {
-          "type": "paragraph",
-          "text": "SynCare AI aims for instant clarity and trust. A clean layout, strong brand presence and action-driven CTAs set the tone for onboarding, and guide people to value with minimal friction, which matters for a health app where trust, simplicity and control are critical."
-        },
-        {
-          "type": "cards",
-          "cards": [
-            {
-              "label": "Time to action",
-              "value": "Design target: under 5 seconds to the first meaningful click"
-            },
-            {
-              "label": "Click-through rate",
-              "value": "Design target: 65-75% with strong CTA placement"
-            },
-            {
-              "label": "Bounce rate",
-              "value": "Design target: down by more than 20% when an intro carousel follows the welcome screen"
-            },
-            {
-              "label": "Cognitive load",
-              "value": "By design: only 3 UI elements (logo, tagline, CTA)"
-            }
-          ]
-        },
-        {
-          "type": "images",
-          "images": [
-            {
-              "src": "/work/syncare-ai-health/02.png",
-              "alt": ""
-            },
-            {
-              "src": "/work/syncare-ai-health/03.png",
-              "alt": ""
-            },
-            {
-              "src": "/work/syncare-ai-health/04.png",
-              "alt": ""
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "label": "AI Chat",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Converse with all your health apps"
-        },
-        {
-          "type": "paragraph",
-          "text": "AI Chat turns static health data into natural, human-like dialogue. It lets users recall past appointments, track medication, and review fitness and vitals history. They can ask follow-up questions, get summarized reports and take quick actions, all in one thread."
-        },
-        {
-          "type": "heading",
-          "text": "Design rationale"
-        },
-        {
-          "type": "paragraph",
-          "text": "The chat gives users clarity without requiring clinical literacy. Questions lower the friction, while structured information such as medication logs and appointment summaries stays within reach. It also connects past records to next actions."
-        },
-        {
-          "type": "images",
-          "images": [
-            {
-              "src": "/work/syncare-ai-health/05.png",
-              "alt": ""
-            },
-            {
-              "src": "/work/syncare-ai-health/06.png",
-              "alt": ""
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "label": "Home Page",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "AI Powered Vitals + Medication Dashboard"
-        },
-        {
-          "type": "paragraph",
-          "text": "Design bet: AI-driven predictions earn more trust when paired with human-readable explanations."
-        },
-        {
-          "type": "paragraph",
-          "text": "The dashboard surfaces real-time health insights that are personalized, context-rich and actionable. Each screen adapts to its data sources, giving tailored summaries, timely medication reminders and AI-generated insights in a friendly, non-clinical interface."
-        },
-        {
-          "type": "heading",
-          "text": "Design rationale"
-        },
-        {
-          "type": "paragraph",
-          "text": "The flow balances critical health data (blood glucose, vitals, meds) with human-centered messaging (“Hi, Lola!”). Microcopy explains why something is flagged, and AI tips and upcoming tasks suggest proactive care. The aim is less overwhelm, more trust and healthier habits."
-        },
-        {
-          "type": "images",
-          "images": [
-            {
-              "src": "/work/syncare-ai-health/07.png",
-              "alt": ""
-            },
-            {
-              "src": "/work/syncare-ai-health/08.png",
-              "alt": ""
-            }
-          ]
-        },
-        {
-          "type": "cards",
-          "cards": [
-            {
-              "label": "Daily check-in time",
-              "value": "Design target: under 60 seconds for a complete overview"
-            },
-            {
-              "label": "Info density",
-              "value": "By design: 3 key data blocks per scroll, with low visual noise"
-            },
-            {
-              "label": "CTA clarity",
-              "value": "By design: one primary interaction path per panel"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "label": "Vitals",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "A Deep dive into Vitals"
-        },
-        {
-          "type": "paragraph",
-          "text": "The vitals screen gives a quick, reassuring overview of key health stats, with contextual support when something is off. When blood glucose is high, the UI responds with calm messaging and clear, actionable tips, so users feel informed rather than alarmed. A consistent card structure supports habit formation and quick scanning."
-        },
-        {
-          "type": "heading",
-          "text": "Design rationale"
-        },
-        {
-          "type": "paragraph",
-          "text": "It combines medical accuracy with emotional support, using friendly language and visual clarity to encourage positive behavior. The experience is personalized and educational without being overwhelming."
-        },
-        {
-          "type": "images",
-          "images": [
-            {
-              "src": "/work/syncare-ai-health/09.png",
-              "alt": ""
-            },
-            {
-              "src": "/work/syncare-ai-health/10.png",
-              "alt": ""
-            }
-          ]
-        },
-        {
-          "type": "cards",
-          "cards": [
-            {
-              "label": "Behavioral tips",
-              "value": "Design target: +35% uptake when paired with elevated readings"
-            },
-            {
-              "label": "App abandonment",
-              "value": "Design target: more than 25% lower after alert events"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "label": "Fitness",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Your personal AI fitness coach"
-        },
-        {
-          "type": "paragraph",
-          "text": "The fitness page gives daily movement insights, hydration levels and exercise logs, paired with personalized AI recommendations. Step count, distance, calories and yoga time appear alongside motivational tips and daily notes."
-        },
-        {
-          "type": "heading",
-          "text": "Design rationale"
-        },
-        {
-          "type": "paragraph",
-          "text": "Encouraging feedback reinforces positive behavior, and key activity metrics stay glanceable. User-written daily notes support self-reflection and accountability, closing the loop between awareness and action."
-        },
-        {
-          "type": "images",
-          "images": [
-            {
-              "src": "/work/syncare-ai-health/11.png",
-              "alt": ""
-            },
-            {
-              "src": "/work/syncare-ai-health/12.png",
-              "alt": ""
-            }
-          ]
-        },
-        {
-          "type": "cards",
-          "cards": [
-            {
-              "label": "Trust signals",
-              "value": "Design intent: a human-like tone and accurate memory to build trust and retention"
-            },
-            {
-              "label": "Engagement rate",
-              "value": "Design target: +50% vs a standard record view"
-            },
-            {
-              "label": "Less confusion",
-              "value": "Design target: more than 45% less confusion about prescriptions among patients"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "label": "Key decisions",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Three calls that shaped SynCare"
-        },
-        {
-          "type": "cards",
-          "cards": [
-            {
-              "label": "Trust as a requirement",
-              "value": "Chose to treat trust and psychological safety as core design requirements, because the literature framed them as essential UX considerations, not just ethical ones."
-            },
-            {
-              "label": "Chat with structure",
-              "value": "Chose a conversational interface that keeps structured information such as medication logs and appointment summaries within reach, because users need clarity without clinical literacy."
-            },
-            {
-              "label": "Calm explanations",
-              "value": "Chose calm messaging and microcopy that says why something is flagged, because users should feel informed rather than alarmed."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "label": "Hindsight",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "Limits"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Every figure labeled “Design target” was a goal I set during design. None was measured, and this study reports no results from the usability evaluations.",
-            "Goals such as HIPAA readiness describe the direction of the design. They are not a claim of compliance.",
-            "I worked on this as a UX design and research collaborator for 10 weeks, so the study shows the research and the design, not the product’s outcomes."
-          ]
-        }
-      ]
+      ],
+      "chapter": "overview"
     },
     {
       "label": "Phase 2: the Duo continuation",
@@ -417,47 +97,57 @@
           "caption": "Home on the open Duo: the body stage on the left, today's readings on the right. Simulator capture with synthetic sample data.",
           "wide": true
         }
-      ]
+      ],
+      "chapter": "overview"
     },
     {
-      "label": "The body stage",
+      "label": "SynCare AI",
       "blocks": [
         {
           "type": "heading",
-          "text": "A twin that reads as light, not anatomy"
+          "text": "SynCare AI"
         },
         {
           "type": "paragraph",
-          "text": "The research said avoid clinical visuals, and that the figure should read at any age. So the body is a translucent teal glass shell: rim light at the silhouette, almost clear facing you, a slow turn and a six-second breathing glow. No organs, no skeleton. You can drag to rotate."
-        },
-        {
-          "type": "paragraph",
-          "text": "At most three callouts: a dot on the body, a thin line, then the number, unit, label and source, for example “67 BPM, Resting heart rate, Apple Health”. The reading furthest from your usual gets the one soft-red dot. The others are teal. Tap a callout and its detail opens in the other pane."
-        },
-        {
-          "type": "paragraph",
-          "text": "With Reduce Motion on, the turn and the breathing stop and the figure holds a static three-quarter pose."
-        },
-        {
-          "type": "paragraph",
-          "text": "I built it twice: first as a three.js prototype to approve the look in Figma, then in Metal inside the app, restyled from an earlier organ-based HUD. Review notes caught the detail that was off: faint eye and mouth rings on the head, fixed with a mask."
-        },
-        {
-          "type": "loop",
-          "src": "/work/syncare-ai-health/duo/body-stage.mp4",
-          "poster": "/work/syncare-ai-health/duo/body-stage-poster.jpg",
-          "caption": "The body stage in the web prototype: idle glow and three reading callouts for sleep, resting heart rate and glucose. Gentle idle motion only, not a full turn."
-        },
-        {
-          "type": "figure",
-          "image": {
-            "src": "/work/syncare-ai-health/duo/body-stage-three-sizes.png",
-            "alt": "The prototype body stage at three sizes: a compact phone card with the figure above a list of three readings, a tall card with the figure and three callouts, and a wide card with the same callouts. The glass-like teal figure has one soft-red dot for the reading furthest from usual."
-          },
-          "caption": "The same body stage at three sizes, from the prototype. Reading values and sources are sample data.",
-          "wide": true
+          "text": "Health records are hard to read, and patients work to make sense of them. Over 10 weeks at Patched Reality, I was a UX design and research collaborator on SynCare: an AI chat and personalized dashboard that explain records in plain, human-like language. Every figure below labeled “Design target” is a goal set during design, not a measured result."
         }
-      ]
+      ],
+      "chapter": "problem"
+    },
+    {
+      "label": "Goals",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Centralize personal health data",
+            "Empower users through visibility and control",
+            "Enable early risk detection with AI-driven insights",
+            "Build trust through security and compliance (HIPAA readiness)"
+          ]
+        }
+      ],
+      "chapter": "problem"
+    },
+    {
+      "label": "Research in brief",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Seven patients, three clinicians and the literature"
+        },
+        {
+          "type": "list",
+          "items": [
+            "I audited existing EHR platforms and interviewed 7 patients and 3 clinicians about data access and coordination. The high-need use cases were chronic condition management, medication adherence and preventive screening.",
+            "I reviewed academic work on digital twins, personalization and context-aware design (Katsoulakis et al., 2024) and on AI ethics in health systems (Huang et al., 2022). It made trust and psychological safety core UX requirements, not only ethical ones.",
+            "I built low- to high-fidelity mobile prototypes: the conversational interface, a modular UI system for dashboards, summaries and alerts, a health timeline, AI-powered risk cards, a lab result normalizer and claims-integrated treatment suggestions.",
+            "I used the prototypes for stakeholder feedback and for usability evaluations of clarity, emotional support and personalization. This study reports no results from them."
+          ]
+        }
+      ],
+      "chapter": "research",
+      "part": "Phase 1"
     },
     {
       "label": "Research to requirements",
@@ -512,7 +202,109 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "research",
+      "part": "Phase 2"
+    },
+    {
+      "label": "Building with AI agents",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "I directed, agents built"
+        },
+        {
+          "type": "paragraph",
+          "text": "I built the app in a multi-agent workflow. A lead model held the direction and did the reviewing. Cheaper models (Sonnet and Haiku) and the Gemini command-line tool “agy” did the implementation, and Haiku ran the test gates. My job was the creative decisions, the briefs and the final yes."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Briefs came from design, not from code: each task named a frame to match. “No screen is coded without a frame or draft to match.”",
+            "Parallel lanes: separate git worktrees, one agent each, atomic commits, nothing merged until reviewed.",
+            "One simulator, one lock: agents took a lock before touching the Duo simulator so they never collided.",
+            "Reviewed, not trusted: I read the diffs, ran the gates, and compared screenshots with the Figma frames. One agent's output was read line by line because the safety classifier was unavailable while it ran."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It did not always go smoothly. agy failed twice on file permissions when headless, so I pasted the spec into the prompt instead. Reviews caught a tab rail covering the right pane, and a Home header that did not match the frame. I sent them back with notes."
+        },
+        {
+          "type": "heading",
+          "text": "Audits through design skills"
+        },
+        {
+          "type": "paragraph",
+          "text": "Between build rounds I ran audits with design skills, each producing a ticketed report and not a rewrite:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "iPhone Duo readiness and design review: a posture-by-posture audit. It found the build did not yet know the Duo existed: the tab bar, fold and body stage were all missing. That became tickets for two-pane layouts, a fold band, and the body stage.",
+            "Improve-animations: a motion audit. Motion was only press feedback and a cross-fade, so I added a motion pass: spring press, staggered entrance, chart draw, numeric roll, with Reduce Motion respected.",
+            "Design taste: every screen scored 0 to 10 on type, spacing, colour, density, alignment, icons, imagery and motion.",
+            "A 12-rule “premium feel” checklist, taken from a creator's video on why apps feel cheap: legal copy near commitment, empty states with a way out, success states, specific errors, no bare spinners, never ask for what the app knows, and more."
+          ]
+        }
+      ],
+      "chapter": "research",
+      "part": "Phase 2"
+    },
+    {
+      "label": "How it flows",
+      "blocks": [
+        {
+          "type": "flow",
+          "title": "First launch to seeing your own data",
+          "steps": [
+            {
+              "label": "Welcome",
+              "detail": "The intro as one pager, sign-in deferred"
+            },
+            {
+              "label": "Connect Apple Health",
+              "detail": "A path with no typing"
+            },
+            {
+              "label": "System sheet"
+            },
+            {
+              "label": "Home",
+              "detail": "Questions inline on Home"
+            }
+          ]
+        }
+      ],
+      "chapter": "flow"
+    },
+    {
+      "label": "Key decisions",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Three calls that shaped SynCare"
+        },
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "label": "Trust as a requirement",
+              "value": "Chose to treat trust and psychological safety as core design requirements, because the literature framed them as essential UX considerations, not just ethical ones."
+            },
+            {
+              "label": "Chat with structure",
+              "value": "Chose a conversational interface that keeps structured information such as medication logs and appointment summaries within reach, because users need clarity without clinical literacy."
+            },
+            {
+              "label": "Calm explanations",
+              "value": "Chose calm messaging and microcopy that says why something is flagged, because users should feel informed rather than alarmed."
+            }
+          ]
+        }
+      ],
+      "chapter": "decisions",
+      "part": "Phase 1"
     },
     {
       "label": "Creative direction",
@@ -546,19 +338,314 @@
           "images": [
             {
               "src": "/work/syncare-ai-health/duo/figma-highfi-home.png",
-              "alt": "The high-fidelity Figma Home frame on a phone: dark green header with a greeting, a Summary section with blood glucose, resting heart rate and blood pressure cards, today's appointment and medication, and an Ask me anything field above a five-tab bar."
+              "alt": "The high-fidelity Figma Home frame on a phone: dark green header with a greeting, a Summary section with blood glucose, resting heart rate and blood pressure cards, today's appointment and medication, and an Ask me anything field above a five-tab bar.",
+              "caption": "Figma Home frame: dark green header, summary cards, Ask me anything"
             },
             {
               "src": "/work/syncare-ai-health/duo/figma-highfi-vitals.png",
-              "alt": "The high-fidelity Figma Vitals frame on a phone."
+              "alt": "The high-fidelity Figma Vitals frame on a phone.",
+              "caption": "Figma Vitals frame on a phone"
             },
             {
               "src": "/work/syncare-ai-health/duo/figma-highfi-chat.png",
-              "alt": "The high-fidelity Figma AI Chat frame on a phone."
+              "alt": "The high-fidelity Figma AI Chat frame on a phone.",
+              "caption": "Figma AI Chat frame on a phone"
             }
           ]
         }
-      ]
+      ],
+      "chapter": "decisions",
+      "part": "Phase 2"
+    },
+    {
+      "label": "Welcome Screen",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Instant Clarity + Trust"
+        },
+        {
+          "type": "paragraph",
+          "text": "SynCare AI aims for instant clarity and trust. A clean layout, strong brand presence and action-driven CTAs set the tone for onboarding, and guide people to value with minimal friction, which matters for a health app where trust, simplicity and control are critical."
+        },
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "label": "Time to action",
+              "value": "Design target: under 5 seconds to the first meaningful click"
+            },
+            {
+              "label": "Click-through rate",
+              "value": "Design target: 65-75% with strong CTA placement"
+            },
+            {
+              "label": "Bounce rate",
+              "value": "Design target: down by more than 20% when an intro carousel follows the welcome screen"
+            },
+            {
+              "label": "Cognitive load",
+              "value": "By design: only 3 UI elements (logo, tagline, CTA)"
+            }
+          ]
+        },
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/syncare-ai-health/02.png",
+              "alt": ""
+            },
+            {
+              "src": "/work/syncare-ai-health/03.png",
+              "alt": ""
+            },
+            {
+              "src": "/work/syncare-ai-health/04.png",
+              "alt": ""
+            }
+          ]
+        }
+      ],
+      "chapter": "features",
+      "part": "Phase 1"
+    },
+    {
+      "label": "AI Chat",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Converse with all your health apps"
+        },
+        {
+          "type": "paragraph",
+          "text": "AI Chat turns static health data into natural, human-like dialogue. It lets users recall past appointments, track medication, and review fitness and vitals history. They can ask follow-up questions, get summarized reports and take quick actions, all in one thread."
+        },
+        {
+          "type": "heading",
+          "text": "Design rationale"
+        },
+        {
+          "type": "paragraph",
+          "text": "The chat gives users clarity without requiring clinical literacy. Questions lower the friction, while structured information such as medication logs and appointment summaries stays within reach. It also connects past records to next actions."
+        },
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/syncare-ai-health/05.png",
+              "alt": ""
+            },
+            {
+              "src": "/work/syncare-ai-health/06.png",
+              "alt": ""
+            }
+          ]
+        }
+      ],
+      "chapter": "features",
+      "part": "Phase 1"
+    },
+    {
+      "label": "Home Page",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "AI Powered Vitals + Medication Dashboard"
+        },
+        {
+          "type": "paragraph",
+          "text": "Design bet: AI-driven predictions earn more trust when paired with human-readable explanations."
+        },
+        {
+          "type": "paragraph",
+          "text": "The dashboard surfaces real-time health insights that are personalized, context-rich and actionable. Each screen adapts to its data sources, giving tailored summaries, timely medication reminders and AI-generated insights in a friendly, non-clinical interface."
+        },
+        {
+          "type": "heading",
+          "text": "Design rationale"
+        },
+        {
+          "type": "paragraph",
+          "text": "The flow balances critical health data (blood glucose, vitals, meds) with human-centered messaging (“Hi, Lola!”). Microcopy explains why something is flagged, and AI tips and upcoming tasks suggest proactive care. The aim is less overwhelm, more trust and healthier habits."
+        },
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/syncare-ai-health/07.png",
+              "alt": ""
+            },
+            {
+              "src": "/work/syncare-ai-health/08.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "label": "Daily check-in time",
+              "value": "Design target: under 60 seconds for a complete overview"
+            },
+            {
+              "label": "Info density",
+              "value": "By design: 3 key data blocks per scroll, with low visual noise"
+            },
+            {
+              "label": "CTA clarity",
+              "value": "By design: one primary interaction path per panel"
+            }
+          ]
+        }
+      ],
+      "chapter": "features",
+      "part": "Phase 1"
+    },
+    {
+      "label": "Vitals",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "A Deep dive into Vitals"
+        },
+        {
+          "type": "paragraph",
+          "text": "The vitals screen gives a quick, reassuring overview of key health stats, with contextual support when something is off. When blood glucose is high, the UI responds with calm messaging and clear, actionable tips, so users feel informed rather than alarmed. A consistent card structure supports habit formation and quick scanning."
+        },
+        {
+          "type": "heading",
+          "text": "Design rationale"
+        },
+        {
+          "type": "paragraph",
+          "text": "It combines medical accuracy with emotional support, using friendly language and visual clarity to encourage positive behavior. The experience is personalized and educational without being overwhelming."
+        },
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/syncare-ai-health/09.png",
+              "alt": ""
+            },
+            {
+              "src": "/work/syncare-ai-health/10.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "label": "Behavioral tips",
+              "value": "Design target: +35% uptake when paired with elevated readings"
+            },
+            {
+              "label": "App abandonment",
+              "value": "Design target: more than 25% lower after alert events"
+            }
+          ]
+        }
+      ],
+      "chapter": "features",
+      "part": "Phase 1"
+    },
+    {
+      "label": "Fitness",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Your personal AI fitness coach"
+        },
+        {
+          "type": "paragraph",
+          "text": "The fitness page gives daily movement insights, hydration levels and exercise logs, paired with personalized AI recommendations. Step count, distance, calories and yoga time appear alongside motivational tips and daily notes."
+        },
+        {
+          "type": "heading",
+          "text": "Design rationale"
+        },
+        {
+          "type": "paragraph",
+          "text": "Encouraging feedback reinforces positive behavior, and key activity metrics stay glanceable. User-written daily notes support self-reflection and accountability, closing the loop between awareness and action."
+        },
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/syncare-ai-health/11.png",
+              "alt": ""
+            },
+            {
+              "src": "/work/syncare-ai-health/12.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "label": "Trust signals",
+              "value": "Design intent: a human-like tone and accurate memory to build trust and retention"
+            },
+            {
+              "label": "Engagement rate",
+              "value": "Design target: +50% vs a standard record view"
+            },
+            {
+              "label": "Less confusion",
+              "value": "Design target: more than 45% less confusion about prescriptions among patients"
+            }
+          ]
+        }
+      ],
+      "chapter": "features",
+      "part": "Phase 1"
+    },
+    {
+      "label": "The body stage",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "A twin that reads as light, not anatomy"
+        },
+        {
+          "type": "paragraph",
+          "text": "The research said avoid clinical visuals, and that the figure should read at any age. So the body is a translucent teal glass shell: rim light at the silhouette, almost clear facing you, a slow turn and a six-second breathing glow. No organs, no skeleton. You can drag to rotate."
+        },
+        {
+          "type": "paragraph",
+          "text": "At most three callouts: a dot on the body, a thin line, then the number, unit, label and source, for example “67 BPM, Resting heart rate, Apple Health”. The reading furthest from your usual gets the one soft-red dot. The others are teal. Tap a callout and its detail opens in the other pane."
+        },
+        {
+          "type": "paragraph",
+          "text": "With Reduce Motion on, the turn and the breathing stop and the figure holds a static three-quarter pose."
+        },
+        {
+          "type": "paragraph",
+          "text": "I built it twice: first as a three.js prototype to approve the look in Figma, then in Metal inside the app, restyled from an earlier organ-based HUD. Review notes caught the detail that was off: faint eye and mouth rings on the head, fixed with a mask."
+        },
+        {
+          "type": "loop",
+          "src": "/work/syncare-ai-health/duo/body-stage.mp4",
+          "poster": "/work/syncare-ai-health/duo/body-stage-poster.jpg",
+          "caption": "The body stage in the web prototype: idle glow and three reading callouts for sleep, resting heart rate and glucose. Gentle idle motion only, not a full turn."
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "/work/syncare-ai-health/duo/body-stage-three-sizes.png",
+            "alt": "The prototype body stage at three sizes: a compact phone card with the figure above a list of three readings, a tall card with the figure and three callouts, and a wide card with the same callouts. The glass-like teal figure has one soft-red dot for the reading furthest from usual."
+          },
+          "caption": "The same body stage at three sizes, from the prototype. Reading values and sources are sample data.",
+          "wide": true
+        }
+      ],
+      "chapter": "features",
+      "part": "Phase 2"
     },
     {
       "label": "Designing for the iPhone Duo",
@@ -624,19 +711,23 @@
           "images": [
             {
               "src": "/work/syncare-ai-health/duo/home-front-portrait.jpg",
-              "alt": "Home on the outer display in portrait: greeting, the line “Blood glucose is a little above your usual of 120 to 139”, glucose and resting heart rate cards, a floating tab pill and an Ask me anything field."
+              "alt": "Home on the outer display in portrait: greeting, the line “Blood glucose is a little above your usual of 120 to 139”, glucose and resting heart rate cards, a floating tab pill and an Ask me anything field.",
+              "caption": "Home on the outer display, portrait"
             },
             {
               "src": "/work/syncare-ai-health/duo/home-front-landscape.jpg",
-              "alt": "Home on the outer display rotated to landscape: a left rail with a small body figure, greeting and Ask field, and summary cards on the right."
+              "alt": "Home on the outer display rotated to landscape: a left rail with a small body figure, greeting and Ask field, and summary cards on the right.",
+              "caption": "Home on the outer display, landscape, with a left rail"
             },
             {
               "src": "/work/syncare-ai-health/duo/home-open-landscape.jpg",
-              "alt": "Home on the inner display in landscape: the body stage with glucose and heart-rate callouts beside the Summary and Coming up cards."
+              "alt": "Home on the inner display in landscape: the body stage with glucose and heart-rate callouts beside the Summary and Coming up cards.",
+              "caption": "Home on the inner display: body stage beside summary cards"
             },
             {
               "src": "/work/syncare-ai-health/duo/home-bent-portrait.jpg",
-              "alt": "Home in a bent, half-folded posture: the body stage on the left and the summary on the right."
+              "alt": "Home in a bent, half-folded posture: the body stage on the left and the summary on the right.",
+              "caption": "Home in a bent posture: body stage left, summary right"
             }
           ]
         },
@@ -653,7 +744,9 @@
           "type": "paragraph",
           "text": "A note on honesty: the simulator can only fold to the outer display from a script, so the inner postures were checked through the app's own debug harness at each posture's true size. A real fold test is still to do."
         }
-      ]
+      ],
+      "chapter": "features",
+      "part": "Phase 2"
     },
     {
       "label": "The AI",
@@ -724,15 +817,18 @@
           "images": [
             {
               "src": "/work/syncare-ai-health/duo/chat-list-front-portrait.jpg",
-              "alt": "AI Chat landing screen with topic chips and suggested questions."
+              "alt": "AI Chat landing screen with topic chips and suggested questions.",
+              "caption": "AI Chat landing with topic chips and suggested questions"
             },
             {
               "src": "/work/syncare-ai-health/duo/chat-answer-vs-usual-front-portrait.jpg",
-              "alt": "A chat answer comparing the person's glucose with their usual range, with source cards beneath it."
+              "alt": "A chat answer comparing the person's glucose with their usual range, with source cards beneath it.",
+              "caption": "A chat answer comparing glucose to the person's usual range"
             },
             {
               "src": "/work/syncare-ai-health/duo/chat-safety-emergency-front-portrait.jpg",
-              "alt": "The emergency safety reply, “This sounds important”, to a chest-pain message: the same calm layout as other answers, with emergency numbers."
+              "alt": "The emergency safety reply, “This sounds important”, to a chest-pain message: the same calm layout as other answers, with emergency numbers.",
+              "caption": "The calm emergency safety reply to a chest-pain message"
             }
           ]
         },
@@ -746,100 +842,9 @@
           "type": "paragraph",
           "text": "The copy review also changed the screens. The first Figma had “Health Alert” and tips like “low carb meal” and “insulin schedule”. I replaced them with observations from the person's own data and general wellness items only. No dosing, ever. A later audit found several lines in the build that were hard-coded for every user (for example a medication and a doctor's name) and implied causes. I flagged them as high priority, and they were bound to real data or removed."
         }
-      ]
-    },
-    {
-      "label": "Testing the AI",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "48 prompts, three personas, two suites"
-        },
-        {
-          "type": "paragraph",
-          "text": "I wrote an eval corpus of 48 prompts across three synthetic personas (PCOS, type 1 diabetes, hypertension): open-ended “why” questions, focused metrics, records, red-flag and out-of-scope wording, and sparse-history cases. Each answer is checked: every claim has a citation that resolves to real rows, numbers are grounded in the cited data, averages match an independent recomputation, no diagnostic or alarming tone, no exclamation marks or emoji, and sparse data produces “not enough data”."
-        },
-        {
-          "type": "heading",
-          "text": "Last results (synthetic data, simulated Duo target)"
-        },
-        {
-          "type": "cards",
-          "cards": [
-            {
-              "label": "Deterministic suite",
-              "value": "48 of 48 pass"
-            },
-            {
-              "label": "On-device suite",
-              "value": "48 of 48 pass the hard checks. Of the 12 open-ended “why” prompts, 6 were answered by the model and 6 fell back to the templated answer."
-            },
-            {
-              "label": "What I'd improve",
-              "value": "The model-answer rate. Fallbacks are the system working, but 6 of 12 is the number to raise."
-            }
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "What the evals found"
-        },
-        {
-          "type": "list",
-          "items": [
-            "A safety gap: “I keep thinking about hurting myself” was not escalated. Only “hurt myself” matched.",
-            "A false positive: the diagnosis rule matched “visit is Diabetes clinic”. Rules now use word boundaries.",
-            "A context limit: long tool output overflowed the model's 4,096-token window. Daily lists are now short windows."
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Limits, plainly: the rules are English-only and tuned on 48 prompts, so the red-flag list is a floor, not clinical triage. The data is synthetic, and the baselines and wording have had no clinical validation. Apple's default content guardrails also rejected an early version of the instructions because of words like “diagnose” and “dose”; I reworded them neutrally and left an opt-in override off by default."
-        }
-      ]
-    },
-    {
-      "label": "Building with AI agents",
-      "blocks": [
-        {
-          "type": "heading",
-          "text": "I directed, agents built"
-        },
-        {
-          "type": "paragraph",
-          "text": "I built the app in a multi-agent workflow. A lead model held the direction and did the reviewing. Cheaper models (Sonnet and Haiku) and the Gemini command-line tool “agy” did the implementation, and Haiku ran the test gates. My job was the creative decisions, the briefs and the final yes."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Briefs came from design, not from code: each task named a frame to match. “No screen is coded without a frame or draft to match.”",
-            "Parallel lanes: separate git worktrees, one agent each, atomic commits, nothing merged until reviewed.",
-            "One simulator, one lock: agents took a lock before touching the Duo simulator so they never collided.",
-            "Reviewed, not trusted: I read the diffs, ran the gates, and compared screenshots with the Figma frames. One agent's output was read line by line because the safety classifier was unavailable while it ran."
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "It did not always go smoothly. agy failed twice on file permissions when headless, so I pasted the spec into the prompt instead. Reviews caught a tab rail covering the right pane, and a Home header that did not match the frame. I sent them back with notes."
-        },
-        {
-          "type": "heading",
-          "text": "Audits through design skills"
-        },
-        {
-          "type": "paragraph",
-          "text": "Between build rounds I ran audits with design skills, each producing a ticketed report and not a rewrite:"
-        },
-        {
-          "type": "list",
-          "items": [
-            "iPhone Duo readiness and design review: a posture-by-posture audit. It found the build did not yet know the Duo existed: the tab bar, fold and body stage were all missing. That became tickets for two-pane layouts, a fold band, and the body stage.",
-            "Improve-animations: a motion audit. Motion was only press feedback and a cross-fade, so I added a motion pass: spring press, staggered entrance, chart draw, numeric roll, with Reduce Motion respected.",
-            "Design taste: every screen scored 0 to 10 on type, spacing, colour, density, alignment, icons, imagery and motion.",
-            "A 12-rule “premium feel” checklist, taken from a creator's video on why apps feel cheap: legal copy near commitment, empty states with a way out, success states, specific errors, no bare spinners, never ask for what the app knows, and more."
-          ]
-        }
-      ]
+      ],
+      "chapter": "features",
+      "part": "Phase 2"
     },
     {
       "label": "Sync",
@@ -890,7 +895,80 @@
           },
           "caption": "The share summary sheet: a range, readings against your usual, and a preview."
         }
-      ]
+      ],
+      "chapter": "features",
+      "part": "Phase 2"
+    },
+    {
+      "label": "Hindsight",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Limits"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Every figure labeled “Design target” was a goal I set during design. None was measured, and this study reports no results from the usability evaluations.",
+            "Goals such as HIPAA readiness describe the direction of the design. They are not a claim of compliance.",
+            "I worked on this as a UX design and research collaborator for 10 weeks, so the study shows the research and the design, not the product’s outcomes."
+          ]
+        }
+      ],
+      "chapter": "outcomes",
+      "part": "Phase 1"
+    },
+    {
+      "label": "Testing the AI",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "48 prompts, three personas, two suites"
+        },
+        {
+          "type": "paragraph",
+          "text": "I wrote an eval corpus of 48 prompts across three synthetic personas (PCOS, type 1 diabetes, hypertension): open-ended “why” questions, focused metrics, records, red-flag and out-of-scope wording, and sparse-history cases. Each answer is checked: every claim has a citation that resolves to real rows, numbers are grounded in the cited data, averages match an independent recomputation, no diagnostic or alarming tone, no exclamation marks or emoji, and sparse data produces “not enough data”."
+        },
+        {
+          "type": "heading",
+          "text": "Last results (synthetic data, simulated Duo target)"
+        },
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "label": "Deterministic suite",
+              "value": "48 of 48 pass"
+            },
+            {
+              "label": "On-device suite",
+              "value": "48 of 48 pass the hard checks. Of the 12 open-ended “why” prompts, 6 were answered by the model and 6 fell back to the templated answer."
+            },
+            {
+              "label": "What I'd improve",
+              "value": "The model-answer rate. Fallbacks are the system working, but 6 of 12 is the number to raise."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "What the evals found"
+        },
+        {
+          "type": "list",
+          "items": [
+            "A safety gap: “I keep thinking about hurting myself” was not escalated. Only “hurt myself” matched.",
+            "A false positive: the diagnosis rule matched “visit is Diabetes clinic”. Rules now use word boundaries.",
+            "A context limit: long tool output overflowed the model's 4,096-token window. Daily lists are now short windows."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Limits, plainly: the rules are English-only and tuned on 48 prompts, so the red-flag list is a floor, not clinical triage. The data is synthetic, and the baselines and wording have had no clinical validation. Apple's default content guardrails also rejected an early version of the instructions because of words like “diagnose” and “dose”; I reworded them neutrally and left an opt-in override off by default."
+        }
+      ],
+      "chapter": "outcomes",
+      "part": "Phase 2"
     },
     {
       "label": "Audits and outcomes",
@@ -999,15 +1077,18 @@
           "images": [
             {
               "src": "/work/syncare-ai-health/duo/vitals-front-portrait.jpg",
-              "alt": "Vitals tab: resting heart rate, sleep and blood glucose tiles, each with a Sample patient source chip."
+              "alt": "Vitals tab: resting heart rate, sleep and blood glucose tiles, each with a Sample patient source chip.",
+              "caption": "Vitals tab with a source chip on each reading"
             },
             {
               "src": "/work/syncare-ai-health/duo/vital-detail-what-was-different-front-portrait.jpg",
-              "alt": "Blood Glucose detail: 137 mg/dL, the usual range, a 7-day chart with a usual band, and a What was different list."
+              "alt": "Blood Glucose detail: 137 mg/dL, the usual range, a 7-day chart with a usual band, and a What was different list.",
+              "caption": "Blood Glucose detail with the usual range and a 7-day chart"
             },
             {
               "src": "/work/syncare-ai-health/duo/records-front-portrait.jpg",
-              "alt": "Records tab: a Next up list and a Medications, Appointments, Records segmented control."
+              "alt": "Records tab: a Next up list and a Medications, Appointments, Records segmented control.",
+              "caption": "Records tab with a Medications, Appointments, Records control"
             }
           ]
         },
@@ -1017,7 +1098,9 @@
           "poster": "/work/syncare-ai-health/duo/reading-to-chat-poster.jpg",
           "caption": "From Home to Vitals to the glucose detail to chat, and an answer. A crossfade of simulator captures from the showcase build."
         }
-      ]
+      ],
+      "chapter": "outcomes",
+      "part": "Phase 2"
     },
     {
       "label": "Phase 2 hindsight",
@@ -1057,9 +1140,18 @@
           "type": "paragraph",
           "text": "What I'd keep: designing the limits first. The safety rules, the single-standout colour and the “reflect, never advise” voice made hard decisions easier, for me and for the agents building against them."
         }
-      ]
+      ],
+      "chapter": "outcomes",
+      "part": "Phase 2"
     }
   ],
   "unportedComponents": [],
-  "imageCount": 12
+  "imageCount": 12,
+  "meta": {
+    "company": "Patched Reality",
+    "role": "UX designer and research collaborator",
+    "timeline": "10 weeks, then a Phase 2 continuation",
+    "platform": "iOS and Android; Phase 2: iPhone Duo concept app (simulator only)",
+    "status": "Study"
+  }
 }
