@@ -7,6 +7,7 @@ export type Outcome = {
   from?: string;
   value: string;
   label: string;
+  note?: string; // small line under the label, e.g. "Target, not measured"
 };
 
 export type StudyMeta = {

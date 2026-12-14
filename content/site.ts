@@ -250,6 +250,14 @@ export const site = {
   ],
   platformsNote: "Curiosity feeds adaptability. I’ve lost count of the platforms I’ve designed for, and I’m not tired of it yet.",
 
+  // Case-study page furniture (end of page, links).
+  caseStudy: {
+    nextLabel: "Next project",
+    chatLabel: "Let’s chat",
+    zoomLabel: "Enlarge image",
+    closeLabel: "Close",
+  },
+
   cta: {
     headline: "I’m looking for my next team.",
     body: "I want to work where the person who runs the study also ships the interface. If you’re building for cars, spatial computing or AI, write to me.",

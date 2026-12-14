@@ -10,8 +10,10 @@ import {
   PrototypeEmbed,
   HeroImages,
   SectionBlock,
+  ChapterSectionBlock,
   StudyNav,
 } from "../../../components/case-study";
+import { CHAPTERS } from "../../../../content/types";
 import { ScrollStory } from "../../../components/case-study/scroll";
 
 export function generateStaticParams() {
@@ -95,8 +97,19 @@ export default async function CaseStudyPage({
     .map((section, index) => ({ section, index }))
     .filter(({ section }) => Boolean(section.label && section.label.trim() !== ""));
 
+  // Chapter template: when any section declares a chapter, group sections by chapter in CHAPTERS order.
+  const migrated = study.sections.some((s) => s.chapter);
+  const chapterGroups = migrated
+    ? CHAPTERS.map((c) => ({
+        ...c,
+        items: study.sections
+          .map((section, index) => ({ section, index }))
+          .filter(({ section }) => section.chapter === c.id),
+      })).filter((c) => c.items.length > 0)
+    : [];
+
   return (
-    <main id="main" className="flex-1 w-full bg-ground">
+    <main id="main" className={`flex-1 w-full bg-ground${migrated ? " cs-template" : ""}`}>
       <JsonLd data={caseStudyGraph(study, meta.claim, coverFor(study.slug)?.img.src)} />
       <div className="reading-progress-bar" aria-hidden="true" />
       <ScrollStory />
@@ -107,6 +120,7 @@ export default async function CaseStudyPage({
           meta={meta}
           firstImage={firstImage}
           labelledSections={labelledSections}
+          migrated={migrated}
         />
 
         {/* Compact sticky chapter bar replacing the sticky TOC rail */}
@@ -130,15 +144,50 @@ export default async function CaseStudyPage({
                 heroFit={study.heroFit}
               />
             )}
-            {study.sections.map((section, index) => (
-              <SectionBlock
-                key={index}
-                section={section}
-                index={index}
-                studyTitle={study.title}
-                flag={meta.flag}
-              />
-            ))}
+            {!migrated &&
+              study.sections.map((section, index) => (
+                <SectionBlock
+                  key={index}
+                  section={section}
+                  index={index}
+                  studyTitle={study.title}
+                  flag={meta.flag}
+                />
+              ))}
+            {chapterGroups.map((chapter) => {
+              // The overview header owns #overview, so overview-chapter sections get their own anchor.
+              const anchor = chapter.id === "overview" ? "overview-details" : chapter.id;
+              const headingId = `chapter-heading-${chapter.id}`;
+              const parts: { part?: string; items: typeof chapter.items }[] = [];
+              for (const item of chapter.items) {
+                const last = parts[parts.length - 1];
+                if (last && last.part === item.section.part) last.items.push(item);
+                else parts.push({ part: item.section.part, items: [item] });
+              }
+              return (
+                <section key={chapter.id} id={anchor} aria-labelledby={headingId} className="cs-chapter">
+                  <h2 id={headingId} data-story-headline className="cs-chapter-heading">
+                    {chapter.name}
+                  </h2>
+                  {parts.map((group, gi) => (
+                    <div key={gi} className="cs-part">
+                      {group.part && <h3 className="cs-part-heading">{group.part}</h3>}
+                      {group.items.map(({ section, index }) => (
+                        <ChapterSectionBlock
+                          key={index}
+                          section={section}
+                          index={index}
+                          studyTitle={study.title}
+                          flag={meta.flag}
+                          fullImages={chapter.id === "features"}
+                          labelLevel={group.part ? 4 : 3}
+                        />
+                      ))}
+                    </div>
+                  ))}
+                </section>
+              );
+            })}
           </div>
 
           {/* End with Next project card + CTA */}

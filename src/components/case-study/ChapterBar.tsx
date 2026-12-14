@@ -1,31 +1,34 @@
 "use client";
 
 import { useEffect, useState, useMemo, useRef } from "react";
-import type { Section } from "../../../content/types";
+import { CHAPTERS, type Section } from "../../../content/types";
 
 export interface ChapterBarProps {
   sections: Section[];
   flagColor?: string;
 }
 
-export function ChapterBar({
-  sections,
-  flagColor = "#7C9CFF",
-}: ChapterBarProps) {
+export function ChapterBar({ sections }: ChapterBarProps) {
   const [activeId, setActiveId] = useState<string>("");
   const [isDisclosureOpen, setIsDisclosureOpen] = useState(false);
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const disclosureRef = useRef<HTMLDivElement | null>(null);
 
-  const flagBg = flagColor;
-
-  const labelledSections = useMemo(
-    () =>
-      sections
-        .map((section, index) => ({ section, index }))
-        .filter(({ section }) => Boolean(section.label && section.label.trim() !== "")),
-    [sections]
-  );
+  // Migrated studies (any section has a `chapter`) list the template chapters that are present, in
+  // CHAPTERS order; the overview header always counts. Unmigrated studies keep the per-section anchors.
+  const labelledSections = useMemo(() => {
+    if (sections.some((s) => s.chapter)) {
+      const present = new Set(sections.map((s) => s.chapter));
+      return CHAPTERS.filter((c) => c.id === "overview" || present.has(c.id)).map((c) => ({
+        id: c.id,
+        label: c.name,
+      }));
+    }
+    return sections
+      .map((section, index) => ({ section, index }))
+      .filter(({ section }) => Boolean(section.label && section.label.trim() !== ""))
+      .map(({ section, index }) => ({ id: `section-${index}`, label: section.label }));
+  }, [sections]);
 
   // Scrollspy: active item reflects the section whose top is nearest above 35% of the viewport;
   // when scrolled above the first labelled section, no item is active.
@@ -39,20 +42,20 @@ export function ChapterBar({
       let currentActiveId = "";
       let nearestTop = -Infinity;
 
-      for (const { index } of labelledSections) {
-        const el = document.getElementById(`section-${index}`);
+      for (const { id } of labelledSections) {
+        const el = document.getElementById(id);
         if (!el) continue;
         const top = el.getBoundingClientRect().top;
         if (top <= threshold && top > nearestTop) {
           nearestTop = top;
-          currentActiveId = `section-${index}`;
+          currentActiveId = id;
         }
       }
 
       setActiveId(currentActiveId);
 
       // Detect if user has scrolled past hero
-      const heroEl = document.getElementById("case-study-hero");
+      const heroEl = document.querySelector("[data-case-study-hero]");
       if (heroEl) {
         const rect = heroEl.getBoundingClientRect();
         setScrolledPastHero(rect.bottom <= 64);
@@ -97,7 +100,7 @@ export function ChapterBar({
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         if (e.shiftKey) return;
         const elements = labelledSections
-          .map(({ index }) => document.getElementById(`section-${index}`))
+          .map(({ id }) => document.getElementById(id))
           .filter((el): el is HTMLElement => el !== null);
 
         if (elements.length === 0) return;
@@ -169,7 +172,7 @@ export function ChapterBar({
   if (labelledSections.length < 2) return null;
 
   const currentIdx = labelledSections.findIndex(
-    (s) => `section-${s.index}` === activeId
+    (s) => s.id === activeId
   );
   const activeChapterIndex = currentIdx >= 0 ? currentIdx : 0;
   const currentChapter = labelledSections[activeChapterIndex];
@@ -177,7 +180,7 @@ export function ChapterBar({
   const handlePrev = () => {
     if (activeChapterIndex > 0) {
       const prev = labelledSections[activeChapterIndex - 1];
-      const el = document.getElementById(`section-${prev.index}`);
+      const el = document.getElementById(prev.id);
       if (el) {
         const prefersReduced = window.matchMedia(
           "(prefers-reduced-motion: reduce)"
@@ -191,7 +194,7 @@ export function ChapterBar({
   const handleNext = () => {
     if (activeChapterIndex < labelledSections.length - 1) {
       const next = labelledSections[activeChapterIndex + 1];
-      const el = document.getElementById(`section-${next.index}`);
+      const el = document.getElementById(next.id);
       if (el) {
         const prefersReduced = window.matchMedia(
           "(prefers-reduced-motion: reduce)"
@@ -205,7 +208,7 @@ export function ChapterBar({
   return (
     <div
       aria-label="Chapter bar"
-      className={`sticky-chapter-bar sticky z-40 w-full bg-ground/95 backdrop-blur-md border-b border-rule transition-opacity duration-200 ${
+      className={`sticky-chapter-bar sticky z-40 w-full bg-ground border-b border-rule transition-opacity duration-200 ${
         scrolledPastHero
           ? "opacity-100 pointer-events-auto animate-settle"
           : "opacity-0 pointer-events-none invisible"
@@ -214,11 +217,8 @@ export function ChapterBar({
       <div className="container-page h-14 flex items-center justify-between gap-4">
         {/* Left: Current chapter indicator */}
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="font-mono text-xs text-muted shrink-0">
-            {String(activeChapterIndex + 1).padStart(2, "0")}
-          </span>
           <span className="font-sans font-bold text-sm sm:text-base text-fg truncate">
-            {currentChapter.section.label}
+            {currentChapter.label}
           </span>
         </div>
 
@@ -230,7 +230,7 @@ export function ChapterBar({
             onClick={handlePrev}
             disabled={activeChapterIndex <= 0}
             aria-label="Previous chapter"
-            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 rounded-[6px] text-muted hover:text-fg hover:bg-surface border border-rule/60 transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 rounded-[6px] text-muted hover:text-fg hover:bg-surface border border-rule/60 transition-colors duration-150 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
           >
             <span aria-hidden="true" className="font-bold text-sm">←</span>
           </button>
@@ -241,7 +241,7 @@ export function ChapterBar({
             onClick={handleNext}
             disabled={activeChapterIndex >= labelledSections.length - 1}
             aria-label="Next chapter"
-            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 rounded-[6px] text-muted hover:text-fg hover:bg-surface border border-rule/60 transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center p-2 rounded-[6px] text-muted hover:text-fg hover:bg-surface border border-rule/60 transition-colors duration-150 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
           >
             <span aria-hidden="true" className="font-bold text-sm">→</span>
           </button>
@@ -257,7 +257,7 @@ export function ChapterBar({
             <span>Chapters</span>
             <span
               aria-hidden="true"
-              className={`transition-transform duration-140 ${
+              className={`transition-transform duration-150 ${
                 isDisclosureOpen ? "rotate-180" : ""
               }`}
             >
@@ -269,19 +269,19 @@ export function ChapterBar({
           {isDisclosureOpen && (
             <div
               id="chapters-dropdown"
-              className="absolute top-full right-0 mt-2 w-72 sm:w-80 rounded-[6px] bg-surface border border-rule shadow-xl p-2 z-50 animate-settle max-h-[60vh] overflow-y-auto"
+              className="absolute top-full right-0 mt-2 w-72 sm:w-80 rounded-[6px] bg-surface border border-rule p-2 z-50 animate-settle max-h-[60vh] overflow-y-auto"
             >
               <div className="px-3 py-2 border-b border-rule/50 flex items-center justify-between text-xs text-muted font-sans font-medium">
                 <span>All Chapters ({labelledSections.length})</span>
-                <span className="font-mono text-[11px]">↑/↓ jump</span>
+                <span aria-hidden="true">↑/↓ jump</span>
               </div>
               <ol className="list-none p-0 m-0 pt-1 space-y-0.5">
-                {labelledSections.map(({ section, index }, i) => {
+                {labelledSections.map(({ id, label }, i) => {
                   const isActive = i === activeChapterIndex;
                   return (
-                    <li key={index}>
+                    <li key={id}>
                       <a
-                        href={`#section-${index}`}
+                        href={`#${id}`}
                         onClick={() => setIsDisclosureOpen(false)}
                         aria-current={isActive ? "true" : undefined}
                         className={`min-h-[44px] px-3 py-2 rounded-[4px] flex items-center gap-2.5 text-xs sm:text-sm font-sans transition-colors ${
@@ -289,12 +289,8 @@ export function ChapterBar({
                             ? "bg-ground text-fg font-bold"
                             : "text-muted hover:text-fg hover:bg-ground/60"
                         }`}
-                        style={isActive ? { color: flagBg } : undefined}
                       >
-                        <span className="font-mono text-xs opacity-75 shrink-0">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <span className="truncate">{section.label}</span>
+                        <span className="truncate">{label}</span>
                       </a>
                     </li>
                   );
