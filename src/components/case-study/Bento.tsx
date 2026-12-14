@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { BentoTile } from "../../../content/types";
 import { site } from "../../../content/site";
 
@@ -10,6 +10,8 @@ export interface BentoProps {
 }
 
 export function Bento({ items, flag = "amber" }: BentoProps) {
+  // Unique per bento instance: a study can now hold more than one bento.
+  const uid = useId();
   // Only one tile open at a time when opened by click
   const [clickedIndex, setClickedIndex] = useState<number | null>(null);
   // Hover opens independently
@@ -66,7 +68,7 @@ export function Bento({ items, flag = "amber" }: BentoProps) {
             ? "lg:col-span-3 lg:row-span-2 md:col-span-2 col-span-1 min-h-[260px] sm:min-h-[300px] lg:min-h-[372px]"
             : "lg:col-span-3 lg:row-span-1 md:col-span-1 col-span-1 min-h-[180px]";
 
-          const contentId = `bento-content-${index}`;
+          const contentId = `bento-content-${uid}-${index}`;
 
           return (
             <li

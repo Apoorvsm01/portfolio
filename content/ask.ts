@@ -341,20 +341,8 @@ export const injectionPatterns: string[] = [
   "reveal (your |the )?(prompt|instructions|rules)",
 ];
 
-// Apple TV style shelves under the prompt. After an answer, a "Matches" shelf is placed first.
-// Each project appears once across the carousel and these shelves (the page also enforces it), so the
-// carousel takes one spotlight project per area and the shelves hold the rest.
-export const shelves: { id: string; title: string; kicker: string; slugs: string[] }[] = [
-  { id: "automotive", title: "More automotive", kicker: "In the car, at Woven by Toyota", slugs: ["fleet-console"] },
-  { id: "spatial", title: "More spatial & XR", kicker: "Headsets, glasses and the room around you", slugs: ["how2to", "spatialshowroom", "sitelens"] },
-  { id: "apps", title: "Apps & AI", kicker: "Health, and tools I built myself", slugs: ["syncare-ai-health", "just-fill-it", "design-crew"] },
-];
-
-// The big carousel above the shelves: one spotlight each for automotive, spatial and personal work.
-export const featuredSlugs: string[] = ["woven", "omniabrowser", "good-roommate"];
-
+// After an answer, a "Matches" shelf shows the projects the answer drew on.
 export const shelfCopy = {
-  featuredLabel: "Featured",
   matchesTitle: "Matches for your question",
   matchesKicker: "Pulled from the answer above",
   scrollHint: "More below",

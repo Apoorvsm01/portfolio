@@ -1,0 +1,312 @@
+{
+  "slug": "sitelens",
+  "title": "SiteLens",
+  "description": "UX design and research for SiteLens, AR-glasses overlays and a companion mobile app for construction inspectors, designed over five weeks.",
+  "tags": [
+    "AR Glasses",
+    "Construction",
+    "Mobile Design"
+  ],
+  "hmw": "empower inspectors and project managers to streamline on-site construction inspections by overlaying dynamic checklists, contextual data, and real-time collaboration tools through AR glasses, while reducing costs and ensuring compliance?",
+  "facts": [
+    {
+      "label": "Platforms",
+      "value": "iOS\nAndroid\nMentraOS"
+    },
+    {
+      "label": "Category",
+      "value": "UI Design\nUX Research\nConstruction"
+    },
+    {
+      "label": "Project Duration",
+      "value": "5 Weeks"
+    },
+    {
+      "label": "Role",
+      "value": "UX Designer & Researcher"
+    }
+  ],
+  "prototype": null,
+  "heroImages": [
+    {
+      "src": "/work/sitelens/01.png",
+      "alt": "two people in yellow jackets sitting on steps"
+    },
+    {
+      "src": "/work/sitelens/02.png",
+      "alt": ""
+    },
+    {
+      "src": "/work/sitelens/03.png",
+      "alt": ""
+    },
+    {
+      "src": "/work/sitelens/04.jpg",
+      "alt": "man in yellow shirt and black pants standing on gray concrete floor"
+    }
+  ],
+  "sections": [
+    {
+      "label": "",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "SiteLens AR"
+        },
+        {
+          "type": "paragraph",
+          "text": "Inspectors need role-specific checklists, before/after comparisons and cost verification while they work on site. Over five weeks, I was the UX designer and researcher on SiteLens: AR-glasses overlays and a companion mobile app for them."
+        }
+      ]
+    },
+    {
+      "label": "Goals",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Streamline inspection flows",
+            "Improve data and accuracy",
+            "Reduce costs and increase efficiency",
+            "Enhance collaboration and compliance",
+            "Future-proof AI + AR"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Process",
+      "blocks": [
+        {
+          "type": "bento",
+          "items": [
+            {
+              "title": "Research & Discovery",
+              "source": [
+                {
+                  "type": "list",
+                  "items": [
+                    "Conducted competitive audits of existing construction inspection apps and AR-enabled field tools.",
+                    "Interviewed inspectors, project managers, and engineers across trades to uncover pain points in workflows, checklists, and reporting.",
+                    "Identified high-need use cases: role-specific inspection checklists, before/after comparisons, and cost verification workflows."
+                  ]
+                }
+              ],
+              "condensed": "I audited inspection tools and interviewed inspectors, managers and engineers, which surfaced role-specific checklists, before/after comparisons and cost verification."
+            },
+            {
+              "title": "Literature Review",
+              "source": [
+                {
+                  "type": "list",
+                  "items": [
+                    "Reviewed academic and industry sources on AR in construction, wearable-assisted inspections, and spatial computing.",
+                    "Explored challenges in data compliance, law/recall notifications and construction order finalization.",
+                    "Identified trust, accuracy, and real-time collaboration as essential UX considerations, beyond hardware specs.",
+                    "Used findings to inform principles for checklist design, visual layering, and mobile–AR integration."
+                  ]
+                }
+              ],
+              "condensed": "I reviewed research on construction AR and wearables, focusing on data compliance, legal notifications, and real-time collaboration requirements."
+            },
+            {
+              "title": "Stakeholder Interviews",
+              "source": [
+                {
+                  "type": "paragraph",
+                  "text": "Interviewed stakeholders to capture tool requirements."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Used insights to shape inspection templates, room-based checklists and tailored dashboards.",
+                    "Captured requirements for role-specific tool lists (e.g., scanner, notes, tape measure).",
+                    "Helped refine the goals of cost reduction, accuracy and real-time updates across multiple contractors."
+                  ]
+                }
+              ],
+              "condensed": "I interviewed field stakeholders to capture tool requirements and design room-based inspection checklists, tailored dashboards, and contractor workflows."
+            },
+            {
+              "title": "Usability Evaluations",
+              "source": [
+                {
+                  "type": "paragraph",
+                  "text": "Tested prototypes with users to assess readability, voice and gesture commands, and efficiency."
+                },
+                {
+                  "type": "list",
+                  "items": [
+                    "Gathered feedback on AR checklist readability, voice/gesture commands and navigation triggers.",
+                    "Measured efficiency: time saved compared with manual inspections and paper-based workflows.",
+                    "Used findings to refine visual hierarchy, session summaries and integration with maps and reminders."
+                  ]
+                }
+              ],
+              "condensed": "I tested AR prototypes with field users to measure time saved over paper workflows and improve voice commands and readability."
+            },
+            {
+              "title": "Design & Prototyping",
+              "source": [
+                {
+                  "type": "list",
+                  "items": [
+                    "Developed low- and high-fidelity prototypes for mobile and AR glasses.",
+                    "Designed a modular UI system for uploading inspection checklists, attaching before/after photos, and role-based task lists.",
+                    "Prototyped AR overlays including: room-wise task lists, video-assisted inspection references, law/recall notifications, and cost/order verification prompts.",
+                    "Created interactive flows simulating site inspections with Even Realities G1 glasses.",
+                    "Iterated prototypes with stakeholders for validation and alignment with real-world workflows."
+                  ]
+                }
+              ],
+              "condensed": "I built prototypes for mobile and Even Realities G1 glasses, testing room-wise task overlays, photo attachments, and verification prompts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Home Screen",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Features"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Dashboard Banner: Displays AR-driven task information (to-do list, floor plan, live inspection data).",
+            "AI Status Module (Omni-AI, Excellent): Real-time system feedback on inspection/AI status.",
+            "Active Apps Section: Toggle control for apps in use (To-Do List, Map).",
+            "Inactive Apps Section: Secondary options (Translate, Camera) to activate as needed.",
+            "Suggested Apps: Personalized extension discovery with one-tap install (App Store style).",
+            "Top Navigation: User/account access via profile + notifications."
+          ]
+        },
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/sitelens/05.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "label": "Productivity First",
+              "value": "Prioritizes utility and tools, not just media."
+            },
+            {
+              "label": "Modular + Flexible",
+              "value": "Clear segmentation between active, inactive, and suggested apps makes system extensible."
+            },
+            {
+              "label": "Mobile–AR Bridge:",
+              "value": "Designed to mirror AR glasses UI (simple toggles, spatial task context)."
+            },
+            {
+              "label": "Trust-building",
+              "value": "Omni-AI status builds confidence by surfacing clarity (“Excellent”) upfront."
+            }
+          ]
+        },
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/sitelens/06.png",
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Home Screen",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Instant Clarity + Ease of Use"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Content-centric: Prioritizes large thumbnails so users can browse visually, reducing cognitive load.",
+            "Simplicity + Familiarity: Mirrors social apps (Instagram Explore, YouTube library), making it intuitive.",
+            "Scalable: Grid layout supports expansion to more media types (photos, 360 images, AR models).",
+            "Contribution-first: The purple upload CTA signals active participation, not just passive browsing."
+          ]
+        },
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/sitelens/07.png",
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "label": "Upload Media Button",
+              "value": "Prominent call-to-action in the center, encouraging contribution."
+            },
+            {
+              "label": "Popular Content Grid",
+              "value": "Visual-first layout with thumbnails, titles, and quick delete (X) actions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Key decisions",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Three calls that shaped the home screen"
+        },
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "label": "Productivity first",
+              "value": "Chose a home built around utility and tools over a media-first one."
+            },
+            {
+              "label": "Active, inactive, suggested",
+              "value": "Chose clear segments for active, inactive and suggested apps, because they keep the system extensible."
+            },
+            {
+              "label": "Mirror the glasses",
+              "value": "Chose a mobile UI that mirrors the AR glasses (simple toggles, spatial task context), so the two feel like one system, with an Omni-AI status that builds confidence by showing clarity upfront."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Hindsight",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Limits"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The usability sessions measured time saved against paper workflows, but this study states no figure, so I make no efficiency claim.",
+            "The glasses flows were interactive prototypes simulating site inspections on Even Realities G1 glasses, not a deployed tool."
+          ]
+        }
+      ]
+    }
+  ],
+  "unportedComponents": [],
+  "imageCount": 7
+}

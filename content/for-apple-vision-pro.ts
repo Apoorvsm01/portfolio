@@ -37,7 +37,7 @@ export const appleVisionPro = {
       need: "Working in a global cross-functional team through the complete product development lifecycle.",
       title: "Cross-functional, across companies",
       body: "The coach was built across Woven, TRI, TMNA and TCNA, and the Figma design system I built for it is now shared by all four.",
-      href: "/work/woven/#section-3",
+      href: "/work/woven/#features-design-system",
       linkLabel: "The design system",
     },
     {

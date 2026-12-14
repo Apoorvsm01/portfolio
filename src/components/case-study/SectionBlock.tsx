@@ -10,6 +10,11 @@ import { DeviceGallery } from "./DeviceGallery";
 import { IframeWithSkeleton } from "./IframeWithSkeleton";
 import { LoopVideo } from "./LoopVideo";
 import { RichText } from "./RichText";
+import { FlowBlock } from "./FlowBlock";
+import { ZoomImage } from "./ZoomImage";
+
+// Set for chapter-template studies only; unmigrated studies render exactly as before.
+export type TemplateOpts = { fullImages: boolean };
 
 function renderListItem(item: string) {
   const match = item.match(/^([^:\n]+):\s*(.*)$/);
@@ -32,11 +37,13 @@ export function BlockRenderer({
   studyTitle = "",
   sectionLabel = "",
   flag,
+  tpl,
 }: {
   block: Block;
   studyTitle?: string;
   sectionLabel?: string;
   flag?: string;
+  tpl?: TemplateOpts;
 }) {
   const cleanLabel = sectionLabel?.trim() || "";
   const hasLabel = Boolean(cleanLabel);
@@ -81,6 +88,45 @@ export function BlockRenderer({
     case "images": {
       const { images } = block;
       if (!images || images.length === 0) return null;
+
+      if (tpl) {
+        const tall = images.every((im) => isTallDuo(im.src));
+        const n = images.length;
+        const stack = !tall && (tpl.fullImages || n === 1);
+        const cols = tall
+          ? n === 1
+            ? "grid-cols-1"
+            : n === 2
+            ? "grid-cols-2"
+            : n === 3
+            ? "grid-cols-2 sm:grid-cols-3"
+            : "grid-cols-2 lg:grid-cols-4"
+          : stack
+          ? "grid-cols-1"
+          : "grid-cols-1 sm:grid-cols-2";
+        return (
+          <div className={`cs-images grid ${cols}`}>
+            {images.map((img, i) => {
+              const alt = img.alt?.trim() ? img.alt : imageFallbackAlt;
+              const dims = imageDims(img.src);
+              return (
+                <figure key={i} className="cs-figure">
+                  <div className="cs-figure-frame">
+                    <ZoomImage
+                      src={img.src}
+                      alt={alt}
+                      width={dims.width}
+                      height={dims.height}
+                      className={tall ? `${TALL_CAP} h-auto` : "w-full h-auto"}
+                    />
+                  </div>
+                  {img.caption?.trim() && <figcaption className="cs-caption">{img.caption}</figcaption>}
+                </figure>
+              );
+            })}
+          </div>
+        );
+      }
 
       if (images.every((im) => isTallDuo(im.src))) {
         const n = images.length;
@@ -244,6 +290,7 @@ export function BlockRenderer({
           caption={block.caption}
           wide={block.wide}
           studyTitle={studyTitle}
+          zoom={Boolean(tpl)}
         />
       );
 
@@ -306,9 +353,56 @@ export function BlockRenderer({
         />
       );
 
+    case "flow":
+      return <FlowBlock title={block.title} steps={block.steps} caption={block.caption} />;
+
     default:
       return null;
   }
+}
+
+// One section inside a chapter of the template: its label is an h3 (h4 under a part heading).
+export function ChapterSectionBlock({
+  section,
+  index,
+  studyTitle = "",
+  flag,
+  fullImages,
+  labelLevel = 3,
+}: {
+  section: Section;
+  index: number;
+  studyTitle?: string;
+  flag?: string;
+  fullImages: boolean;
+  labelLevel?: 3 | 4;
+}) {
+  const label = section.label?.trim() ?? "";
+  const Heading = labelLevel === 3 ? "h3" : "h4";
+  // Stable deep-link id from the chapter, part and label (e.g. #features-design-system), not the section index.
+  const slug = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const id = [section.chapter, section.part, label || `part-${index}`].filter(Boolean).map((s) => slug(String(s))).join("-");
+  return (
+    <div id={id} className="cs-subsection">
+      {label && (
+        <Heading data-story-headline className="cs-subheading">
+          {label}
+        </Heading>
+      )}
+      <div data-story-body>
+        {section.blocks.map((b, bIdx) => (
+          <BlockRenderer
+            key={bIdx}
+            block={b}
+            studyTitle={studyTitle}
+            sectionLabel={section.label}
+            flag={flag}
+            tpl={{ fullImages }}
+          />
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export function SectionBlock({

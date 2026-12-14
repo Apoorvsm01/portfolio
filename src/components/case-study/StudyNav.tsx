@@ -63,7 +63,7 @@ export function StudyNav({ currentSlug }: { currentSlug: string }) {
               )}
               <div className="w-full md:col-span-6 lg:col-span-7 flex flex-col justify-center">
                 <span className="font-sans text-xs text-muted font-medium mb-2.5 flex items-center gap-2">
-                  <span>Next project</span>
+                  <span>{site.caseStudy.nextLabel}</span>
                   <span
                     aria-hidden="true"
                     className="arrow-slide-right text-accent font-bold"
@@ -71,7 +71,7 @@ export function StudyNav({ currentSlug }: { currentSlug: string }) {
                     →
                   </span>
                 </span>
-                <h3 className="font-display font-black text-xl sm:text-2xl lg:text-3xl text-fg group-hover:text-accent transition-colors leading-tight">
+                <h3 className="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-fg group-hover:text-accent transition-colors leading-tight">
                   {nextStudy.title}
                 </h3>
                 {blurb && (
@@ -84,6 +84,13 @@ export function StudyNav({ currentSlug }: { currentSlug: string }) {
           </Link>
         </div>
       )}
+
+      {/* Contact CTA, copy in content/site.ts */}
+      <div className="cs-chat">
+        <a href={`mailto:${site.email}`} className="cs-btn cs-btn-primary">
+          {site.caseStudy.chatLabel}
+        </a>
+      </div>
 
       {/* Smaller Navigation Links: Previous & All work */}
       <div className="flex items-center justify-between pt-6 border-t border-rule">

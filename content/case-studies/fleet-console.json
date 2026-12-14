@@ -1,5 +1,12 @@
 {
   "slug": "fleet-console",
+  "links": [
+    {
+      "kind": "github",
+      "label": "GitHub",
+      "href": "https://github.com/Apoorvsm01/fleet-console"
+    }
+  ],
   "title": "Fleet Console",
   "description": "A concept console for AV test-fleet oversight that puts coverage gaps, open incidents and unreviewed footage on the first screen, and makes escalation independent of any one person.",
   "tags": [
@@ -49,20 +56,18 @@
   ],
   "sections": [
     {
-      "label": "The problem",
+      "label": "Context",
       "blocks": [
-        {
-          "type": "figure",
-          "image": {
-            "src": "/work/fleet-console/02.jpg",
-            "alt": "The Now screen: a re-routed escalation, a coverage bar with gaps drawn, and span of control against the 15:1 baseline"
-          },
-          "wide": true
-        },
         {
           "type": "paragraph",
           "text": "I did the UX research, design and prototyping for this at Woven by Toyota. The data is invented, as an NDA re-creation."
-        },
+        }
+      ],
+      "chapter": "overview"
+    },
+    {
+      "label": "The problem",
+      "blocks": [
         {
           "type": "heading",
           "text": "Test fleets grow faster than their oversight"
@@ -71,7 +76,8 @@
           "type": "paragraph",
           "text": "Leads can’t see oversight debt, and escalation hangs on one phone call. Public reporting on AV test programs describes this; I used it as design pressure, not evidence."
         }
-      ]
+      ],
+      "chapter": "problem"
     },
     {
       "label": "Two users",
@@ -93,7 +99,8 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "problem"
     },
     {
       "label": "Service map",
@@ -124,7 +131,8 @@
           "wide": true,
           "caption": "Service blueprint: one urgent incident, with a dashed line between what users see and what happens behind it."
         }
-      ]
+      ],
+      "chapter": "research"
     },
     {
       "label": "The insight",
@@ -135,7 +143,8 @@
             "src": "/work/fleet-console/ia.svg",
             "alt": "Information architecture: six navigation verbs on top (Now, Inbox, Owned, Review, Fleet, Plan) over objects underneath, with Incident as the canonical page."
           },
-          "wide": true
+          "wide": true,
+          "caption": "Six navigation verbs over objects, with Incident as the canonical page"
         },
         {
           "type": "heading",
@@ -145,7 +154,36 @@
           "type": "paragraph",
           "text": "Navigation is verbs and queues; objects sit one hop below. I rejected object-first and time-first."
         }
-      ]
+      ],
+      "chapter": "research"
+    },
+    {
+      "label": "How it flows",
+      "blocks": [
+        {
+          "type": "flow",
+          "title": "One urgent incident, from the car to resolved",
+          "steps": [
+            {
+              "label": "Operator flags it",
+              "detail": "Flags an issue in a glance, from the car"
+            },
+            {
+              "label": "Lead gets the call",
+              "detail": "One question, two answer keys, built to the 2-second glance"
+            },
+            {
+              "label": "Lead acknowledges",
+              "detail": "Acknowledge in one tap on iPhone"
+            },
+            {
+              "label": "Protocol, then resolve",
+              "detail": "Resolve stays locked until the protocol is done"
+            }
+          ]
+        }
+      ],
+      "chapter": "flow"
     },
     {
       "label": "Decisions",
@@ -183,7 +221,23 @@
             }
           ]
         }
-      ]
+      ],
+      "chapter": "decisions"
+    },
+    {
+      "label": "The Now screen",
+      "blocks": [
+        {
+          "type": "figure",
+          "image": {
+            "src": "/work/fleet-console/02.jpg",
+            "alt": "The Now screen: a re-routed escalation, a coverage bar with gaps drawn, and span of control against the 15:1 baseline"
+          },
+          "wide": true,
+          "caption": "The Now screen: a re-routed escalation and coverage gaps"
+        }
+      ],
+      "chapter": "features"
     },
     {
       "label": "Three surfaces",
@@ -219,7 +273,8 @@
           "wide": true,
           "caption": "On desktop: Inbox grouped by severity, with proposed severity on raw tags."
         }
-      ]
+      ],
+      "chapter": "features"
     },
     {
       "label": "The system",
@@ -230,7 +285,8 @@
             "src": "/work/fleet-console/09.jpg",
             "alt": "Plumb specimen sheet: severity marks, status bar, flags and density modes"
           },
-          "wide": true
+          "wide": true,
+          "caption": "Plumb specimen sheet: severity marks, status bar, flags and density modes"
         },
         {
           "type": "heading",
@@ -240,7 +296,8 @@
           "type": "paragraph",
           "text": "There is no green: severity uses shape plus a label. Two density modes, light and dark."
         }
-      ]
+      ],
+      "chapter": "features"
     },
     {
       "label": "Proof and limits",
@@ -251,7 +308,8 @@
             "src": "/work/fleet-console/01.jpg",
             "alt": "Escalation takeover, re-created: chain, backup countdown, rota, and a protocol half done"
           },
-          "wide": true
+          "wide": true,
+          "caption": "Escalation takeover: chain, backup countdown, rota and a half-done protocol"
         },
         {
           "type": "heading",
@@ -270,9 +328,17 @@
           "type": "paragraph",
           "text": "In hindsight: nothing here has met a real safety owner yet. Next: run first-click, timed-triage and debt-trust tests with them. Try the [live prototype](https://apoorvsm01.github.io/fleet-console/)."
         }
-      ]
+      ],
+      "chapter": "outcomes"
     }
   ],
   "unportedComponents": [],
-  "imageCount": 11
+  "imageCount": 11,
+  "meta": {
+    "company": "Woven by Toyota",
+    "role": "UX research, design and prototyping",
+    "timeline": "Nov 2025 – Oct 2026",
+    "platform": "Desktop, iPhone and in-vehicle",
+    "status": "Concept"
+  }
 }

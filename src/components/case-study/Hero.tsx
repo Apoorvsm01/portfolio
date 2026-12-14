@@ -4,7 +4,7 @@ import type { StudyMeta } from "../../../content/study-meta";
 import { site } from "../../../content/site";
 import { imageDims } from "../../lib/content";
 import { FadeImage } from "../FadeImage";
-import { StatusPill } from "../StatusPill";
+import { LinkRow } from "./LinkRow";
 import { LoopVideo } from "./LoopVideo";
 
 export interface CaseStudyHeroProps {
@@ -12,6 +12,25 @@ export interface CaseStudyHeroProps {
   meta: StudyMeta;
   firstImage?: Img;
   labelledSections?: { section: Section; index: number }[];
+  migrated?: boolean; // chapter-template study: the sticky chapter bar replaces the inline chapter list
+}
+
+type MetaRows = [string, string][];
+
+// Company · My role · Timeline · Platform · Status. Uses study.meta when present, otherwise matches
+// studyMeta.facts by label. Rows with no value are skipped.
+function metaRowsFor(study: CaseStudy, facts: StudyMeta["facts"]): MetaRows {
+  const m = study.meta;
+  const find = (...labels: string[]) =>
+    facts.find((f) => labels.includes(f.label.trim().toLowerCase()))?.value;
+  const rows: [string, string | undefined][] = [
+    ["Company", m?.company ?? find("company", "for", "at")],
+    ["My role", m?.role ?? find("my part", "my role", "role")],
+    ["Timeline", m?.timeline ?? find("when", "timeline")],
+    ["Platform", m?.platform ?? find("built on", "platform")],
+    ["Status", m?.status ?? find("status")],
+  ];
+  return rows.filter((r): r is [string, string] => Boolean(r[1] && r[1].trim()));
 }
 
 export function Hero({
@@ -19,7 +38,9 @@ export function Hero({
   meta,
   firstImage,
   labelledSections = [],
+  migrated = false,
 }: CaseStudyHeroProps) {
+  const metaRows = metaRowsFor(study, meta.facts);
   const flagBg = site.flags[meta.flag]?.bg ?? "#7C9CFF";
   const heroImage = firstImage ?? study.heroImages?.[0];
   const heroDims = heroImage ? imageDims(heroImage.src) : { width: 1200, height: 800 };
@@ -27,7 +48,8 @@ export function Hero({
 
   return (
     <header
-      id="case-study-hero"
+      id="overview"
+      data-case-study-hero=""
       style={{ backgroundColor: meta.band }}
       className="band-dark w-full border-b border-rule py-12 md:py-16 lg:py-20"
     >
@@ -56,57 +78,41 @@ export function Hero({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: Title, Claim tagline, Facts table */}
           <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-start">
-            <StatusPill slug={study.slug} className="mb-4 self-start" />
-            <h1 className="font-display font-black text-h1 text-fg leading-[1.05] tracking-[-0.025em] mb-4">
+            <h1 className="font-display font-bold text-h1 text-fg leading-[1.05] tracking-[-0.025em] mb-4 text-balance">
               {study.title}
             </h1>
 
-            <p
-              className="font-sans font-medium text-fg leading-snug text-balance mb-8"
-              style={{ fontSize: "clamp(1.375rem, 1.1rem + 1vw, 1.75rem)" }}
-            >
-              {meta.claim}
-            </p>
+            <p className="cs-claim text-balance">{meta.claim}</p>
 
-            {/* TL;DR: one line each for problem, role, key decision, outcome */}
-            {meta.tldr && (
-              <dl
-                aria-label="TL;DR"
-                data-tldr=""
-                className="mb-8 rounded-[6px] border border-rule/60 bg-surface/30 p-4 sm:p-5 grid gap-3 m-0"
-              >
-                {(
-                  [
-                    ["Problem", meta.tldr.problem],
-                    ["My role", meta.tldr.role],
-                    ["Key decision", meta.tldr.decision],
-                    ["Outcome", meta.tldr.outcome],
-                  ] as const
-                ).map(([label, text]) => (
-                  <div key={label} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 text-sm">
-                    <dt className="w-full sm:w-28 shrink-0 font-sans text-xs sm:text-sm text-muted font-medium">
-                      {label}
-                    </dt>
-                    <dd className="font-serif text-fg text-sm sm:text-base leading-snug flex-1 m-0">{text}</dd>
+            {metaRows.length > 0 && (
+              <dl className="cs-meta" aria-label="Project details">
+                {metaRows.map(([label, value]) => (
+                  <div key={label} className="cs-meta-item">
+                    <dt>{label}</dt>
+                    <dd>
+                      {label === "Status" && <span className="cs-dot" aria-hidden="true" />}
+                      {value}
+                    </dd>
                   </div>
                 ))}
               </dl>
             )}
 
-            {/* Facts table: dl, hairline rows, label column ~7rem muted, value serif */}
-            {meta.facts && meta.facts.length > 0 && (
-              <dl className="border-t border-rule/60 divide-y divide-rule/60 list-none p-0 m-0">
-                {meta.facts.map((fact, idx) => (
-                  <div
-                    key={idx}
-                    className="py-3 sm:py-3.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 text-sm"
-                  >
-                    <dt className="w-full sm:w-28 shrink-0 font-sans text-xs sm:text-sm text-muted font-medium">
-                      {fact.label}
-                    </dt>
-                    <dd className="font-serif text-fg-2 text-sm sm:text-base leading-relaxed flex-1 m-0">
-                      {fact.value}
-                    </dd>
+            <LinkRow links={study.links} />
+
+            {/* TL;DR: exactly three lines */}
+            {meta.tldr && (
+              <dl aria-label="TL;DR" data-tldr="" className="cs-tldr">
+                {(
+                  [
+                    ["Problem", meta.tldr.problem],
+                    ["Decision", meta.tldr.decision],
+                    ["Outcome", meta.tldr.outcome],
+                  ] as const
+                ).map(([label, text]) => (
+                  <div key={label} className="cs-tldr-row">
+                    <dt>{label}</dt>
+                    <dd>{text}</dd>
                   </div>
                 ))}
               </dl>
@@ -176,24 +182,25 @@ export function Hero({
 
         {/* Outcomes row when studyMeta has outcomes (static values, 'from → value') */}
         {meta.outcomes && meta.outcomes.items && meta.outcomes.items.length > 0 && (
-          <div className="mt-12 sm:mt-16 pt-10 sm:pt-12 border-t border-rule/60">
-            <h2 className="font-display font-black text-h2 text-fg leading-tight mb-8">
+          <div className="cs-outcomes">
+            <h2 className="font-display font-bold text-h2 text-fg leading-tight mb-8 text-balance">
               {meta.outcomes.title}
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
               {meta.outcomes.items.map((item, idx) => (
                 <div key={idx} className="flex flex-col">
-                  <div className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-fg tracking-tight mb-2">
+                  <div className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-fg tracking-tight mb-2">
                     {item.from ? `${item.from} → ${item.value}` : item.value}
                   </div>
-                  <div className="font-sans text-xs sm:text-sm text-muted leading-snug">
+                  <div className="font-sans text-sm text-muted leading-snug">
                     {item.label}
                   </div>
+                  {item.note && <div className="cs-outcome-note">{item.note}</div>}
                 </div>
               ))}
             </div>
             {meta.outcomes.note && (
-              <p className="mt-6 font-serif italic text-xs sm:text-sm text-muted leading-relaxed">
+              <p className="mt-6 font-sans text-sm text-muted leading-relaxed max-w-[65ch]">
                 {meta.outcomes.note}
               </p>
             )}
@@ -201,13 +208,13 @@ export function Hero({
         )}
 
         {/* Inline underlined chapter links in the study flag colour */}
-        {labelledSections && labelledSections.length > 0 && (
+        {!migrated && labelledSections && labelledSections.length > 0 && (
           <div className="mt-12 sm:mt-16 pt-8 border-t border-rule/60">
-            <div className="font-sans text-xs text-muted font-medium mb-3">
+            <div className="font-sans text-sm text-muted font-medium mb-3">
               Chapters
             </div>
             <ol className="flex flex-wrap gap-x-6 gap-y-3 list-none p-0 m-0">
-              {labelledSections.map(({ section, index }, i) => (
+              {labelledSections.map(({ section, index }) => (
                 <li key={index}>
                   <a
                     href={`#section-${index}`}
@@ -218,9 +225,6 @@ export function Hero({
                       } as React.CSSProperties
                     }
                   >
-                    <span className="font-mono text-xs text-muted mr-1.5">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
                     <span>{section.label}</span>
                   </a>
                 </li>

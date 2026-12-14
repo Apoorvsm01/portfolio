@@ -1,0 +1,278 @@
+{
+  "slug": "fleet-console",
+  "title": "Fleet Console",
+  "description": "A concept console for AV test-fleet oversight that puts coverage gaps, open incidents and unreviewed footage on the first screen, and makes escalation independent of any one person.",
+  "tags": [
+    "Concept",
+    "Fleet operations",
+    "Design system",
+    "Prototype"
+  ],
+  "hmw": "make AV test-fleet oversight visible before it fails?",
+  "facts": [
+    {
+      "label": "My part",
+      "value": "UX research, design and prototyping for Fleet Co-Pilot at Woven by Toyota, and helped build the dashboard"
+    },
+    {
+      "label": "Context",
+      "value": "Self-initiated concept at Woven by Toyota. This is an NDA re-creation with invented data."
+    },
+    {
+      "label": "Status",
+      "value": "Being evaluated for production use at Toyota. No outcome metrics yet, and the outcome is internal."
+    },
+    {
+      "label": "Surfaces",
+      "value": "Desktop, iPhone and in-vehicle"
+    },
+    {
+      "label": "Process",
+      "value": "Interviews and design at Woven; this public re-creation was directed through [Design-crew](/work/design-crew/) and built afterward"
+    },
+    {
+      "label": "Code",
+      "value": "[github.com/Apoorvsm01/fleet-console](https://github.com/Apoorvsm01/fleet-console)"
+    }
+  ],
+  "prototype": {
+    "embed": "https://apoorvsm01.github.io/fleet-console/?embed=1",
+    "link": "https://apoorvsm01.github.io/fleet-console/",
+    "aspect": "16 / 10"
+  },
+  "heroImages": [
+    {
+      "src": "/work/fleet-console/reel.jpg",
+      "alt": "Fleet Console motion reel: the Now screen, an escalation acknowledged, the iPhone takeover, then an in-vehicle tag.",
+      "video": "/work/fleet-console/reel.mp4"
+    }
+  ],
+  "sections": [
+    {
+      "label": "The problem",
+      "blocks": [
+        {
+          "type": "figure",
+          "image": {
+            "src": "/work/fleet-console/02.jpg",
+            "alt": "The Now screen: a re-routed escalation, a coverage bar with gaps drawn, and span of control against the 15:1 baseline"
+          },
+          "wide": true
+        },
+        {
+          "type": "paragraph",
+          "text": "I did the UX research, design and prototyping for this at Woven by Toyota. The data is invented, as an NDA re-creation."
+        },
+        {
+          "type": "heading",
+          "text": "Test fleets grow faster than their oversight"
+        },
+        {
+          "type": "paragraph",
+          "text": "Leads can’t see oversight debt, and escalation hangs on one phone call. Public reporting on AV test programs describes this; I used it as design pressure, not evidence."
+        }
+      ]
+    },
+    {
+      "label": "Two users",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "One drives. One is the safety net."
+        },
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "label": "Operator, in the car",
+              "value": "Flags an issue in a glance, then triages it later with data."
+            },
+            {
+              "label": "Lead, remote",
+              "value": "The human safety redundancy: follows up incidents, audits footage, answers emergency calls."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Service map",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Who is connected, and where one incident can fail"
+        },
+        {
+          "type": "paragraph",
+          "text": "Concept maps of the service behind the screens. They use the same invented setup as the prototype and are a concept re-creation; the real project was built from interviews with safety drivers, fleet-ops and AI/ML engineers."
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "/work/fleet-console/ecosystem.svg",
+            "alt": "Ecosystem map: operator, incident record, vehicle and drive data, remote lead, escalation rota and backup lead"
+          },
+          "wide": true,
+          "caption": "Ecosystem map: the incident is the record everyone shares."
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "/work/fleet-console/blueprint.svg",
+            "alt": "Service blueprint of one urgent incident from drive to resolve, with backstage actions, support systems and risks"
+          },
+          "wide": true,
+          "caption": "Service blueprint: one urgent incident, with a dashed line between what users see and what happens behind it."
+        }
+      ]
+    },
+    {
+      "label": "The insight",
+      "blocks": [
+        {
+          "type": "figure",
+          "image": {
+            "src": "/work/fleet-console/ia.svg",
+            "alt": "Information architecture: six navigation verbs on top (Now, Inbox, Owned, Review, Fleet, Plan) over objects underneath, with Incident as the canonical page."
+          },
+          "wide": true
+        },
+        {
+          "type": "heading",
+          "text": "Organize around “what needs me now”, not the data"
+        },
+        {
+          "type": "paragraph",
+          "text": "Navigation is verbs and queues; objects sit one hop below. I rejected object-first and time-first."
+        }
+      ]
+    },
+    {
+      "label": "Decisions",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Six calls that shaped it"
+        },
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "label": "Workflow-first IA",
+              "value": "Chose verbs and queues over object lists, because the hardest jobs are “act now” or “see now”."
+            },
+            {
+              "label": "Now owns debt",
+              "value": "Chose a plain sum with its arithmetic shown over a composite score, because leads must reproduce it by counting."
+            },
+            {
+              "label": "Escalation rota",
+              "value": "Chose a rota that re-routes on timeout over a fixed on-call field, because that field is a single point of failure."
+            },
+            {
+              "label": "Protocol-gated resolve",
+              "value": "Chose five unskippable steps over “not applicable” toggles, because those hand judgment back to a tired lead."
+            },
+            {
+              "label": "No green",
+              "value": "Chose shape plus label over color-only dots, because hue never carries meaning alone."
+            },
+            {
+              "label": "Preview width",
+              "value": "Chose dropping the Vehicle column over horizontal scroll, because Status, Owner and Age are the triage signals."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Three surfaces",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Each surface gets the job it’s best at"
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "/work/fleet-console/06.png",
+            "alt": "The in-vehicle SEV1 call screen: one question, two answer keys, the lead's first name and a timer"
+          },
+          "wide": true,
+          "caption": "In the car: one question, two answer keys, built to the 2-second glance."
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "/work/fleet-console/08.png",
+            "alt": "The iPhone takeover after acknowledgement, with the protocol at 2 of 5 and Resolve locked"
+          },
+          "wide": true,
+          "caption": "On iPhone: acknowledge in one tap; Resolve stays locked until the protocol is done."
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "/work/fleet-console/03.jpg",
+            "alt": "Inbox in dark, compact density, grouped by severity, with proposed severity on raw tags"
+          },
+          "wide": true,
+          "caption": "On desktop: Inbox grouped by severity, with proposed severity on raw tags."
+        }
+      ]
+    },
+    {
+      "label": "The system",
+      "blocks": [
+        {
+          "type": "figure",
+          "image": {
+            "src": "/work/fleet-console/09.jpg",
+            "alt": "Plumb specimen sheet: severity marks, status bar, flags and density modes"
+          },
+          "wide": true
+        },
+        {
+          "type": "heading",
+          "text": "Plumb: color is meaning, never the only signal"
+        },
+        {
+          "type": "paragraph",
+          "text": "There is no green: severity uses shape plus a label. Two density modes, light and dark."
+        }
+      ]
+    },
+    {
+      "label": "Proof and limits",
+      "blocks": [
+        {
+          "type": "figure",
+          "image": {
+            "src": "/work/fleet-console/01.jpg",
+            "alt": "Escalation takeover, re-created: chain, backup countdown, rota, and a protocol half done"
+          },
+          "wide": true
+        },
+        {
+          "type": "heading",
+          "text": "What’s real, what’s assumed"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The cross-surface hand-off check passes.",
+            "The 2-second glance floor is measured, not eyeballed.",
+            "Placeholders: Escalation rota timeout (5 minutes per link) and the protocol wording.",
+            "No outcome metrics exist. The outcome is internal and I can’t share it."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In hindsight: nothing here has met a real safety owner yet. Next: run first-click, timed-triage and debt-trust tests with them. Try the [live prototype](https://apoorvsm01.github.io/fleet-console/)."
+        }
+      ]
+    }
+  ],
+  "unportedComponents": [],
+  "imageCount": 11
+}

@@ -1,0 +1,191 @@
+{
+  "slug": "spatialshowroom",
+  "title": "Spatial Showroom",
+  "description": "UI design and UX research for the Omnia Virtual Showroom, a Vision Pro car showroom built for a Tesla event in four months and now live on the visionOS App Store.",
+  "tags": [
+    "VisionOS",
+    "Spatial Design",
+    "Emerging Technology"
+  ],
+  "hmw": "showcase a virtual car showroom and allow for full, realistic customization to potential business and consumer customers?",
+  "facts": [
+    {
+      "label": "Platforms",
+      "value": "VisionOS\nMeta Quest\niOS"
+    },
+    {
+      "label": "Category",
+      "value": "UI Design\nUX Research"
+    },
+    {
+      "label": "Project Duration",
+      "value": "4 Months"
+    }
+  ],
+  "prototype": null,
+  "heroImages": [],
+  "sections": [
+    {
+      "label": "",
+      "blocks": [
+        {
+          "type": "video",
+          "vimeoId": "1095399525"
+        },
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/spatialshowroom/01.png",
+              "alt": ""
+            },
+            {
+              "src": "/work/spatialshowroom/02.png",
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Live on the App Store",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A Tesla showroom event needed an XR demo that was easy enough to run for about 100 people. Over four months at Omnia, I was UI designer and UX researcher on the app."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Omnia Virtual Showroom is live on the visionOS App Store."
+        },
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/spatialshowroom/03.png",
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Research in brief",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Twenty-five interviews and a configurator review"
+        },
+        {
+          "type": "paragraph",
+          "text": "I conducted 25+ interviews with traditional media users, creators looking to publish spatial content, headset owners and company founders, who spoke to business use cases. I evaluated name-brand web car configurators, which put functionality and configuration options ahead of AR features, and took their functional ideas into a Vision Pro app with more features. I organized a full-stack team around development, backend and 3D model delivery, and prototyped in Figma and then in code. With the team, I turned the findings into personas for tech-savvy buyers and for people who need to see a car in real life, and into affinity maps of pain points and prioritized features."
+        },
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/spatialshowroom/04.png",
+              "alt": ""
+            },
+            {
+              "src": "/work/spatialshowroom/05.png",
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "How it started",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "UX Process"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tesla of River North approached our company to create an XR app for their showroom event on November 21st, 2024. After a few discussions, we settled on a virtual car showroom with customization options and fun, quirky features to draw people in. Using our strengths in visionOS and mobile XR development, we got to work. Paper sketches became FigJam mockups of the landing page and the car-viewing UI. Users go through a step to place their car, which also lets the app load the heavy 3D model in the background."
+        },
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/spatialshowroom/06.png",
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Car viewer",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "A realistic, immersive car viewer"
+        },
+        {
+          "type": "paragraph",
+          "text": "A Tesla showroom in your own home. You can view the products life-size and interact with them as if you owned them, and customize the colors, wheel designs and interior features before placing an order."
+        }
+      ]
+    },
+    {
+      "label": "Tesla - Emerging Tech Event",
+      "blocks": [
+        {
+          "type": "video",
+          "vimeoId": "1048746267"
+        },
+        {
+          "type": "heading",
+          "text": "Showcasing and Testing"
+        },
+        {
+          "type": "paragraph",
+          "text": "The Tesla showroom event aimed to draw potential buyers and people curious about futuristic tech. Visitors needed to see Tesla’s cars and their appeal, along with new tech that would leave them in awe. The app had to be easy to demo to about 100 people, a few minutes each, as a quick plug-and-play setup with minimal setup time."
+        }
+      ]
+    },
+    {
+      "label": "Key decisions",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Two calls that shaped the showroom"
+        },
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "label": "Place-your-car step",
+              "value": "The team chose a place-your-car step before the viewer, because it let the app load the heavy 3D model in the background."
+            },
+            {
+              "label": "Configurator depth",
+              "value": "Chose to borrow the configuration depth of web car configurators, which put functionality ahead of AR features, and extend it on Vision Pro."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Hindsight",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Limits"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The proof is that the app is live on the App Store and was built for the event. I have no recorded results from the event itself.",
+            "“Demo to about 100 people” was the requirement the design had to meet, not a result I measured."
+          ]
+        }
+      ]
+    }
+  ],
+  "unportedComponents": [],
+  "imageCount": 6
+}

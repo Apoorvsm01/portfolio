@@ -19,6 +19,27 @@ export type WorkRef = {
   link?: { label: string; href: string }; // external link shown on the card (personal projects)
 };
 
+// Shipped projects that have no case study of their own; shown as cards on the company tabs.
+export type ExtraProject = {
+  id: string;
+  title: string;
+  org: string;
+  status: WorkStatus;
+  blurb: string;
+  links: { kind: "appstore" | "metastore" | "github" | "prototype" | "video" | "live"; label: string; href: string }[];
+};
+
+export const extraProjects: ExtraProject[] = [
+  {
+    id: "reach-shoulder-health",
+    title: "Reach: Shoulder Health",
+    org: "Patched Reality",
+    status: "Shipped",
+    blurb: "Designed the UI of Reach: Shoulder Health, a Meta Quest VR rehab app at Patched Reality that scaled to 10+ clinics.",
+    links: [{ kind: "metastore", label: "Meta Store", href: "https://www.meta.com/experiences/reach-vr/8275868042431005/" }],
+  },
+];
+
 export const site = {
   name: "Apoorv Mahajan",
   role: "Senior Product Designer and UX Engineer",
@@ -102,10 +123,10 @@ export const site = {
     ],
     // Chapter rows: a short underlined term that links into the case study, and one line about it.
     chapters: [
-      { term: "Research", href: "/work/woven/#section-0", line: "Research on 100+ drivers, sorted into 22 driving scenarios." },
-      { term: "Voice first", href: "/work/woven/#section-1", line: "Coaching by voice, after gaze studies showed the screen pulled eyes off the road." },
-      { term: "Simulator", href: "/work/woven/#section-5", line: "A Python bridge from CARLA to an iPad HMI, with real steering, pedals and CAN signals." },
-      { term: "Design system", href: "/work/woven/#section-3", line: "One Figma system now shared by Woven, TRI, TMNA and TCNA." },
+      { term: "Research", href: "/work/woven/#research", line: "Research on 100+ drivers, sorted into 22 driving scenarios." },
+      { term: "Voice first", href: "/work/woven/#features-voice-first-ui", line: "Coaching by voice, after gaze studies showed the screen pulled eyes off the road." },
+      { term: "Simulator", href: "/work/woven/#research-simulation-and-testing", line: "A Python bridge from CARLA to an iPad HMI, with real steering, pedals and CAN signals." },
+      { term: "Design system", href: "/work/woven/#features-design-system", line: "One Figma system now shared by Woven, TRI, TMNA and TCNA." },
     ],
     related: ["fleet-console"],
   },
@@ -148,7 +169,7 @@ export const site = {
     { slug: "fleet-console", status: "Concept", domain: "Automotive", cover: "/work/fleet-console/02.jpg", org: "Woven by Toyota", blurb: "A concept console that puts coverage gaps and open incidents on the first screen.", link: { label: "Code on GitHub", href: "https://github.com/Apoorvsm01/fleet-console" } },
     { slug: "how2to", status: "Shipped", domain: "Spatial", cover: "/work/how2to/03.png", org: "Omnia", blurb: "AI-powered, step-by-step spatial tutorials on visionOS." },
     { slug: "omniabrowser", status: "Shipped", domain: "Spatial", cover: "/work/omniabrowser/02.png", org: "Omnia", blurb: "A spatial browser for Apple Vision Pro." },
-    { slug: "spatialshowroom", status: "Shipped", domain: "Spatial", cover: "/work/spatialshowroom/01.png", blurb: "A spatial showroom experience for Vision Pro." },
+    { slug: "spatialshowroom", status: "Shipped", domain: "Spatial", org: "Omnia", cover: "/work/spatialshowroom/01.png", blurb: "A spatial showroom experience for Vision Pro." },
     { slug: "syncare-ai-health", status: "Study", domain: "Health", cover: "/work/syncare-ai-health/01.png", org: "Patched Reality", blurb: "Making AI-integrated health records easier to read." },
     { slug: "sitelens", status: "Concept", domain: "Spatial", cover: "/work/sitelens/02.png", org: "Omnia", blurb: "AR glasses for on-site construction inspections." },
     // Personal projects: listed after employer work; shown in their own band under the Woven feature.
@@ -228,6 +249,14 @@ export const site = {
     "CarPlay",
   ],
   platformsNote: "Curiosity feeds adaptability. I’ve lost count of the platforms I’ve designed for, and I’m not tired of it yet.",
+
+  // Case-study page furniture (end of page, links).
+  caseStudy: {
+    nextLabel: "Next project",
+    chatLabel: "Let’s chat",
+    zoomLabel: "Enlarge image",
+    closeLabel: "Close",
+  },
 
   cta: {
     headline: "I’m looking for my next team.",

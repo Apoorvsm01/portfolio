@@ -2,17 +2,20 @@ import type { Img } from "../../../content/types";
 import { imageDims } from "../../lib/content";
 import { isTallDuo, TALL_CAP } from "../../lib/media-fit";
 import { FadeImage } from "../FadeImage";
+import { ZoomImage } from "./ZoomImage";
 
 export function Figure({
   image,
   caption,
   wide = false,
   studyTitle = "",
+  zoom = false,
 }: {
   image: Img;
   caption?: string;
   wide?: boolean;
   studyTitle?: string;
+  zoom?: boolean;
 }) {
   const dims = imageDims(image.src);
   const alt = image.alt?.trim()
@@ -40,14 +43,24 @@ export function Figure({
         {...storyAttr}
         className={`rounded-[6px] overflow-hidden border border-rule bg-surface ${tall ? "w-fit max-w-full mx-auto" : ""}`}
       >
-        <FadeImage
-          src={image.src}
-          alt={alt}
-          width={dims.width}
-          height={dims.height}
-          loading="lazy"
-          className={tall ? `${TALL_CAP} h-auto rounded-[6px]` : "w-full h-auto object-cover rounded-[6px]"}
-        />
+        {zoom ? (
+          <ZoomImage
+            src={image.src}
+            alt={alt}
+            width={dims.width}
+            height={dims.height}
+            className={tall ? `${TALL_CAP} h-auto rounded-[6px]` : "w-full h-auto rounded-[6px]"}
+          />
+        ) : (
+          <FadeImage
+            src={image.src}
+            alt={alt}
+            width={dims.width}
+            height={dims.height}
+            loading="lazy"
+            className={tall ? `${TALL_CAP} h-auto rounded-[6px]` : "w-full h-auto object-cover rounded-[6px]"}
+          />
+        )}
       </div>
       {caption && caption.trim() !== "" && (
         <figcaption
