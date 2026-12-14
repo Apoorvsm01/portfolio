@@ -1,5 +1,6 @@
 {
   "slug": "just-fill-it",
+  "links": [{ "kind": "github", "label": "GitHub", "href": "https://github.com/Apoorvsm01/just-fill-it" }],
   "title": "Just Fill it!",
   "description": "A Chrome and Safari extension that turns the job page you're on into a tailored resume or cover letter and drops the PDF straight into the application.",
   "tags": [

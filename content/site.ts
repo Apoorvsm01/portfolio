@@ -19,6 +19,27 @@ export type WorkRef = {
   link?: { label: string; href: string }; // external link shown on the card (personal projects)
 };
 
+// Shipped projects that have no case study of their own; shown as cards on the company tabs.
+export type ExtraProject = {
+  id: string;
+  title: string;
+  org: string;
+  status: WorkStatus;
+  blurb: string;
+  links: { kind: "appstore" | "metastore" | "github" | "prototype" | "video" | "live"; label: string; href: string }[];
+};
+
+export const extraProjects: ExtraProject[] = [
+  {
+    id: "reach-shoulder-health",
+    title: "Reach: Shoulder Health",
+    org: "Patched Reality",
+    status: "Shipped",
+    blurb: "Designed the UI of Reach: Shoulder Health, a Meta Quest VR rehab app at Patched Reality that scaled to 10+ clinics.",
+    links: [{ kind: "metastore", label: "Meta Store", href: "https://www.meta.com/experiences/reach-vr/8275868042431005/" }],
+  },
+];
+
 export const site = {
   name: "Apoorv Mahajan",
   role: "Senior Product Designer and UX Engineer",
@@ -148,7 +169,7 @@ export const site = {
     { slug: "fleet-console", status: "Concept", domain: "Automotive", cover: "/work/fleet-console/02.jpg", org: "Woven by Toyota", blurb: "A concept console that puts coverage gaps and open incidents on the first screen.", link: { label: "Code on GitHub", href: "https://github.com/Apoorvsm01/fleet-console" } },
     { slug: "how2to", status: "Shipped", domain: "Spatial", cover: "/work/how2to/03.png", org: "Omnia", blurb: "AI-powered, step-by-step spatial tutorials on visionOS." },
     { slug: "omniabrowser", status: "Shipped", domain: "Spatial", cover: "/work/omniabrowser/02.png", org: "Omnia", blurb: "A spatial browser for Apple Vision Pro." },
-    { slug: "spatialshowroom", status: "Shipped", domain: "Spatial", cover: "/work/spatialshowroom/01.png", blurb: "A spatial showroom experience for Vision Pro." },
+    { slug: "spatialshowroom", status: "Shipped", domain: "Spatial", org: "Omnia", cover: "/work/spatialshowroom/01.png", blurb: "A spatial showroom experience for Vision Pro." },
     { slug: "syncare-ai-health", status: "Study", domain: "Health", cover: "/work/syncare-ai-health/01.png", org: "Patched Reality", blurb: "Making AI-integrated health records easier to read." },
     { slug: "sitelens", status: "Concept", domain: "Spatial", cover: "/work/sitelens/02.png", org: "Omnia", blurb: "AR glasses for on-site construction inspections." },
     // Personal projects: listed after employer work; shown in their own band under the Woven feature.

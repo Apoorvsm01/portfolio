@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "check:migration": "node scripts/check-case-study-migration.mjs",
     "brain:bundle": "node scripts/brain/bundle.mjs",
     "brain:validate": "node scripts/brain/validate.mjs",
     "brain:index": "node scripts/brain/gen-index.mjs",

@@ -1,0 +1,187 @@
+{
+  "slug": "design-crew",
+  "title": "Design-crew",
+  "description": "An agent pipeline I built to re-create the Fleet Console concept: small agents, human gates, and a logged decision at every step.",
+  "tags": [
+    "Agent pipeline",
+    "Design process",
+    "Claude"
+  ],
+  "hmw": "re-create a concept under NDA with agents, while I still make every call?",
+  "facts": [
+    {
+      "label": "My part",
+      "value": "Designed the pipeline and made every call at the human gates"
+    },
+    {
+      "label": "When",
+      "value": "Built afterward for the Fleet Console re-creation. Not used at Woven."
+    },
+    {
+      "label": "Built on",
+      "value": "Claude agents (Opus, Sonnet, Haiku) reading and writing small files"
+    },
+    {
+      "label": "Code",
+      "value": "[github.com/Apoorvsm01/fleet-console](https://github.com/Apoorvsm01/fleet-console)"
+    }
+  ],
+  "prototype": null,
+  "heroImages": [
+    {
+      "src": "/work/design-crew/pipeline.svg",
+      "alt": "The pipeline: each arrow is a file one agent hands the next, with two human gates."
+    }
+  ],
+  "sections": [
+    {
+      "label": "How it works",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Re-creating a design concept takes many steps, and chat history is a poor memory. I designed this pipeline of small agents and made every call at its two human gates."
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "/work/design-crew/pipeline.svg",
+            "alt": "Design-crew pipeline diagram. Brief (designer and Opus) to domain modeler, IA architect, human gate 1, system designer, parallel builders, token linter and UX critic with fix rounds, human gate 2, storyteller, honesty checker, published. Every agent appends to a shared ledger of decisions.md and metrics.md."
+          },
+          "wide": true,
+          "caption": "Each arrow is a file one agent hands the next."
+        },
+        {
+          "type": "heading",
+          "text": "Agents pass files, not chat history"
+        },
+        {
+          "type": "paragraph",
+          "text": "Each agent reads a few small files and writes one. A shared ledger of decisions and metrics is the memory."
+        }
+      ]
+    },
+    {
+      "label": "Where I decide",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Two gates where only I decide"
+        },
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "label": "Gate 1: the IA",
+              "value": "I chose workflow-first from three IA models, and marked which agent defaults were unconfirmed assumptions."
+            },
+            {
+              "label": "Gate 2: the screens",
+              "value": "I reviewed prototype screenshots, and my critique drove the second fix round."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Routing",
+      "blocks": [
+        {
+          "type": "metrics",
+          "items": [
+            {
+              "value": "34",
+              "label": "logged agent runs, on one day"
+            },
+            {
+              "value": "2.43M",
+              "label": "tokens across those runs"
+            },
+            {
+              "value": "29 / 5",
+              "label": "Sonnet / Haiku runs"
+            },
+            {
+              "value": "2",
+              "label": "human gates"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Cheap models for volume, people for judgment"
+        },
+        {
+          "type": "paragraph",
+          "text": "Opus and I wrote the brief and made the gate calls; Opus tokens aren't logged."
+        }
+      ]
+    },
+    {
+      "label": "What it caught",
+      "blocks": [
+        {
+          "type": "images",
+          "images": [
+            {
+              "src": "/work/fleet-console/08.png",
+              "alt": "iPhone takeover with Resolve locked after the fix"
+            },
+            {
+              "src": "/work/fleet-console/06.png",
+              "alt": "In-vehicle call with Yes and No keys after the fix"
+            },
+            {
+              "src": "/work/fleet-console/03.jpg",
+              "alt": "Inbox with every column on screen after the fix"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "What the critics caught"
+        },
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "label": "Resolve wasn't disabled",
+              "value": "The button was never passed disabled. It now stays locked, with the reason inline."
+            },
+            {
+              "label": "A question, one answer key",
+              "value": "“Are you safe?” offered only Done. It now has Yes and No keys."
+            },
+            {
+              "label": "Columns off-screen",
+              "value": "Status, Owner and Age were clipped. It took three passes to fix the cause."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Limits",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "What it can’t prove"
+        },
+        {
+          "type": "list",
+          "items": [
+            "No benchmark against working alone. The numbers measure effort, not quality.",
+            "The critic judged static screenshots, and contrast checks cover color only.",
+            "The agents invent things. Protocol steps, severity map and timeout are placeholders only a safety owner can check."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The result is [Fleet Console](/work/fleet-console/). Code: [GitHub](https://github.com/Apoorvsm01/fleet-console)."
+        }
+      ]
+    }
+  ],
+  "unportedComponents": [],
+  "imageCount": 0,
+  "heroFit": "contain"
+}

@@ -1,5 +1,6 @@
 {
   "slug": "design-crew",
+  "links": [{ "kind": "github", "label": "GitHub", "href": "https://github.com/Apoorvsm01/fleet-console" }],
   "title": "Design-crew",
   "description": "An agent pipeline I built to re-create the Fleet Console concept: small agents, human gates, and a logged decision at every step.",
   "tags": [
