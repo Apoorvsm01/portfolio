@@ -379,8 +379,11 @@ export function ChapterSectionBlock({
 }) {
   const label = section.label?.trim() ?? "";
   const Heading = labelLevel === 3 ? "h3" : "h4";
+  // Stable deep-link id from the chapter, part and label (e.g. #features-design-system), not the section index.
+  const slug = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const id = [section.chapter, section.part, label || `part-${index}`].filter(Boolean).map((s) => slug(String(s))).join("-");
   return (
-    <div id={`section-${index}`} className="cs-subsection">
+    <div id={id} className="cs-subsection">
       {label && (
         <Heading data-story-headline className="cs-subheading">
           {label}
