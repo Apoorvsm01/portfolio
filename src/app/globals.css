@@ -3985,20 +3985,20 @@ body:has(.topics-dialog[open]) {
   color: var(--muted);
   transform: rotate(90deg);
 }
-@media (min-width: 48rem) {
-  .cs-flow-list {
+/* One unwrapped row on wide screens for flows of up to five steps; otherwise the vertical stack above, so an
+   arrow never dangles at the end of a wrapped row. */
+@media (min-width: 64rem) {
+  .cs-flow-list:not(:has(> .cs-flow-step:nth-child(6))) {
     flex-direction: row;
-    flex-wrap: wrap;
-    row-gap: 1rem;
+    flex-wrap: nowrap;
   }
-  .cs-flow-step {
+  .cs-flow-list:not(:has(> .cs-flow-step:nth-child(6))) > .cs-flow-step {
+    flex: 1 1 0;
+    min-width: 0;
     flex-direction: row;
     align-items: stretch;
   }
-  .cs-flow-card {
-    width: 12rem;
-  }
-  .cs-flow-arrow {
+  .cs-flow-list:not(:has(> .cs-flow-step:nth-child(6))) .cs-flow-arrow {
     align-self: center;
     margin: 0 0.25rem;
     transform: none;
