@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { site } from "../../../content/site";
 import { WorkIndex } from "../../components/WorkIndex";
-import { getNavIndex } from "../../lib/nav-index";
+import { getCompanyTabs } from "../../lib/company-tabs";
+import { getProjectCards } from "../../lib/projects";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -20,6 +21,5 @@ export const metadata: Metadata = {
 };
 
 export default function WorkPage() {
-  const items = getNavIndex();
-  return <WorkIndex items={items} />;
+  return <WorkIndex tabs={getCompanyTabs(getProjectCards())} />;
 }

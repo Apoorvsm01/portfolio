@@ -2,7 +2,7 @@
 
 import { m } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { askCopy, featuredSlugs, shelfCopy, shelves, suggestedPrompts, type SuggestedPrompt } from "../../../content/ask";
+import { askCopy, shelfCopy, suggestedPrompts, type SuggestedPrompt } from "../../../content/ask";
 import { site } from "../../../content/site";
 import { seo } from "../../../content/seo";
 import { brainCopy } from "../../../content/brain/copy";
@@ -12,7 +12,6 @@ import { loadEngine } from "../../lib/ask/load";
 import type { AskEngine } from "../../lib/ask/engine";
 import type { AskResult, FacetCount, ScopeCheck, Strength } from "../../lib/ask/types";
 import { classifyInput, fetchJobDescription } from "../../lib/jd";
-import { FeaturedCarousel } from "../shelves/FeaturedCarousel";
 import { Shelf } from "../shelves/Shelf";
 import type { ProjectCard } from "../shelves/types";
 import { AnswerPanel, RefusalPanel, ThinkingPanel } from "./AnswerPanel";
@@ -35,6 +34,9 @@ import { TopicsDialog } from "../home/TopicsDialog";
 import { useDesktop } from "../home/useDesktop";
 import { withoutOwnFilter, type Requirement } from "../charts/model";
 import { splitClaim, yearOf } from "../brain/claims";
+import { CompanyTabs } from "../work/CompanyTabs";
+import type { CompanyTab } from "../../lib/company-tabs";
+import { companyTabsCopy } from "../../../content/company-tabs";
 
 type Phase = "idle" | "thinking" | "answered" | "refused";
 type Jd = { title?: string; company?: string; requirements: Requirement[]; nonce: number };
@@ -86,7 +88,7 @@ function Headline({ lead, accent, tail }: { lead: string; accent: string; tail: 
   );
 }
 
-export function AskLanding({ projects }: { projects: ProjectCard[] }) {
+export function AskLanding({ projects, companyTabs }: { projects: ProjectCard[]; companyTabs: CompanyTab[] }) {
   const [query, setQuery] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
@@ -247,7 +249,10 @@ export function AskLanding({ projects }: { projects: ProjectCard[] }) {
 
   useEffect(() => {
     if (!hydrated) return;
-    window.history.replaceState(window.history.state, "", `${window.location.pathname}${search}${window.location.hash}`);
+    // Keep the selected company tab (`?company=`), which CompanyTabs owns.
+    const company = new URLSearchParams(window.location.search).get("company");
+    const next = company ? `${search ? `${search}&` : "?"}company=${encodeURIComponent(company)}` : search;
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${next}${window.location.hash}`);
   }, [search, hydrated]);
 
   // ---------- the one input ----------
@@ -444,14 +449,6 @@ export function AskLanding({ projects }: { projects: ProjectCard[] }) {
     return `${lines.join("\n")}\n\n${brainCopy.bar.summaryLink} ${window.location.href}`;
   }, [items]);
 
-  // Each project shows once below the evidence: the carousel first, then each shelf takes what is left.
-  const shown = new Set<string>(pick(featuredSlugs).map((p) => p.slug));
-  const shelfRows = shelves.map((s) => {
-    const rows = pick(s.slugs).filter((p) => !shown.has(p.slug));
-    rows.forEach((p) => shown.add(p.slug));
-    return { ...s, items: rows };
-  });
-
   return (
     <HomeMotion>
       <section
@@ -505,6 +502,13 @@ export function AskLanding({ projects }: { projects: ProjectCard[] }) {
       </section>
 
       {pulse > 0 && <div key={pulse} className="edge-glow" aria-hidden="true" />}
+
+      <section id="work" className="home-section container-page" aria-labelledby="work-title">
+        <h2 id="work-title" className="home-h2">
+          {companyTabsCopy.homeHeading}
+        </h2>
+        <CompanyTabs tabs={companyTabs} />
+      </section>
 
       <div className="home-brain">
         {jd && items && (
@@ -578,20 +582,12 @@ export function AskLanding({ projects }: { projects: ProjectCard[] }) {
       </TopicsDialog>
 
       <div className="container-page">
-        <ScrollBlur>
-          <FeaturedCarousel projects={pick(featuredSlugs)} />
-        </ScrollBlur>
         <div className="shelves">
           {matches.length > 0 && (
             <ScrollBlur key={`matches-${asked}`}>
               <Shelf id="ask-matches" title={shelfCopy.matchesTitle} kicker={shelfCopy.matchesKicker} projects={matches} matches enter />
             </ScrollBlur>
           )}
-          {shelfRows.map((s) => (
-            <ScrollBlur key={s.id}>
-              <Shelf id={`shelf-${s.id}`} title={s.title} kicker={s.kicker} projects={s.items} />
-            </ScrollBlur>
-          ))}
         </div>
       </div>
     </HomeMotion>
