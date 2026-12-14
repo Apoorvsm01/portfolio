@@ -1,5 +1,12 @@
 {
   "slug": "fleet-console",
+  "links": [
+    {
+      "kind": "github",
+      "label": "GitHub",
+      "href": "https://github.com/Apoorvsm01/fleet-console"
+    }
+  ],
   "title": "Fleet Console",
   "description": "A concept console for AV test-fleet oversight that puts coverage gaps, open incidents and unreviewed footage on the first screen, and makes escalation independent of any one person.",
   "tags": [

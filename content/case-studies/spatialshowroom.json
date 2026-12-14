@@ -1,5 +1,12 @@
 {
   "slug": "spatialshowroom",
+  "links": [
+    {
+      "kind": "appstore",
+      "label": "App Store",
+      "href": "https://apps.apple.com/us/app/omnia-spatial-showroom/id6738360996"
+    }
+  ],
   "title": "Spatial Showroom",
   "description": "UI design and UX research for the Omnia Virtual Showroom, a Vision Pro car showroom built for a Tesla event in four months and now live on the visionOS App Store.",
   "tags": [
