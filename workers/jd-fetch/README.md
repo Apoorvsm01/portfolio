@@ -7,7 +7,7 @@ Cloudflare Worker that fetches a public job posting URL and returns its job-desc
 422 no_job_text, 429 rate_limited, 502 upstream_failed, 504 timeout). The site treats any non-2xx as
 "ask the visitor to paste the text".
 
-Only `https://apoorvsm01.github.io`, `http://localhost:3217` and `http://localhost:3000` are allowed
+Only `https://apoorved.com`, `https://apoorvsm01.github.io`, `http://localhost:3217` and `http://localhost:3000` are allowed
 origins; requests with any other (or no) Origin get 403.
 
 ## Develop
@@ -30,20 +30,17 @@ npx wrangler deploy
 Wrangler prints the Worker URL (`https://jd-fetch.<your-subdomain>.workers.dev`). Quick check:
 
 ```sh
-curl -H 'Origin: https://apoorvsm01.github.io' \
+curl -H 'Origin: https://apoorved.com' \
   'https://jd-fetch.<your-subdomain>.workers.dev/?url=https%3A%2F%2Fexample.com'
 ```
 
 ## Wire it into the site
 
-In `.github/workflows/pages.yml`, add the URL to the build step's env (no trailing slash needed
+In the `build:cloudflare` script in `package.json`, set the URL in the env (no trailing slash needed
 beyond the path the Worker serves, which is `/`):
 
-```yaml
-      - name: Build
-        run: npm run build
-        env:
-          NEXT_PUBLIC_JD_ENDPOINT: https://jd-fetch.<your-subdomain>.workers.dev
+```
+NEXT_PUBLIC_JD_ENDPOINT=https://jd-fetch.<your-subdomain>.workers.dev
 ```
 
 ## Rate limiting

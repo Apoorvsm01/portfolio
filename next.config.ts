@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// GitHub Pages serves this repo at /portfolio; set NEXT_PUBLIC_BASE_PATH="" (or leave unset) for a root domain.
+// Cloudflare serves this repo at apoorved.com/portfolio; set NEXT_PUBLIC_BASE_PATH="" (or leave unset) for a root domain.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {

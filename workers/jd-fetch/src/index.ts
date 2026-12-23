@@ -7,7 +7,7 @@ export interface Env {
 
 type FetchFn = (input: string, init?: RequestInit) => Promise<Response>;
 
-export const ALLOWED_ORIGINS = ["https://apoorvsm01.github.io", "http://localhost:3217", "http://localhost:3000"];
+export const ALLOWED_ORIGINS = ["https://apoorved.com", "https://apoorvsm01.github.io", "http://localhost:3217", "http://localhost:3000"];
 export const MAX_BYTES = 1_500_000;
 export const MAX_TEXT = 20_000;
 export const MIN_TEXT = 200;

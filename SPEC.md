@@ -578,5 +578,5 @@ Run the evals with `node --test src/lib/ask/ask.test.ts` (Node 22.18+). `tsconfi
   crawlers explicitly allowed) and `llms.txt` (`src/app/llms.txt/route.ts`). Static (`force-static`) metadata routes and
   GET route handlers are allowed for these files; no other route handlers.
 - Share card: `public/og.png` (1200x630), rendered from `scripts/og-card.html` with headless Chrome (command in the file).
-- Limits of the GitHub Pages project path: crawlers read `robots.txt` (and look for `llms.txt`) only at the domain root.
+- Limits of living at `/portfolio`: crawlers read `robots.txt` (and look for `llms.txt`) only at the domain root.
   Moving to a custom domain makes both effective and is the biggest single SEO improvement left.

@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The portfolio at apoorved.com/portfolio. The rest of apoorved.com is workers/apoorved-home.
+  "name": "apoorved-portfolio",
+  "compatibility_date": "2026-11-01",
+  "routes": [{ "pattern": "apoorved.com/portfolio*", "zone_name": "apoorved.com" }],
+  "assets": {
+    "directory": "./out",
+    "base_path": "/portfolio",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

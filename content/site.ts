@@ -43,7 +43,7 @@ export const extraProjects: ExtraProject[] = [
 export const site = {
   name: "Apoorv Mahajan",
   role: "Senior Product Designer and UX Engineer",
-  url: "https://apoorvsm01.github.io/portfolio", // GitHub Pages; update with a custom domain
+  url: "https://apoorved.com/portfolio", // Cloudflare Workers; see docs/hosting.md
   email: "apoorvsm@gmail.com",
   linkedin: "https://www.linkedin.com/in/apoorvmahajan",
   github: "https://github.com/Apoorvsm01",

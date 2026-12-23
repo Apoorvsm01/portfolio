@@ -1,0 +1,11 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  // Everything on apoorved.com that is not /portfolio. Replace with the hub site when it is ready.
+  "name": "apoorved-home",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "routes": [
+    { "pattern": "apoorved.com", "custom_domain": true },
+    { "pattern": "www.apoorved.com", "custom_domain": true }
+  ]
+}
