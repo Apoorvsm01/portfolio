@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy redirects to GitHub Pages
 
 on:
   push:
@@ -24,14 +24,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
-        env:
-          NEXT_PUBLIC_BASE_PATH: /portfolio
-          NEXT_PUBLIC_JD_ENDPOINT: https://jd-fetch.jd-fetch.workers.dev
-      - run: touch out/.nojekyll
+      - run: npm run build:cloudflare
+      - run: npm run build:redirects
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: out
+          path: redirects-out
 
   deploy:
     needs: build
