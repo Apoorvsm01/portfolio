@@ -143,7 +143,7 @@ describe("upstream limits", () => {
 
 describe("CORS and methods", () => {
   const ok = () => page(html(`<main>${LONG}</main>`));
-  it.each([ORIGIN, "http://localhost:3217", "http://localhost:3000"])("echoes allowed origin %s", async (o) => {
+  it.each([ORIGIN, "https://apoorved.com", "http://localhost:3217", "http://localhost:3000"])("echoes allowed origin %s", async (o) => {
     const { res } = await call("https://a.com/j", ok, { origin: o });
     expect(res.status).toBe(200);
     expect(res.headers.get("access-control-allow-origin")).toBe(o);

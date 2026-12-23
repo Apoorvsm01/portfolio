@@ -5,6 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:cloudflare": "NEXT_PUBLIC_BASE_PATH=/portfolio NEXT_PUBLIC_JD_ENDPOINT=https://jd-fetch.jd-fetch.workers.dev next build",
+    "build:redirects": "node scripts/build-github-redirects.mjs",
+    "deploy": "npm run build:cloudflare && wrangler deploy",
+    "deploy:home": "wrangler deploy --config workers/apoorved-home/wrangler.jsonc",
     "start": "next start",
     "lint": "eslint",
     "check:migration": "node scripts/check-case-study-migration.mjs",
@@ -30,6 +34,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.168.0"
   }
 }
