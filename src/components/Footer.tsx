@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "../../content/site";
 import { ContactCTA } from "./ContactCTA";
+import { PassportLink } from "./PassportLink";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -52,6 +53,7 @@ export function Footer() {
               </span>
               <span className="sr-only"> (opens in new tab)</span>
             </a>
+            <PassportLink />
           </div>
 
           {site.disclaimer && (

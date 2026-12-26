@@ -11,6 +11,8 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "redirects-out/**",
+    // Fragments that scripts/build-site.mjs joins into one page script; they do not stand alone.
+    "passport/page/**",
     "**/.wrangler/**",
     "build/**",
     "next-env.d.ts",

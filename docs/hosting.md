@@ -23,6 +23,24 @@ from this repository for each row below. The names must match.
 Or from a computer, after `npx wrangler login`: `npm run deploy` and `npm run deploy:home`.
 `jd-fetch` must be redeployed once so that it accepts requests from `apoorved.com`.
 
+## Passport and classic editions
+
+`npm run build:cloudflare` runs `scripts/build-site.mjs`, which builds:
+
+| Address | Shows |
+|---|---|
+| `/portfolio/` | the edition named in `content/home.json` |
+| `/portfolio/passport/` | the passport, always |
+| `/portfolio/old/` | a complete copy of the classic site, whose links stay inside it |
+| `/portfolio/about/`, `/work/…` and the rest | the classic site's pages |
+
+**Go back for everyone:** in `content/home.json` change `"passport"` to `"classic"` and push to `main`.
+
+**Go back in one browser:** double-click the passport photo (or focus it and press Enter). That browser
+opens `/portfolio/old/` from then on. "Passport edition" in the old site's footer undoes it.
+
+The passport's source is in `passport/`: `page/` is the page, `brain/` the search and route map, `img/` the pictures.
+
 ## Old addresses
 
 - `apoorvsm01.github.io/portfolio`: GitHub Pages serves redirect pages built by

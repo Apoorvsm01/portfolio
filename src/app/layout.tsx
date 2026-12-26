@@ -10,6 +10,7 @@ import { CommandPalette } from "../components/CommandPalette";
 import { BackToTop } from "../components/BackToTop";
 import { GlobalPageTransitions } from "../components/motion/global-PageTransitions";
 import { getNavIndex } from "../lib/nav-index";
+import { apolloTrackerScript } from "../lib/apollo-tracker.mjs";
 import "./globals.css";
 
 // v4 T: Mona_Sans with axes: ["wdth"] for display/headlines
@@ -120,10 +121,6 @@ const themeBootstrapScript = `(function() {
   }
 })();`;
 
-const apolloTrackerScript = `function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");
-o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n,o.async=!0,o.defer=!0,
-o.onload=function(){window.trackingFunctions.onLoad({appId:"6a8470f7d78c1f000ce6626d"})},
-document.head.appendChild(o)}initApollo();`;
 
 const gaMeasurementId = "G-JGBQ9FXGN0";
 const googleTagScript = `window.dataLayer = window.dataLayer || [];

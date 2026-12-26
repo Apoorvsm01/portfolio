@@ -26,7 +26,7 @@ const page = (target) => `<!doctype html>
 rmSync(OUT, { recursive: true, force: true });
 const pages = readdirSync("out", { recursive: true })
   .map((file) => String(file).replaceAll("\\", "/"))
-  .filter((file) => file.endsWith("index.html") && !/^(404|_not-found)\//.test(file));
+  .filter((file) => file.endsWith("index.html") && !/^(404|_not-found|old|passport)\//.test(file));
 for (const file of pages) {
   mkdirSync(dirname(join(OUT, file)), { recursive: true });
   writeFileSync(join(OUT, file), page(`${NEW}/${file.replace(/index\.html$/, "")}`));

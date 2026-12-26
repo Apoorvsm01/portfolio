@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:cloudflare": "NEXT_PUBLIC_BASE_PATH=/portfolio NEXT_PUBLIC_JD_ENDPOINT=https://jd-fetch.jd-fetch.workers.dev next build",
+    "build:cloudflare": "node scripts/build-site.mjs",
     "build:redirects": "node scripts/build-github-redirects.mjs",
     "deploy": "npm run build:cloudflare && wrangler deploy",
     "deploy:home": "wrangler deploy --config workers/apoorved-home/wrangler.jsonc",
@@ -31,6 +31,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
