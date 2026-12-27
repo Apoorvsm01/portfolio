@@ -33,6 +33,7 @@ function page(id) {
   const cls = p ? "info" : "info why", name = p ? `${p.name}, case study` : "The rules behind the design";
   const l = leaf("l", id, p ? p.name : "Why the maths?", `<div class="in scroll ${cls}">${info}</div>`);
   const r = leaf("r", id, name, `<div class="in scroll story" tabindex="0" role="region" aria-label="${name}"><div class="body"><div class="${cls} mobile">${info}</div>${p ? p.body : WHY.right}${next ? `<a class="nextup" href="#${next.slug}">${stamp(next.slug, "")}<span><small>Next project</small><span class="name">${next.name}</span></span></a>` : ""}</div></div>`);
+  $$(".body > .block img", r).slice(0, 2).forEach(i => { i.loading = "eager"; });
   pages[id] = { l, r, story: $(".story", r) }; if (!p) wireWhy(pages[id]); size(id); watch(pages[id]); return pages[id];
 }
 
@@ -74,44 +75,56 @@ function hint(o) {
 }
 const hints = () => { scrolls.forEach(hint); thread.classList.toggle("under", thread.scrollHeight - thread.clientHeight - thread.scrollTop > 13); };
 
-/* ---------- turning a page: the sheet is cut into strips, so it bends as it goes over ---------- */
+/* ---------- turning a page: a single fold crosses it. Past the fold the paper lies mirrored, and there you see its other side ---------- */
 let flip = null, raf = 0;
 const clamp = v => Math.min(1, Math.max(0, v));
-const clean = () => { flip?.el?.remove(); for (const id in pages) for (const e of [pages[id].l, pages[id].r]) { e.classList.toggle("off", id !== key()); e.style.zIndex = e.style.opacity = ""; if (e.dim) e.dim.style.opacity = 0; } };
+const clean = () => { flip?.gone(); flip = null; for (const id in pages) for (const e of [pages[id].l, pages[id].r]) { e.classList.toggle("off", id !== key()); e.classList.remove("fold"); e.style.zIndex = e.style.clipPath = e.style.transform = ""; if (e.dim) e.dim.style.opacity = 0; } };
 const dim = (e, v) => { if (!e.dim) { e.dim = document.createElement("i"); e.dim.className = "dim"; e.append(e.dim); } e.dim.style.opacity = v; };
+const div = (cls, html = "") => { const e = document.createElement("div"); e.className = cls; e.innerHTML = html; e.setAttribute("aria-hidden", "true"); return e; };
 function sheet(a, b, back) { // a is the earlier spread, b the later one; t runs from 0 (a showing) to 1 (b showing)
-  book.classList.remove("pressed"); flip = null; clean();
-  const A = pages[a], B2 = pages[b], { w, h } = box0, m = narrow ? 0 : Math.round(w / 2), pw = w - m, n = narrow ? 9 : 12, sw = Math.ceil(pw / n), el = document.createElement("div");
+  book.classList.remove("pressed"); clean();
+  const A = pages[a], B2 = pages[b], { w, h } = box0, x0 = narrow ? 0 : Math.round(w / 2), way = back && !narrow ? -1 : 1, p = way > 0 ? w - x0 : x0;
   for (const e of [A.l, A.r, B2.l, B2.r]) { e.classList.remove("off"); e.style.zIndex = 1; }
-  const top = narrow ? [A.l, A.r].filter(e => e.style.display !== "none") : [A.r], under = narrow ? [] : [B2.l], strips = [];
-  el.className = "curl"; el.inert = true; el.setAttribute("aria-hidden", "true"); el.style.cssText = `left:${m}px;width:${pw}px;height:${h}px`;
-  const cut = (host, list, x) => { for (const src of list) { const c = src.cloneNode(true); c.style.left = `${x}px`; c.style.opacity = 1; host.append(c); strips.push([src, c]); } };
-  let parent = el; const out = [];
-  for (let i = 0; i < n; i++) {
-    const wide = i === n - 1 ? pw - sw * (n - 1) : sw, s = document.createElement("div"), f = document.createElement("div"), k = document.createElement("div"), f1 = document.createElement("u"), k1 = document.createElement("u");
-    s.className = "strip"; s.style.cssText = `left:${i ? sw : 0}px;width:${wide}px`; f.className = "side f"; k.className = "side b"; f.style.width = `${wide + (i < n - 1 ? 1 : 0)}px`; k.style.width = f.style.width;
-    cut(f, top, -i * sw); if (under.length) cut(k, under, -(m - i * sw - wide - (i < n - 1 ? 1 : 0))); else k.style.background = "var(--sheet)"; f.append(f1); k.append(k1); s.append(f, k); parent.append(s); parent = s; out.push([s, f1, k1]);
-  }
-  book.append(el);
-  for (const [src, c] of strips) { const from = $$(".scroll", src), to = $$(".scroll", c); from.forEach((x, i) => { if (x.scrollTop) to[i].scrollTop = x.scrollTop; }); }
-  for (const e of narrow ? [A.l, A.r] : [A.r, B2.l]) e.style.opacity = 0;
-  return { a, b, el, out, n, t: back ? 1 : 0, bend: back ? -1 : 1, want: back ? -1 : 1 };
+  const front = narrow ? [A.l, A.r].filter(e => e.style.display !== "none") : [way > 0 ? A.r : B2.l], flap = narrow ? div("leaf l blank") : way > 0 ? B2.l : A.r;
+  if (narrow) { put(flap, -w, 0, w, h); flap.style.borderRadius = "13px 0 0 13px"; book.append(flap); }
+  const gut = div("gut", "<i></i>"), cast = div("cast", "<i></i>"), bow = div("bow");
+  put(gut, way > 0 ? x0 : 0, 0, p, h); put(cast, 0, 0, w, h); cast.style.borderRadius = getComputedStyle(flap).borderRadius; book.append(gut, cast); flap.append(bow);
+  gut.style.zIndex = 2; front.forEach(e => { e.style.zIndex = 3; }); cast.style.zIndex = 4; flap.style.zIndex = 5; [...front, flap].forEach(e => e.classList.add("fold"));
+  return { a, b, w, h, x0, p, way, front, flap, gut: gut.firstChild, cast, bow, t: back ? 1 : 0, gone: () => [gut, cast, bow, ...flap.classList.contains("blank") ? [flap] : []].forEach(e => e.remove()) };
+}
+// The part of a w by h box on the near side of the line that runs from x = a at the top to x = b at the bottom.
+function near(w, h, a, b, right) {
+  if (right) { a = w - a; b = w - b; }
+  const c = [[0, 0], [w, 0], [w, h], [0, h]], d = ([x, y]) => a + (b - a) * y / h - x, out = [];
+  c.forEach((p, i) => { const q = c[(i + 1) % 4], u = d(p), v = d(q); if (u >= 0) out.push(p); if (u >= 0 !== v >= 0) { const k = u / (u - v); out.push([p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k]); } });
+  return out.length > 2 ? `polygon(${out.map(([x, y]) => `${(right ? w - x : x).toFixed(2)}px ${y.toFixed(2)}px`).join(",")})` : "polygon(0 0,0 0,0 0)";
 }
 function pose(f) {
-  const { t, n } = f, K = .62, mix = (f.bend + 1) / 2, at = s => 180 * (mix * clamp(t * (1 + K) - K * (1 - s)) + (1 - mix) * clamp(t * (1 + K) - K * s)); // the free edge leads, whichever way it goes
-  const lit = d => (1 - Math.abs(Math.cos(rad(d)))) * .3; let was = 0;
-  f.out.forEach(([s, front, back], i) => {
-    const d = at((i + .5) / n), p = i ? (d + was) / 2 : d, q = i < n - 1 ? (d + at((i + 1.5) / n)) / 2 : d; s.style.transform = `rotateY(${(was - d).toFixed(3)}deg)`; was = d;
-    front.style.background = `linear-gradient(90deg, rgb(28 34 48 / ${lit(p).toFixed(3)}), rgb(28 34 48 / ${lit(q).toFixed(3)}))`; back.style.background = `linear-gradient(270deg, rgb(28 34 48 / ${(lit(p) * .8).toFixed(3)}), rgb(28 34 48 / ${(lit(q) * .8).toFixed(3)}))`;
-  });
-  const a = pages[f.a], b = pages[f.b]; dim(b.r, (1 - t) * .22 * clamp(t * 12)); if (narrow) dim(b.l, (1 - t) * .22 * clamp(t * 12)); else dim(a.l, clamp((t - .4) / .6) * .2 * clamp((1 - t) * 12));
+  const { h, x0, p, way, t } = f, u = way > 0 ? t : 1 - t, out = narrow ? 30 * u : 0; // on a phone the page leaves the screen altogether
+  const low = p * (1 - u) - out, high = low + p * .3 * (1 - u) ** 1.4; // the bottom corner leads and the fold straightens before it reaches the spine
+  const at = y => high + (low - high) * y / h, box = e => [parseFloat(e.style.left), parseFloat(e.style.top), parseFloat(e.style.width), parseFloat(e.style.height)];
+  for (const e of f.front) { const [x, y, w, eh] = box(e), k = v => x0 + way * at(v) - x; e.style.clipPath = near(w, eh, k(y), k(y + eh), way < 0); }
+  // Mirror over the spine, then over the fold: together that is a turn and a slide.
+  const bx = x0 + way * low, ang = Math.atan2(h, -way * (high - low)), c = Math.cos(2 * ang), s = Math.sin(2 * ang);
+  const move = (qx, qy) => { const px = 2 * x0 - qx - bx, py = qy - h; return [bx + c * px + s * py, h + s * px - c * py]; };
+  const [fx, fy, fw, fh] = box(f.flap), [mx, my] = move(fx, fy), m = `matrix(${-c},${-s},${s},${-c},${mx - fx},${my - fy})`, v = y => x0 - way * at(y) - fx;
+  f.flap.style.transform = m; f.flap.style.clipPath = near(fw, fh, v(0), v(h), way < 0);
+  const lift = Math.sin(Math.PI * clamp(u)) ** .7, tilt = Math.atan2(high - low, h);
+  const shade = f.cast.firstChild; put(shade, fx, fy, fw, fh); shade.style.transformOrigin = "0 0"; shade.style.transform = m; shade.style.opacity = lift;
+  const k = y => x0 + way * at(y), far = 90, edge = way > 0 ? [[-far, -far], [k(-far), -far], [k(h + far), h + far], [-far, h + far]] : [[k(-far), -far], [f.w + far, -far], [f.w + far, h + far], [k(h + far), h + far]];
+  f.cast.style.clipPath = `polygon(${edge.map(([x, y]) => `${x.toFixed(2)}px ${y.toFixed(2)}px`).join(",")})`;
+  // Shadows lie along the fold.
+  const along = (e, x, turn, flipX, size) => Object.assign(e.style, { top: `${-h / 2}px`, height: `${h * 2}px`, transformOrigin: `0 ${h * 1.5}px`, transform: `translateX(${x.toFixed(2)}px) rotate(${turn}rad) scaleX(${flipX * size})` });
+  along(f.gut, way > 0 ? low : p - low, way * tilt, way, 1); f.gut.style.opacity = .42 * lift;
+  along(f.bow, v(h), -way * tilt, -way, Math.min(1, (p - low) / 260)); f.bow.style.opacity = lift;
+  const a = pages[f.a], b = pages[f.b]; if (narrow) { dim(b.l, .16 * (1 - u) * lift); dim(b.r, .16 * (1 - u) * lift); } else dim(way > 0 ? b.r : a.l, .16 * (1 - u) * lift);
 }
 function play(f, to, done) {
-  cancelAnimationFrame(raf); const from = f.t, ms = (narrow ? 1050 : 820) * Math.max(.3, Math.abs(to - from)); let t0 = 0; f.want = to > from ? 1 : to < from ? -1 : f.want; const bend0 = f.bend;
-  const step = time => { t0 ||= time; const x = clamp((time - t0) / ms), e = x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2; f.t = from + (to - from) * e; f.bend = bend0 + (f.want - bend0) * clamp(x * 2.5); pose(f); x < 1 ? raf = requestAnimationFrame(step) : done(); };
+  cancelAnimationFrame(raf); const from = f.t, ms = (narrow ? 820 : 900) * Math.max(.35, Math.abs(to - from) ** .7); let t0 = 0;
+  const step = time => { t0 ||= time; const x = clamp((time - t0) / ms), e = x * x * x * (x * (x * 6 - 15) + 10); f.t = from + (to - from) * e; pose(f); x < 1 ? raf = requestAnimationFrame(step) : done(); };
   pose(f); raf = requestAnimationFrame(step);
 }
-const land = () => { const f = flip; if (f) f.el.remove(); flip = null; clean(); };
+const land = clean;
 const after = () => { const i = ORDER.indexOf(key()); return i < ORDER.indexOf("screening") ? ORDER[i + 1] : null; }, before = () => view === "why" ? "home" : ORDER[ORDER.indexOf(key()) - 1] || null;
 const section = id => id === "screening" || id === "why" ? id : "home";
 function dress() {
@@ -141,7 +154,7 @@ for (const [c, fwd] of [[fore, true], [aft, false]]) {
   c.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && !held && !flip) peek(fwd, fwd ? .13 : .87); });
   c.addEventListener("pointerleave", () => { if (!held && flip && flip[fwd ? "a" : "b"] === key()) settle(fwd); });
   c.addEventListener("pointerdown", e => { if (e.button) return; const to = fwd ? after() : before(); if (!to) return; if (calm.matches) return visit(to); if (!peek(fwd)) return; cancelAnimationFrame(raf); c.setPointerCapture(e.pointerId); held = { fwd, to, x: e.clientX, moved: false }; });
-  c.addEventListener("pointermove", e => { if (!held || !flip) return; if (Math.abs(e.clientX - held.x) > 5) held.moved = true; if (!held.moved) return; const r = book.getBoundingClientRect(), span = narrow ? r.width * 1.25 : r.width, t = fwd ? (r.right - e.clientX) / span : 1 - (e.clientX - r.left) / span; flip.t = clamp(Math.min(.97, Math.max(.03, t))); flip.bend = fwd ? 1 : -1; pose(flip); });
+  c.addEventListener("pointermove", e => { if (!held || !flip) return; if (Math.abs(e.clientX - held.x) > 5) held.moved = true; if (!held.moved) return; const r = book.getBoundingClientRect(), span = narrow ? r.width * 1.25 : r.width, t = fwd ? (r.right - e.clientX) / span : 1 - (e.clientX - r.left) / span; flip.t = clamp(Math.min(.97, Math.max(.03, t))); pose(flip); });
   const drop = e => { if (!held) return; const h = held; held = null; if (!flip) return; const far = h.fwd ? flip.t > .3 : flip.t < .7; e.type === "pointerup" && (!h.moved || far) ? visit(h.to) : settle(h.fwd); };
   c.addEventListener("pointerup", drop); c.addEventListener("pointercancel", drop);
 }

@@ -29,8 +29,8 @@ addEventListener("resize", () => { cancelAnimationFrame(raf); if (flip) land(); 
 tick(); setInterval(tick, 1000); measure(); clean(); dress(); pages.screening.l.inert = pages.screening.r.inert = true;
 book.classList.add("pressed"); $$(".row .stamp").forEach((s, i) => s.style.animationDelay = `${180 + i * 90}ms`); setTimeout(() => book.classList.remove("pressed"), 1100);
 if (fromHash()) go(fromHash(), true);
-// Every spread and picture is ready before anyone turns to it.
-(window.requestIdleCallback || setTimeout)(() => PROJECTS.forEach(p => $$("img", page(p.slug).r).forEach(i => i.decode?.().catch(() => {}))));
+// Every spread and its first pictures are ready before anyone turns to it. The rest load as you scroll.
+(window.requestIdleCallback || setTimeout)(() => PROJECTS.forEach(p => $$("img", page(p.slug).r).filter(i => i.loading === "eager").forEach(i => i.decode?.().catch(() => {}))));
 /* ---------- hidden switch: two quick clicks on the passport photo open the previous site, and this browser remembers it ---------- */
 { let last = 0;
   $(".face-btn").addEventListener("click", e => {
