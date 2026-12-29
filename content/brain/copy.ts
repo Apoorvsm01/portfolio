@@ -10,8 +10,6 @@ export const brainCopy = {
     subtitle: "Ask a question, paste a job description, or filter everything",
     keywords: "second brain filter evidence skills roles hiring job description search ask match",
   },
-  llms:
-    "The home page is a second brain: ask a question, paste a job description or a job link, or filter everything I’ve worked on by role, skill, domain, platform and method. Every point links to its source.",
 
   // The one input on the home page.
   input: {

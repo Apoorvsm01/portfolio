@@ -5,10 +5,8 @@ import { getAllStudies } from "../lib/content";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   const page = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({
     url: `${site.url}${path}`,
-    lastModified: now,
     changeFrequency: "monthly",
     priority,
   });

@@ -26,7 +26,11 @@ export function personNode() {
       "@type": "PostalAddress",
       addressCountry: seo.location.country,
     },
-    worksFor: { "@type": "Organization", name: seo.worksFor },
+    makesOffer: seo.offers.map((o) => ({
+      "@type": "Offer",
+      url: seo.hire,
+      itemOffered: { "@type": "Service", name: o.name, description: o.what, provider: { "@id": personId } },
+    })),
     alumniOf: seo.alumniOf.map((name) => ({ "@type": "CollegeOrUniversity", name })),
     hasOccupation: seo.roles.map((name) => ({ "@type": "Occupation", name })),
     knowsAbout: [...seo.knowsAbout],

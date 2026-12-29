@@ -4,8 +4,8 @@ import { site } from "../../content/site";
 export const dynamic = "force-static";
 
 // Everything is public and meant to be found, including by AI search and assistant crawlers.
-// Note: crawlers only read robots.txt at a domain's root. Under GitHub Pages' /portfolio path this file
-// is served at /portfolio/robots.txt, so it takes effect once the site moves to its own domain.
+// Note: crawlers only read robots.txt at a domain's root, so apoorved.com/robots.txt (in the apoorved
+// repository) is the one that counts. It also names this site's sitemap. Keep the two alike.
 const aiCrawlers = [
   "GPTBot",
   "OAI-SearchBot",

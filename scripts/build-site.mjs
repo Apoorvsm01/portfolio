@@ -6,6 +6,8 @@
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { build } from "esbuild";
+import { site } from "../content/site.ts";
+import { seo } from "../content/seo.ts";
 import { apolloTrackerScript } from "../src/lib/apollo-tracker.mjs";
 
 const JD_ENDPOINT = "https://jd-fetch.jd-fetch.workers.dev";
@@ -60,12 +62,38 @@ const head = [
 ].join("\n");
 // A browser that used the hidden switch goes straight to the old site, unless the link names a passport page.
 const remembered = `<script>try { if (localStorage.getItem("portfolio-home") === "classic" && location.hash.length < 2) location.replace("/portfolio/old/"); } catch {}</script>`;
-const noscript = `<noscript><p class="noscript">The passport needs JavaScript. You can read the same work on the <a href="/portfolio/old/">previous site</a>, or start with <a href="/portfolio/work/">all projects</a> and <a href="/portfolio/about/">about me</a>.</p></noscript>`;
 
 const read = (name) => readFileSync(`passport/page/${name}`, "utf8");
+// The passport draws its pages with JavaScript, which most AI crawlers don't run. The same projects are
+// therefore also in the page as plain text; it only shows when JavaScript is off.
+const { PROJECTS } = new Function(`${read("art.js")}${read("content.js")};return { PROJECTS };`)();
+const plain = (html) =>
+  html
+    .replace(/<svg.*?<\/svg>/gs, "")
+    .replace(/<button[^>]*class="shot[^>]*>(.*?)<\/button>/gs, "$1")
+    .replace(/<\/?(?:button|section|output|input)[^>]*>/g, "")
+    .replace(/<(\/?)h2>/g, "<$1h3>")
+    .replace(/ (?:class|style|data-[a-z]+)="[^"]*"/g, "")
+    .replace(/<\/(b|span|dt)>(?=<|\S)/g, "</$1> ");
+const list = (items) => `<ul>${items.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+const text = `<article class="text">
+<h1>${site.name}, ${seo.jobTitle}</h1>
+<p>${site.hero.intro}</p>
+<p>${seo.status}. ${site.location}. <a href="/hire/">Hire me</a>, <a href="mailto:${site.email}">email me</a> or <a href="${seo.resume}">read my résumé</a>.</p>
+<h2>What I can be hired for</h2>
+${list(seo.offers.map((o) => `<b>${o.name}.</b> ${o.what}`))}
+<p>Roles: ${seo.roles.join(", ")}.</p>
+${PROJECTS.map((p) => `<h2>${p.name}</h2>
+<p>${p.line}</p>
+<dl>${p.facts.map(([name, value]) => `<div><dt>${name}</dt> <dd>${value}</dd></div>`).join("")}</dl>
+${plain(p.body)}${p.study ? `\n<p><a href="/portfolio/work/${p.study}/">Read the full ${p.name} case study</a></p>` : ""}`).join("\n")}
+<h2>Experience</h2>
+${list(site.timeline.map((t) => `<b>${t.years}: ${t.role}, ${t.org}.</b>${t.note ? ` ${t.note}` : ""}`))}
+<p><a href="/portfolio/work/">All projects</a>, <a href="/portfolio/about/">about me</a>, <a href="/portfolio/personal/">personal project</a></p>
+</article>`;
 const script = ["art", "content", "intro", "app1", "core", "app2"].map((name) => read(`${name}.js`)).join("");
 const page = (first) =>
-  read("page.html").replace("<!--HEAD-->", () => `${first}${head}`).replace("<!--NOSCRIPT-->", () => noscript) +
+  read("page.html").replace("<!--HEAD-->", () => `<script>document.documentElement.classList.add("js")</script>\n${first}${head}`).replace("<!--TEXT-->", () => text) +
   `<script src="/portfolio/passport/brain.js"></script>\n<script>{\n"use strict";\n${script}}</script>\n<script>${apolloTrackerScript}</script></body></html>\n`;
 writeFileSync("out/passport/index.html", page(""));
 

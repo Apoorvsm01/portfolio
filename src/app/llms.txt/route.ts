@@ -1,7 +1,6 @@
 import { site } from "../../../content/site";
 import { seo } from "../../../content/seo";
 import { studyMeta } from "../../../content/study-meta";
-import { brainCopy } from "../../../content/brain/copy";
 import { getAllStudies } from "../../lib/content";
 
 // llms.txt (https://llmstxt.org): a plain-language summary that AI assistants and crawlers can read
@@ -24,6 +23,10 @@ function body(): string {
 
   lines.push("## About", "", site.hero.intro, "");
 
+  lines.push("## What I can be hired for", "");
+  for (const offer of seo.offers) lines.push(`- ${offer.name}: ${offer.what}`);
+  lines.push(`- Details and proof: ${seo.hire}`, "");
+
   lines.push("## Case studies", "");
   for (const study of getAllStudies()) {
     const meta = studyMeta[study.slug];
@@ -38,7 +41,10 @@ function body(): string {
   lines.push(`- [${site.personal.lead.title}](${site.url}/personal/): ${site.personal.lead.claim} (Personal project)`, "");
 
   lines.push("## Pages", "");
-  lines.push(`- [${brainCopy.navLabel}](${site.url}/): ${brainCopy.llms}`, "");
+  lines.push(`- [Hire me](${seo.hire}): what I can do for a company, with proof and my availability`);
+  lines.push(`- [Résumé](${seo.resume}): PDF`);
+  lines.push(`- [Portfolio](${site.url}/): the newest projects in full. You can also paste a job description to check the match`);
+  lines.push(`- [All projects](${site.url}/work/)`, `- [About me](${site.url}/about/)`, "");
 
   lines.push("## How I work", "", site.howIWorkIntro, "");
   for (const step of site.howIWork) lines.push(`- ${step.title}: ${step.body}`);

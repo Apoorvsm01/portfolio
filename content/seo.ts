@@ -40,7 +40,18 @@ export const seo = {
     "Flutter",
   ],
   location: { country: "US" },
-  worksFor: "Woven by Toyota",
+  // What a company or agency can hire Apoorv for. The full version, with proof, is at apoorved.com/hire/
+  // and is edited at edit.apoorved.com, so change both together.
+  hire: "https://apoorved.com/hire/",
+  resume: "https://apoorved.com/portfolio/resume/Apoorv-Mahajan-Resume.pdf",
+  offers: [
+    { name: "UX research and testing", what: "Interviews, simulator studies and tests in real cars, turned into decisions a team can build." },
+    { name: "Product and interface design", what: "Phone, web, desktop and in-car screens, from the first sketch to the finished interface." },
+    { name: "Voice and AI products", what: "When it should speak, what it should say, and when it should stay quiet." },
+    { name: "Apps for headsets", what: "Apps for Apple Vision Pro and Meta Quest, designed for the room around you." },
+    { name: "Health apps", what: "Health records and rehab that people can follow without a clinician next to them." },
+    { name: "Prototypes and design systems in code", what: "React, TypeScript, SwiftUI, Flutter and Tailwind. Engineers get working code instead of pictures." },
+  ],
   alumniOf: ["DePaul University", "Symbiosis Centre for Media and Communication"],
   // Static share card in public/ (generated from scripts/og-card.html).
   ogImage: { path: "/og.png", width: 1200, height: 630, alt: "Apoorv Mahajan, Senior Product Designer and UX Engineer" },
