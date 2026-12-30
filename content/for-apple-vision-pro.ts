@@ -1,3 +1,4 @@
+import { ABOUT } from "../src/lib/about";
 // Copy for the private page /for/apple-vision-pro/, written for Apple's "Product Manager, Apple Vision Pro"
 // role (200691783-0836). The page is noindex and left out of the sitemap and llms.txt; it is meant to be
 // linked from that application only. Every claim restates something already on the site, and each row
@@ -51,7 +52,7 @@ export const appleVisionPro = {
       need: "A super user of these products, with an informed and well-developed perspective on AR/VR users.",
       title: "Hands on the hardware",
       body: "I design on the devices themselves. These are the platforms I’ve designed for:",
-      href: "/about/",
+      href: ABOUT,
       linkLabel: "About me",
       showPlatforms: true,
     },

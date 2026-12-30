@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site } from "../../content/site";
 import { ContactCTA } from "./ContactCTA";
 import { PassportLink } from "./PassportLink";
+import { ABOUT } from "../lib/about";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -24,7 +25,7 @@ export function Footer() {
               Work
             </Link>
             <Link
-              href="/about/"
+              href={ABOUT}
               className="link-underline min-h-[44px] inline-flex items-center font-sans text-sm font-medium text-muted hover:text-fg transition-colors"
             >
               About

@@ -5,6 +5,7 @@ import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { site } from "../../content/site";
 import type { NavIndexItem } from "../lib/nav-index";
+import { ABOUT } from "../lib/about";
 
 export const OPEN_COMMAND_PALETTE_EVENT = "open-command-palette";
 
@@ -50,7 +51,7 @@ function buildItemsFromNavIndex(items: NavIndexItem[]): PaletteItem[] {
     title: "About",
     subtitle: "Story, Timeline & How I Work",
     keywords: "about bio story resume timeline platforms how i work",
-    url: "/about/",
+    url: ABOUT,
   });
 
   result.push({

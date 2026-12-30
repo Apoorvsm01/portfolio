@@ -4,6 +4,7 @@ import type { StudyMeta } from "../../../content/study-meta";
 import type { personal as Personal } from "../../../content/personal";
 import type { FacetGroup, Taxonomy } from "../../../content/brain/taxonomy";
 import type { Chunk, Evidence, Facets, Strength } from "./types";
+import { ABOUT } from "../about.ts";
 
 export type CorpusInput = {
   site: typeof Site;
@@ -130,7 +131,7 @@ export function buildCorpus({ site, studies, studyMeta, personal, taxonomy, topi
   const profile = (id: string, text: string, label: string, href: string, kind: Chunk["kind"] = "profile") =>
     add({ id, kind, text, title: label, label, href, tags: [] });
 
-  profile("site:hero", `${site.hero.headline} ${site.hero.intro}`, "About Apoorv", "/about/");
+  profile("site:hero", `${site.hero.headline} ${site.hero.intro}`, "About Apoorv", ABOUT);
   profile(
     "site:contact",
     `Contact. Email ${site.email}. LinkedIn ${site.linkedin}. GitHub ${site.github}. Based in ${site.location}. ${site.cta.headline} ${site.cta.body}`,
@@ -160,20 +161,20 @@ export function buildCorpus({ site, studies, studyMeta, personal, taxonomy, topi
     add({ id: `featured:${chapter.term}`, kind: "study", slug: site.featured.slug, title: chapter.term, label: `Generative Drive Coach · ${chapter.term}`, href: chapter.href, tags: [], text: `${chapter.term}. ${chapter.line}` });
   }
 
-  profile("process:intro", `${site.howIWorkIntro} ${site.howIWork.map((s) => `${s.title}. ${s.body}`).join(" ")}`, "How I work", "/about/", "process");
-  site.howIWork.forEach((step, i) => profile(`process:${i}`, `${step.title}. ${step.body}`, `How I work · ${step.title}`, "/about/", "process"));
+  profile("process:intro", `${site.howIWorkIntro} ${site.howIWork.map((s) => `${s.title}. ${s.body}`).join(" ")}`, "How I work", ABOUT, "process");
+  site.howIWork.forEach((step, i) => profile(`process:${i}`, `${step.title}. ${step.body}`, `How I work · ${step.title}`, ABOUT, "process"));
 
   profile(
     "timeline:all",
     `${site.timelineIntro} ${site.timeline.map((t) => `${t.years}: ${t.role}, ${t.org}.${"note" in t && t.note ? ` ${t.note}` : ""}`).join(" ")}`,
     "Experience",
-    "/about/",
+    ABOUT,
     "timeline",
   );
   site.timeline.forEach((t, i) =>
-    profile(`timeline:${i}`, `${t.years}: ${t.role}, ${t.org}.${"note" in t && t.note ? ` ${t.note}` : ""}`, `Experience · ${t.org}`, "/about/", "timeline"),
+    profile(`timeline:${i}`, `${t.years}: ${t.role}, ${t.org}.${"note" in t && t.note ? ` ${t.note}` : ""}`, `Experience · ${t.org}`, ABOUT, "timeline"),
   );
-  profile("site:platforms", `${site.platformsNote} Platforms: ${site.platforms.join(", ")}.`, "Platforms", "/about/");
+  profile("site:platforms", `${site.platformsNote} Platforms: ${site.platforms.join(", ")}.`, "Platforms", ABOUT);
 
   // Good Roommate and other personal-page copy, one chunk per section, long sections split by sentence.
   const lead = site.personal.lead;

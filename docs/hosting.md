@@ -32,7 +32,7 @@ Or from a computer, after `npx wrangler login`: `npm run deploy` and `npm run de
 | `/portfolio/` | the edition named in `content/home.json` |
 | `/portfolio/passport/` | the passport, always |
 | `/portfolio/old/` | a complete copy of the classic site, whose links stay inside it |
-| `/portfolio/about/`, `/work/…` and the rest | the classic site's pages |
+| `/portfolio/work/…`, `/personal/` and the rest | the classic site's pages |
 
 **Go back for everyone:** in `content/home.json` change `"passport"` to `"classic"` and push to `main`.
 

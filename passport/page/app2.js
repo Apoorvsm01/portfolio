@@ -11,6 +11,7 @@ function wireWhy({ r }) {
 const fromHash = () => { const s = location.hash.slice(1).replace(/^map$/, "screening"); return s !== "home" && ORDER.includes(s) ? s : null; };
 addEventListener("hashchange", () => go(fromHash())); addEventListener("popstate", () => go(fromHash()));
 const leave = () => { if (!view) return; try { history.pushState(null, "", location.pathname + location.search); } catch { location.hash = ""; } go(null); };
+about.addEventListener("click", e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); leave(); });
 $$("[data-tab]").forEach(b => b.addEventListener("click", () => visit(b.dataset.tab))); on.addEventListener("click", () => { const n = after(); if (n) location.hash = n; });
 addEventListener("keydown", e => {
   if (box) return; const typing = e.target.matches("textarea, input");

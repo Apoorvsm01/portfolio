@@ -14,6 +14,7 @@ const RESUME_LABEL = "Résumé (PDF, opens in new tab)";
 import { ThemeToggle } from "./ThemeToggle";
 import { openCommandPalette } from "./CommandPalette";
 import { ContactMenu } from "./ContactMenu";
+import { ABOUT } from "../lib/about";
 
 export function Nav() {
   const [isOpen, setIsOpen] = useState(false);
@@ -125,7 +126,7 @@ export function Nav() {
   const isHome = pathname === "/";
   const isWork = pathname === "/work" || pathname.startsWith("/work/");
   const isPersonal = pathname === "/personal" || pathname.startsWith("/personal/");
-  const isAbout = pathname === "/about" || pathname === "/about/";
+  const isAbout = pathname === "/about" || pathname === ABOUT;
 
   // Already on the home page, a plain link to "/" would do nothing. Reset it to its default state instead:
   // empty prompt, answer cleared, scrolled to the top (AskLanding listens for this event).
@@ -177,7 +178,7 @@ export function Nav() {
           </Link>
 
           <Link
-            href="/about/"
+            href={ABOUT}
             aria-current={isAbout ? "page" : undefined}
             className="relative min-h-[44px] px-3 inline-flex items-center gap-1.5 hover:text-fg transition-colors data-[current=true]:text-fg link-underline"
             data-current={isAbout ? "true" : undefined}
@@ -362,7 +363,7 @@ export function Nav() {
             </Link>
 
             <Link
-              href="/about/"
+              href={ABOUT}
               aria-current={isAbout ? "page" : undefined}
               onClick={() => setIsOpen(false)}
               className="font-display text-2xl sm:text-3xl font-black tracking-tight text-fg hover:text-accent flex items-center justify-between min-h-[44px]"

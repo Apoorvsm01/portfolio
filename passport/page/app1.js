@@ -78,7 +78,7 @@ const hints = () => { scrolls.forEach(hint); thread.classList.toggle("under", th
 /* ---------- turning a page: a single fold crosses it. Past the fold the paper lies mirrored, and there you see its other side ---------- */
 let flip = null, raf = 0;
 const clamp = v => Math.min(1, Math.max(0, v));
-const clean = () => { flip?.gone(); flip = null; for (const id in pages) for (const e of [pages[id].l, pages[id].r]) { e.classList.toggle("off", id !== key()); e.classList.remove("fold"); e.style.zIndex = e.style.clipPath = e.style.transform = ""; if (e.dim) e.dim.style.opacity = 0; } };
+const clean = () => { flip?.gone(); flip = null; book.classList.remove("turning"); for (const id in pages) for (const e of [pages[id].l, pages[id].r]) { e.classList.toggle("off", id !== key()); e.classList.remove("fold"); e.style.zIndex = e.style.clipPath = e.style.transform = ""; if (e.dim) e.dim.style.opacity = 0; } };
 const dim = (e, v) => { if (!e.dim) { e.dim = document.createElement("i"); e.dim.className = "dim"; e.append(e.dim); } e.dim.style.opacity = v; };
 const div = (cls, html = "") => { const e = document.createElement("div"); e.className = cls; e.innerHTML = html; e.setAttribute("aria-hidden", "true"); return e; };
 function sheet(a, b, back) { // a is the earlier spread, b the later one; t runs from 0 (a showing) to 1 (b showing)
@@ -89,7 +89,7 @@ function sheet(a, b, back) { // a is the earlier spread, b the later one; t runs
   if (narrow) { put(flap, -w, 0, w, h); flap.style.borderRadius = "13px 0 0 13px"; book.append(flap); }
   const gut = div("gut", "<i></i>"), cast = div("cast", "<i></i>"), bow = div("bow");
   put(gut, way > 0 ? x0 : 0, 0, p, h); put(cast, 0, 0, w, h); cast.style.borderRadius = getComputedStyle(flap).borderRadius; book.append(gut, cast); flap.append(bow);
-  gut.style.zIndex = 2; front.forEach(e => { e.style.zIndex = 3; }); cast.style.zIndex = 4; flap.style.zIndex = 5; [...front, flap].forEach(e => e.classList.add("fold"));
+  book.classList.add("turning"); gut.style.zIndex = 2; front.forEach(e => { e.style.zIndex = 3; }); cast.style.zIndex = 4; flap.style.zIndex = 5; [...front, flap].forEach(e => e.classList.add("fold"));
   return { a, b, w, h, x0, p, way, front, flap, gut: gut.firstChild, cast, bow, t: back ? 1 : 0, gone: () => [gut, cast, bow, ...flap.classList.contains("blank") ? [flap] : []].forEach(e => e.remove()) };
 }
 // The part of a w by h box on the near side of the line that runs from x = a at the top to x = b at the bottom.
@@ -129,7 +129,8 @@ const after = () => { const i = ORDER.indexOf(key()); return i < ORDER.indexOf("
 const section = id => id === "screening" || id === "why" ? id : "home";
 function dress() {
   root.classList.toggle("inside", !!view); $$("[data-tab]").forEach(b => section(key()) === b.dataset.tab ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
-  on.classList.toggle("gone", !after()); fore.classList.toggle("gone", !after()); aft.classList.toggle("gone", !before());
+  on.classList.toggle("gone", !after()); fore.classList.toggle("gone", !after()); aft.classList.toggle("gone", !before()); next.classList.toggle("gone", !after()); prev.classList.toggle("gone", !before());
+  view ? about.removeAttribute("aria-current") : about.setAttribute("aria-current", "page");
 }
 function go(id, instant) {
   if (id === view) return;
@@ -140,22 +141,26 @@ function go(id, instant) {
   const back = !id && $(`.row[href="#${from}"]`), aim = !id ? back || $(".row") : id === "screening" ? (matchMedia("(hover: none)").matches ? null : $("textarea", chatFace)) : $("h1", narrow ? p.r : p.l);
   const done = () => { land(); if (view === "screening") openMap(); };
   if (instant || calm.matches) { cancelAnimationFrame(raf); done(); }
-  else { if (!same) { cancelAnimationFrame(raf); if (flip) land(); flip = sheet(a, b, !fwd); } play(flip, fwd ? 1 : 0, done); }
+  else { if (!same) { cancelAnimationFrame(raf); if (flip) land(); flip = sheet(a, b, !fwd); } flip.peek = false; play(flip, fwd ? 1 : 0, done); }
   if (!(instant && !id)) aim?.focus({ preventScroll: true });
 }
 
 /* ---------- pulling a corner ---------- */
 const mk = cls => { const b = document.createElement("button"); b.type = "button"; b.className = `corner ${cls}`; b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); book.append(b); return b; }, fore = mk("fore"), aft = mk("aft");
+const arrow = (cls, name, d) => { const b = document.createElement("button"); b.type = "button"; b.className = `step ${cls}`; b.setAttribute("aria-label", name); b.innerHTML = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`; book.append(b); return b; };
+const prev = arrow("prev", "Previous page", "M17 10H4M9 4.500L3.500 10l5.500 5.500"), next = arrow("next", "Next page", "M3 10h13M11 4.500l5.500 5.500-5.500 5.500"), about = $("[data-about]");
 const visit = id => id === "home" ? leave() : void (location.hash = id);
 let held = null;
-function peek(fwd, t) { const to = fwd ? after() : before(); if (!to || calm.matches) return false; const [a, b] = fwd ? [key(), to] : [to, key()]; if (flip && !(flip.a === a && flip.b === b)) return false; if (!flip) { page(to); flip = sheet(a, b, !fwd); } if (t !== undefined) play(flip, t, () => {}); return true; }
+// A corner lifts while the mouse is on it. A page that is already on its way over is left alone.
+function peek(fwd, t) { const to = fwd ? after() : before(); if (!to || calm.matches) return false; const [a, b] = fwd ? [key(), to] : [to, key()]; if (flip && !(flip.peek && flip.a === a && flip.b === b)) return false; if (!flip) { page(to); flip = sheet(a, b, !fwd); flip.peek = true; } if (t !== undefined) play(flip, t, () => {}); return true; }
 const settle = fwd => flip && play(flip, fwd ? 0 : 1, land);
+const hover = (e, fwd, t) => { e.addEventListener("pointerenter", v => { if (v.pointerType === "mouse" && !held) peek(fwd, fwd ? t : 1 - t); }); e.addEventListener("pointerleave", () => { if (!held && flip?.peek) settle(flip.a === key()); }); };
 for (const [c, fwd] of [[fore, true], [aft, false]]) {
-  c.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && !held && !flip) peek(fwd, fwd ? .13 : .87); });
-  c.addEventListener("pointerleave", () => { if (!held && flip && flip[fwd ? "a" : "b"] === key()) settle(fwd); });
+  hover(c, fwd, .13);
   c.addEventListener("pointerdown", e => { if (e.button) return; const to = fwd ? after() : before(); if (!to) return; if (calm.matches) return visit(to); if (!peek(fwd)) return; cancelAnimationFrame(raf); c.setPointerCapture(e.pointerId); held = { fwd, to, x: e.clientX, moved: false }; });
   c.addEventListener("pointermove", e => { if (!held || !flip) return; if (Math.abs(e.clientX - held.x) > 5) held.moved = true; if (!held.moved) return; const r = book.getBoundingClientRect(), span = narrow ? r.width * 1.25 : r.width, t = fwd ? (r.right - e.clientX) / span : 1 - (e.clientX - r.left) / span; flip.t = clamp(Math.min(.97, Math.max(.03, t))); pose(flip); });
   const drop = e => { if (!held) return; const h = held; held = null; if (!flip) return; const far = h.fwd ? flip.t > .3 : flip.t < .7; e.type === "pointerup" && (!h.moved || far) ? visit(h.to) : settle(h.fwd); };
   c.addEventListener("pointerup", drop); c.addEventListener("pointercancel", drop);
 }
-on.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && !flip && !held) peek(true, .1); }); on.addEventListener("pointerleave", () => { if (!held && flip && flip.a === key()) settle(true); });
+hover(on, true, .1); hover(next, true, .13); hover(prev, false, .13);
+next.addEventListener("click", () => { const n = after(); if (n) visit(n); }); prev.addEventListener("click", () => { const n = before(); if (n) visit(n); });

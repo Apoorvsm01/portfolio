@@ -2,7 +2,7 @@
 //   /            the edition named in content/home.json: "passport" or "classic"
 //   /passport/   the passport, whichever is the default
 //   /old/        a complete copy of the classic site, whose links stay inside /old/
-//   the rest     the classic site's pages (/about/, /work/…) at their usual addresses
+//   the rest     the classic site's pages (/work/, /personal/…) at their usual addresses
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { build } from "esbuild";
@@ -24,7 +24,7 @@ const next = (basePath, edition) =>
 rmSync(HELD, { recursive: true, force: true });
 next("/portfolio/old", "old");
 // Crawlers get one of each, from the main edition. The old pages' canonical links already point there.
-for (const file of ["sitemap.xml", "robots.txt", "llms.txt", "_headers"]) rmSync(`out/${file}`, { force: true });
+for (const file of ["sitemap.xml", "robots.txt", "llms.txt", "_headers", "_redirects"]) rmSync(`out/${file}`, { force: true });
 renameSync("out", HELD);
 next("/portfolio", "main");
 renameSync(HELD, "out/old");
@@ -39,7 +39,7 @@ const { outputFiles } = await build({
   write: false,
   format: "iife",
   globalName: "Brain",
-  define: { "process.env.NEXT_PUBLIC_JD_ENDPOINT": JSON.stringify(JD_ENDPOINT), "process.env.NEXT_PUBLIC_BASE_PATH": '"/portfolio"' },
+  define: { "process.env.NEXT_PUBLIC_JD_ENDPOINT": JSON.stringify(JD_ENDPOINT), "process.env.NEXT_PUBLIC_BASE_PATH": '"/portfolio"', "process.env.NEXT_PUBLIC_EDITION": '"main"' },
 });
 writeFileSync("out/passport/brain.js", outputFiles[0].contents);
 
@@ -89,7 +89,7 @@ ${PROJECTS.map((p) => `<h2>${p.name}</h2>
 ${plain(p.body)}${p.study ? `\n<p><a href="/portfolio/work/${p.study}/">Read the full ${p.name} case study</a></p>` : ""}`).join("\n")}
 <h2>Experience</h2>
 ${list(site.timeline.map((t) => `<b>${t.years}: ${t.role}, ${t.org}.</b>${t.note ? ` ${t.note}` : ""}`))}
-<p><a href="/portfolio/work/">All projects</a>, <a href="/portfolio/about/">about me</a>, <a href="/portfolio/personal/">personal project</a></p>
+<p><a href="/portfolio/work/">All projects</a>, <a href="/portfolio/personal/">personal project</a></p>
 </article>`;
 const script = ["art", "content", "intro", "app1", "core", "app2"].map((name) => read(`${name}.js`)).join("");
 const page = (first) =>

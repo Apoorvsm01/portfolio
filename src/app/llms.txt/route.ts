@@ -44,7 +44,7 @@ function body(): string {
   lines.push(`- [Hire me](${seo.hire}): what I can do for a company, with proof and my availability`);
   lines.push(`- [Résumé](${seo.resume}): PDF`);
   lines.push(`- [Portfolio](${site.url}/): the newest projects in full. You can also paste a job description to check the match`);
-  lines.push(`- [All projects](${site.url}/work/)`, `- [About me](${site.url}/about/)`, "");
+  lines.push(`- [All projects](${site.url}/work/)`, "");
 
   lines.push("## How I work", "", site.howIWorkIntro, "");
   for (const step of site.howIWork) lines.push(`- ${step.title}: ${step.body}`);

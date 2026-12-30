@@ -27,7 +27,7 @@ p { text-wrap: pretty; } ul { list-style: none; padding: 0; }
 .btn.line { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px; } .btn.line:hover { background: #80808033; }
 
 header { position: fixed; z-index: 3; left: 0; right: 0; top: 0; padding: 12px var(--side); height: 72px; display: flex; align-items: center; gap: 0 26px; color: var(--head); }
-header a { min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; text-decoration: none; } header a:hover { text-decoration: underline; }
+header a { min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; text-decoration: none; } header a:hover, header a[aria-current] { text-decoration: underline; }
 header nav { display: flex; gap: 26px; margin-left: auto; }
 .turnbar { position: fixed; z-index: 3; left: var(--side); right: var(--side); bottom: 14px; display: flex; gap: 8px; color: var(--head); pointer-events: none; } .turnbar .btn { pointer-events: auto; }
 .tabs { display: flex; gap: 8px; margin-right: auto; } .tabs .btn[aria-current], .tabs .btn[aria-current]:hover { box-shadow: none; background: #f7f5ee; color: #1c2230; } .turnbar .gone { visibility: hidden; } .sm { display: none; }
@@ -38,8 +38,12 @@ header nav { display: flex; gap: 26px; margin-left: auto; }
 .gut i { width: 110px; background: linear-gradient(90deg, #1c2230 0, #1c223066 22%, #1c22301f 55%, #1c223000); } .cast i { position: absolute; border-radius: inherit; box-shadow: 0 6px 34px #1c223088; }
 .leaf > .bow { width: 260px; z-index: 9; background: linear-gradient(90deg, #1c223066 0, #1c22301f 9%, #ffffff00 17%, #ffffff8c 30%, #ffffff00 48%, #1c223012 72%, #1c223000); }
 .leaf.blank { background: var(--sheet); }
-.corner { position: absolute; bottom: 0; width: 55px; height: 55px; z-index: 3; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; } .corner:active { cursor: grabbing; } .corner.gone { display: none; }
+.corner { position: absolute; bottom: 0; width: 55px; height: 55px; z-index: 10; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; } .corner:active { cursor: grabbing; } .corner.gone { display: none; }
 .corner::before { content: ""; position: absolute; bottom: 0; width: 26px; height: 26px; transition: width .2s, height .2s; } .corner:hover::before { width: 34px; height: 34px; }
+/* The corner stays above the page it lifts, or the page would slip under the mouse and drop again. Its drawn curl gives way to the real one. */
+.turning .corner::before { opacity: 0; }
+.step { position: absolute; bottom: 64px; z-index: 11; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 4px; display: grid; place-items: center; background: var(--cover); color: #f4e3bd; box-shadow: 0 0 0 1.5px #f4e3bd, 0 3px 9px #05081266; cursor: pointer; transition: background-color .12s; } .step:hover { background: #86293a; } .step:active { translate: 0 2px; } .step.gone { visibility: hidden; }
+.step.next { right: -25px; } .step.prev { left: -25px; } .step svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; } .narrow .step { display: none; }
 .corner.fore { right: 0; } .corner.fore::before { right: 0; background: linear-gradient(135deg, #fffdf7 0 38%, #d9d6cb 50%, #aab0b1 50.500%, #cfd2ce 60%); border-radius: 5px 0 13px 0; box-shadow: -2px -2px 5px #1c22301f; }
 .corner.aft { left: 0; } .corner.aft::before { left: 0; background: linear-gradient(225deg, #fffdf7 0 38%, #d9d6cb 50%, #aab0b1 50.500%, #cfd2ce 60%); border-radius: 0 5px 0 13px; box-shadow: 2px -2px 5px #1c22301f; }
 
@@ -179,7 +183,7 @@ dl { display: grid; gap: 13px; } dt { font-size: 13px; line-height: 1.3; color: 
 </head>
 <body>
 <div class="shade" style="left:-140px;top:36vh;width:60vw;height:120px"></div><div class="shade" style="left:44vw;top:-90px;width:80vw;height:135px"></div><div class="shade" style="left:10vw;top:86vh;width:60vw;height:110px"></div>
-<nav class="sides" data-on="portfolio" aria-label="Apoorved or Portfolio"><a href="/" data-side="apoorved">apoorved</a><a href="/portfolio/" data-side="portfolio" aria-current="true">Portfolio</a><i></i></nav><header><nav aria-label="Main"><a href="/hire/">Hire me</a><a class="opt" href="/portfolio/about/">About</a><a href="/portfolio/resume/Apoorv-Mahajan-Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="mail" href="mailto:apoorvsm@gmail.com">Email</a></nav></header>
+<nav class="sides" data-on="portfolio" aria-label="Apoorved or Portfolio"><a href="/" data-side="apoorved">apoorved</a><a href="/portfolio/" data-side="portfolio" aria-current="true">Portfolio</a><i></i></nav><header><nav aria-label="Main"><a href="/hire/">Hire me</a><a class="opt" href="/portfolio/" data-about>About</a><a href="/portfolio/resume/Apoorv-Mahajan-Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="mail" href="mailto:apoorvsm@gmail.com">Email</a></nav></header>
 <main class="book">
   <section class="leaf l" data-page="home" aria-label="Introduction"><div class="in home-l"><h1 class="vh">Apoorv Mahajan, Senior Product Designer and UX Engineer</h1>
 <div class="top"><p><b>PROFESSIONAL PASSPORT</b><small>Type W, for work</small></p><p><b class="no">APOORVED</b><small>Passport No.</small></p></div>
