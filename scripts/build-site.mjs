@@ -57,8 +57,8 @@ const head = [
   all(/<link rel="icon"[^>]*>/g, "icon"),
   all(/<script type="application\/ld\+json">.*?<\/script>/gs, "structured data"),
   all(/<script async="" src="https:\/\/www\.googletagmanager\.com[^>]*><\/script>|<script>window\.dataLayer.*?<\/script>/gs, "Google tag"),
-  '<meta name="theme-color" content="#b4bbb6" media="(prefers-color-scheme: light)">',
-  '<meta name="theme-color" content="#1d1613" media="(prefers-color-scheme: dark)">',
+  '<meta name="theme-color" content="#1d2a4d" media="(prefers-color-scheme: light)">',
+  '<meta name="theme-color" content="#10182e" media="(prefers-color-scheme: dark)">',
 ].join("\n");
 // A browser that used the hidden switch goes straight to the old site, unless the link names a passport page.
 const remembered = `<script>try { if (localStorage.getItem("portfolio-home") === "classic" && location.hash.length < 2) location.replace("/portfolio/old/"); } catch {}</script>`;

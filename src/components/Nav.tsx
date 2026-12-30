@@ -148,20 +148,8 @@ export function Nav() {
       className="sticky top-0 z-50 w-full"
     >
       <div className="container-page h-16 flex items-center justify-between">
-        <Link
-          href="/"
-          aria-current={isHome ? "page" : undefined}
-          onClick={goHome}
-          className="font-display font-black text-base sm:text-lg text-fg hover:text-accent transition-colors tracking-tight min-h-[44px] inline-flex items-center gap-2"
-        >
-          <span>{site.name}</span>
-          {isHome && (
-            <span
-              className="w-1.5 h-1.5 rounded-full bg-accent inline-block shrink-0"
-              aria-hidden="true"
-            />
-          )}
-        </Link>
+        {/* The switch between Apoorved and the Portfolio lies here; see layout.tsx. */}
+        <span className="w-[176px] md:w-[220px] shrink-0" aria-hidden="true" />
 
         {/* Desktop Navigation */}
         <nav
@@ -269,7 +257,7 @@ export function Nav() {
             type="button"
             onClick={openCommandPalette}
             aria-label="Open command palette"
-            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2.5 rounded-[6px] text-muted hover:text-fg hover:bg-surface border border-rule/60 transition-colors cursor-pointer"
+            className="min-w-[44px] min-h-[44px] max-[374px]:hidden inline-flex items-center justify-center p-2.5 rounded-[6px] text-muted hover:text-fg hover:bg-surface border border-rule/60 transition-colors cursor-pointer"
           >
             <svg
               className="w-4 h-4"

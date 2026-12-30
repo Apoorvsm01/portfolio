@@ -56,3 +56,7 @@ The passport's source is in `passport/`: `page/` is the page, `brain/` the searc
 | `/spatialshowroom` | `https://apoorved.com/portfolio/work/spatialshowroom/` |
 | `/syncare-ai-health` | `https://apoorved.com/portfolio/work/syncare-ai-health/` |
 | `/woven` | `https://apoorved.com/portfolio/work/woven/` |
+
+## The switch to apoorved.com
+
+Every page loads `/sides.js` and `/sides.css`, which belong to the `Apoorvsm01/apoorved` project (`public/`). They draw the "apoorved / Portfolio" switch and slide between the two sites without a reload. In local development they are missing, and the switch is two plain links.

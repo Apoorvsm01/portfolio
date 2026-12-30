@@ -33,6 +33,8 @@ export function GlobalPageTransitions() {
       if (!a || a.target || a.hasAttribute("download") || a.hasAttribute("data-no-vt")) return;
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin) return;
+      // Apoorved shares this address but is another site: the switch (/sides.js) handles links to it.
+      if (!url.pathname.startsWith(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/`)) return;
       if (url.pathname === location.pathname) return; // same page or hash jump: leave to the browser/Next
       e.preventDefault();
 

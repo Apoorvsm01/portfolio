@@ -45,12 +45,12 @@ export const seo = {
   hire: "https://apoorved.com/hire/",
   resume: "https://apoorved.com/portfolio/resume/Apoorv-Mahajan-Resume.pdf",
   offers: [
-    { name: "UX research and testing", what: "Interviews, simulator studies and tests in real cars, turned into decisions a team can build." },
-    { name: "Product and interface design", what: "Phone, web, desktop and in-car screens, from the first sketch to the finished interface." },
-    { name: "Voice and AI products", what: "When it should speak, what it should say, and when it should stay quiet." },
-    { name: "Apps for headsets", what: "Apps for Apple Vision Pro and Meta Quest, designed for the room around you." },
-    { name: "Health apps", what: "Health records and rehab that people can follow without a clinician next to them." },
-    { name: "Prototypes and design systems in code", what: "React, TypeScript, SwiftUI, Flutter and Tailwind. Engineers get working code instead of pictures." },
+    { name: "Voice and AI products", what: "What the AI says, when it says it, and what it does when it’s unsure. I write the prompts and guardrails too." },
+    { name: "UX research and testing", what: "Interviews, simulator studies, A/B tests and tests in real cars, turned into decisions a team can build." },
+    { name: "Dashboards and complex tools", what: "Incident logs, live tracking, filters and bulk actions that stay readable on a bad day." },
+    { name: "Mobile, car and headset apps", what: "iPhone, CarPlay, Apple Vision Pro and Meta Quest, each designed for how it is held, worn or driven." },
+    { name: "Design systems", what: "Tokens, components, usage rules and visual tests, checked against WCAG 2.2." },
+    { name: "Prototypes in code", what: "React, TypeScript, SwiftUI and Flutter. Engineers get working code instead of pictures." },
   ],
   alumniOf: ["DePaul University", "Symbiosis Centre for Media and Communication"],
   // Static share card in public/ (generated from scripts/og-card.html).

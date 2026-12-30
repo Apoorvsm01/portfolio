@@ -147,6 +147,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: themeBootstrapScript,
           }}
         />
+        {/* The switch to apoorved.com, shared by both sites and served by the other one (its public/sides.*). It
+            must run before Google's tag and the router, so it is an ordinary script. */}
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
+        <link rel="stylesheet" href="/sides.css" />
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/sides.js" />
         <JsonLd data={siteGraph()} />
         {/* Google tag (gtag.js) */}
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`} />
@@ -163,6 +169,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <nav className="sides" data-on="portfolio" aria-label="Apoorved or Portfolio" suppressHydrationWarning>
+          {/* Ordinary links: they leave this Next.js app. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a href="/" data-side="apoorved" suppressHydrationWarning>apoorved</a>
+          <a href="/portfolio/" data-side="portfolio" aria-current="true" suppressHydrationWarning>Portfolio</a>
+          <i />
+        </nav>
         <GlobalPageTransitions />
         <Nav />
         <div className="flex-1 flex flex-col">{children}</div>
