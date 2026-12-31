@@ -69,6 +69,16 @@ const ART = {
     [60, 830].forEach(x => o += `<circle class="dot" cx="${x}" cy="${y}" r="5"/>`);
     return o;
   },
+  /* Agents hand files along 3, 5 and 8 units of line. Nothing passes the gate until a person says so. */
+  ai() {
+    const y = 445, u = 24, x0 = 61, gate = x0 + 13.5 * u + 40, end = 829; let o = "";
+    o += line(x0, y, end, y, "g") + circ(gate, y, 8 * u, "g") + line(gate, 130, gate, 760, "g");
+    [-1, 0, 1].forEach(k => { const cy = y + k * 8 * u; o += path(`M${x0 + 4 * u} ${cy}C${x0 + 8 * u} ${cy} ${gate - 9 * u} ${y} ${gate - 5 * u} ${y}`, k ? "l" : "b"); o += solid(`M${x0} ${cy - 2.5 * u}H${x0 + 3 * u}l${u} ${u}V${cy + 2.5 * u}H${x0}Z`) + path(`M${x0 + 3 * u} ${cy - 2.5 * u}v${u}h${u}M${x0 + 18} ${cy}h${2 * u}M${x0 + 18} ${cy + u}h${1.4 * u}`, "l"); });
+    o += solid(`M${gate} ${y - 5 * u}L${gate + 5 * u} ${y}L${gate} ${y + 5 * u}L${gate - 5 * u} ${y}Z`);
+    o += circ(gate, y - 1.1 * u, 1.05 * u, "b") + path(`M${gate - 2 * u} ${y + 2.1 * u}a${2 * u} ${2 * u} 0 0 1 ${4 * u} 0`, "b");
+    o += line(gate + 5 * u, y, end - 6 * u, y, "b") + circ(end - 3 * u, y, 3 * u, "b") + path(`M${end - 4.3 * u} ${y}l${u} ${u}l${1.7 * u} ${-2 * u}`, "b");
+    return o;
+  },
 };
 const art = slug => { order = 0; return `<svg class="bp" viewBox="0 0 890 890" aria-hidden="true">${ART[slug]()}</svg>`; };
 

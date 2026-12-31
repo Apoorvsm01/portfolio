@@ -6,10 +6,10 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 $(".hi").textContent = INTRO;
 
 /* ---------- stamps: the edge and the word say where each project got to ---------- */
-const EDGE = { coach: '<circle cx="50" cy="50" r="48"/>', fleet: '<path d="M28 3H72L97 28V72L72 97H28L3 72V28Z"/>', showroom: '<rect x="1" y="11" width="98" height="78" rx="5"/>', syncare: '<path d="M50 2L97 26V74L50 98L3 74V26Z"/>' };
-const MARK = { coach: ["IN PROGRESS", -7], fleet: ["IN PROGRESS", 5], showroom: ["SHIPPED", -4], syncare: ["IN PROGRESS", 8] };
-const stamp = (slug, cls = "wee") => `<span class="stamp ${slug} ${cls}" style="--a:${MARK[slug][1]}deg" aria-hidden="true"><svg viewBox="0 0 100 100">${EDGE[slug]}</svg><span class="pic">${art(slug)}</span><b${slug === "showroom" ? ' style="bottom:17%"' : slug === "syncare" ? ' style="bottom:23%"' : ""}>${MARK[slug][0]}</b></span>`;
-$(".list").innerHTML = PROJECTS.map(p => `<li><a class="row" href="#${p.slug}">${stamp(p.slug, "")}<span><span class="name">${p.name}</span><span class="say">${p.line}</span><span class="meta">${p.org}</span></span></a></li>`).join("");
+const EDGE = { coach: '<circle cx="50" cy="50" r="48"/>', fleet: '<path d="M28 3H72L97 28V72L72 97H28L3 72V28Z"/>', showroom: '<rect x="1" y="11" width="98" height="78" rx="5"/>', syncare: '<path d="M50 2L97 26V74L50 98L3 74V26Z"/>', ai: '<path d="M50 1L99 50L50 99L1 50Z"/>' };
+const MARK = { coach: ["IN PROGRESS", -7], fleet: ["IN PROGRESS", 5], showroom: ["SHIPPED", -4], syncare: ["IN PROGRESS", 8], ai: ["PUBLISHED", -5] };
+const stamp = (slug, cls = "wee") => `<span class="stamp ${slug} ${cls}" style="--a:${MARK[slug][1]}deg" aria-hidden="true"><svg viewBox="0 0 100 100">${EDGE[slug]}</svg><span class="pic">${art(slug)}</span><b${slug === "showroom" ? ' style="bottom:17%"' : slug === "syncare" || slug === "ai" ? ' style="bottom:23%"' : ""}>${MARK[slug][0]}</b></span>`;
+$(".list").innerHTML = PROJECTS.filter(p => !p.extra).map(p => `<li><a class="row" href="#${p.slug}">${stamp(p.slug, "")}<span><span class="name">${p.name}</span><span class="say">${p.line}</span><span class="meta">${p.org}</span></span></a></li>`).join("");
 
 /* ---------- small sunflower clock: 144 dots, one for every ten minutes ---------- */
 $(".clock").innerHTML = '<svg viewBox="-200 -200 400 400"><path class="todo"/><path class="done"/><path class="now-dot"/></svg>';
@@ -32,7 +32,7 @@ function page(id) {
   const info = p ? `<div class="title"><div><h1 tabindex="-1">${p.name}</h1><p>${p.line}.</p></div>${stamp(id, "")}</div><div class="data"><div class="photo ${id}">${art(id)}</div><dl>${p.facts.map(([a, b], i) => `<div${i < 2 ? ' class="lead"' : ""}><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div><div class="foot"><button class="btn line" type="button" data-ask="Tell me about ${p.name}">Question me about this</button>${p.note ? `<p>${p.note}</p>` : ""}</div>` : WHY.left;
   const cls = p ? "info" : "info why", name = p ? `${p.name}, case study` : "The rules behind the design";
   const l = leaf("l", id, p ? p.name : "Why the maths?", `<div class="in scroll ${cls}">${info}</div>`);
-  const r = leaf("r", id, name, `<div class="in scroll story" tabindex="0" role="region" aria-label="${name}"><div class="body"><div class="${cls} mobile">${info}</div>${p ? p.body : WHY.right}${next ? `<a class="nextup" href="#${next.slug}">${stamp(next.slug, "")}<span><small>Next project</small><span class="name">${next.name}</span></span></a>` : ""}</div></div>`);
+  const r = leaf("r", id, name, `<div class="in scroll story" tabindex="0" role="region" aria-label="${name}"><div class="body"><div class="${cls} mobile">${info}</div>${p ? p.body : WHY.right}${next ? `<a class="nextup" href="#${next.slug}">${stamp(next.slug, "")}<span><small>${next.extra ? "Next" : "Next project"}</small><span class="name">${next.name}</span></span></a>` : ""}</div></div>`);
   $$(".body > .block img", r).slice(0, 2).forEach(i => { i.loading = "eager"; });
   pages[id] = { l, r, story: $(".story", r) }; if (!p) wireWhy(pages[id]); size(id); watch(pages[id]); return pages[id];
 }
@@ -71,7 +71,7 @@ function hint(o) {
   const left = o.s.scrollHeight - o.s.clientHeight - o.s.scrollTop, end = o.s.getBoundingClientRect().bottom;
   o.m.classList.toggle("done", left < 34); o.s.classList.toggle("under", left > 0); o.s.style.setProperty("--fade", Math.max(0, Math.min(1, left / 110)).toFixed(3)); if (left < 34) return;
   o.goal = $$("h2", o.s).find(h => h.offsetParent && h.getBoundingClientRect().top > end - (H < 560 ? 60 : 105)) || null;
-  o.text.textContent = o.goal ? o.goal.textContent : $(".nextup", o.s) ? "Next project" : "More below";
+  o.text.textContent = o.goal ? o.goal.textContent : $(".nextup", o.s) ? $(".nextup small", o.s).textContent : "More below";
 }
 const hints = () => { scrolls.forEach(hint); thread.classList.toggle("under", thread.scrollHeight - thread.clientHeight - thread.scrollTop > 13); };
 
@@ -126,7 +126,7 @@ function play(f, to, done) {
 }
 const land = clean;
 const after = () => { const i = ORDER.indexOf(key()); return i < ORDER.indexOf("screening") ? ORDER[i + 1] : null; }, before = () => view === "why" ? "home" : ORDER[ORDER.indexOf(key()) - 1] || null;
-const section = id => id === "screening" || id === "why" ? id : "home";
+const section = id => id === "screening" || id === "why" || id === "ai" ? id : "home";
 function dress() {
   root.classList.toggle("inside", !!view); $$("[data-tab]").forEach(b => section(key()) === b.dataset.tab ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
   on.classList.toggle("gone", !after()); fore.classList.toggle("gone", !after()); aft.classList.toggle("gone", !before()); next.classList.toggle("gone", !after()); prev.classList.toggle("gone", !before());

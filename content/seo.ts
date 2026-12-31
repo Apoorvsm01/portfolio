@@ -46,6 +46,7 @@ export const seo = {
   resume: "https://apoorved.com/portfolio/resume/Apoorv-Mahajan-Resume.pdf",
   offers: [
     { name: "Voice and AI products", what: "What the AI says, when it says it, and what it does when it’s unsure. I write the prompts and guardrails too." },
+    { name: "AI workflows and tools", what: "I decide which steps AI takes, build the working tool, and mark where a person has to check it." },
     { name: "UX research and testing", what: "Interviews, simulator studies, A/B tests and tests in real cars, turned into decisions a team can build." },
     { name: "Dashboards and complex tools", what: "Incident logs, live tracking, filters and bulk actions that stay readable on a bad day." },
     { name: "Mobile, car and headset apps", what: "iPhone, CarPlay, Apple Vision Pro and Meta Quest, each designed for how it is held, worn or driven." },

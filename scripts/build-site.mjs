@@ -86,7 +86,7 @@ ${list(seo.offers.map((o) => `<b>${o.name}.</b> ${o.what}`))}
 ${PROJECTS.map((p) => `<h2>${p.name}</h2>
 <p>${p.line}</p>
 <dl>${p.facts.map(([name, value]) => `<div><dt>${name}</dt> <dd>${value}</dd></div>`).join("")}</dl>
-${plain(p.body)}${p.study ? `\n<p><a href="/portfolio/work/${p.study}/">Read the full ${p.name} case study</a></p>` : ""}`).join("\n")}
+${plain(p.body)}${p.study ? `\n<p><a href="/portfolio/work/${p.study}/">${p.extra ? "Read how the agents work" : `Read the full ${p.name} case study`}</a></p>` : ""}`).join("\n")}
 <h2>Experience</h2>
 ${list(site.timeline.map((t) => `<b>${t.years}: ${t.role}, ${t.org}.</b>${t.note ? ` ${t.note}` : ""}`))}
 <p><a href="/portfolio/work/">All projects</a>, <a href="/portfolio/personal/">personal project</a></p>

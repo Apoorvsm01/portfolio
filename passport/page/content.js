@@ -1,5 +1,5 @@
 /* ---------- content, from apoorved.com ---------- */
-const shot = (src, w, h, alt, cls = "") => `<button class="shot ${cls}" type="button" aria-label="Enlarge: ${alt}"><img src="/portfolio/passport/img/${src}.jpg" width="${w}" height="${h}" alt="${alt}" loading="lazy"></button>`;
+const shot = (src, w, h, alt, cls = "") => `<button class="shot ${cls}" type="button" aria-label="Enlarge: ${alt}"><img src="${src[0] === "/" ? src : `/portfolio/passport/img/${src}.jpg`}" width="${w}" height="${h}" alt="${alt}" loading="lazy"></button>`;
 const row = (big, small, flip = "") => `<div class="golden ${flip}"><div>${big}</div><div>${small}</div></div>`;
 const cap = t => `<p class="cap">${t}</p>`;
 const calls = list => `<ul class="calls">${list.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("")}</ul>`;
@@ -72,6 +72,24 @@ const PROJECTS = [
       + block("I directed, agents built", `<p>I wrote the briefs and had the final say. A lead AI model reviewed the work while others wrote the code. No screen was coded without a design to match, and nothing merged until it was reviewed.</p>`)
       + block("Scored first, fixed after", `<p>I scored 15 screens before any fixes. They averaged 5.8 out of 10. I also counted 14 taps from first launch to seeing your own data, and designed a path with 5 and no typing.</p>`)
       + block("No measured outcomes yet", `<p>The percentages in the study are design targets, not results. The scores are my own, and I haven’t re-scored since the fixes. Phase 2 hasn’t been tested with real patients or on a real folding phone. That is what I’d do next.</p>`) },
+  // Not a project on the front page: it has its own tab, after the projects.
+  { slug: "ai", study: "design-crew", extra: true, name: "Working with AI", line: "What it should do, what I build with it, and where a person decides", org: "Woven by Toyota and my own tools",
+    facts: [["I decide", "What the AI says and does"], ["I build", "Working apps and tools"], ["I keep", "A person at the gates"], ["Status", "Published"]],
+    body: block("Deciding what the AI should do", `<p>At Woven I wrote the prompt framework for the in-car AI: the context it gets, how it talks, and what it must not do. The team used it every week.</p>
+      <ul class="facts"><li><b>83%</b>less time to write each new driving scenario with the framework</li><li><b>80%</b>of 35 participants preferred the AI when it talked less</li></ul>
+      <p class="see"><a href="#coach">See the driving coach</a></p>`)
+      + block("Scoring its answers", `<p>This site has a job matcher. Paste a job description and it looks for proof in my work. I check it against 15 made-up jobs, each with the work it should find.</p>
+      ${calls([["14 pass", "From car displays to fintech. One is a server engineering job, where it has to admit I’m not a match."], ["1 fails", "Healthcare product designer. It doesn’t rank SynCare high enough yet, so the test stays there until it does."]])}
+      <p class="see"><a href="#screening">Try it with your own job</a></p>`)
+      + block("Building the thing, not a picture of it", `<p>Tailoring one résumé took me about 15 steps between a job page, a terminal and a file picker. So I designed and built Just Fill it!, an extension for Chrome and Safari.</p>
+      ${calls([["About 15 seconds", "From the job page to a tailored résumé."], ["It never applies for you", "You get a file to read, and notes on what it couldn’t honestly claim."], ["My own numbers", "The timing comes from my own job search, not from other users."]])}
+      ${shot("/portfolio/work/just-fill-it/panel-m3-done-light.png", 1600, 1125, "The Just Fill it! panel beside a job page, with a finished résumé and cover letter ready to attach")}
+      <p class="see"><a href="/portfolio/work/just-fill-it/">Read about Just Fill it!</a></p>`)
+      + block("Deciding where a person checks", `<p>I couldn’t show the real Fleet Console, so I designed a set of small AI agents to re-create it with invented data. Each one reads a few files and writes one. Two gates stop everything until I decide.</p>
+      ${shot("/portfolio/work/design-crew/pipeline.svg", 2400, 1350, "The pipeline of agents, from the brief to the published concept, with two human gates")}
+      ${steps([["Gate one: the structure", "I picked one of three ways to organise the console, and marked what the agents had only assumed."], ["Gate two: the screens", "I reviewed every screen. My critique started the second round of fixes."], ["Last: the honesty check", "One agent’s only job is to flag claims the record doesn’t back up."]])}
+      <p class="see"><a href="/portfolio/work/design-crew/">Read how the agents work</a></p>`)
+      + block("What it doesn’t prove", `<p>The agents made 34 logged runs in one day. That measures effort, not quality, and I never timed myself doing it alone. They also invent things: the safety steps in the concept are placeholders that only a safety expert can check.</p>`) },
 ];
 const find = slug => PROJECTS.find(p => p.slug === slug);
 
